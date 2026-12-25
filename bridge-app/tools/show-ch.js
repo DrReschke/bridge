@@ -1,0 +1,2 @@
+const E=require('../js/engine.js')(),B=require('../js/bidding.js')(E),P=require('../js/play.js')(E,B),D=require('../js/deals.js');
+for(const id in D){console.log('##',id);D[id].filter((_,i)=>i%3===1).forEach(([s,d,dd])=>{const h=E.deal(s),r=B.autoAuction(h,d),c=E.contractOf(r.auc,d);console.log(' S',E.handStr(h[2]),'N',E.handStr(h[0]),'|','NOSW'[d],r.hist.map(x=>(x.seat===2?'*':'')+E.callName(x.call).replace('Passe','–')).join(' '),'|',E.contractName(c),dd,id==='ausspiel'?E.cardName(P.leadAdvice(h[2],c,r.hist,2)[0].card)+' '+P.leadAdvice(h[2],c,r.hist,2)[0].why:'');});}
