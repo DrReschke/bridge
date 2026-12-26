@@ -31,7 +31,7 @@
     ['navL', 'navU'].forEach(function (i) { R.getElementById(i).classList.remove('on'); });
     R.getElementById('app').innerHTML = '<div class="wrap lex"><h1>Bruntons Lexikon</h1><p>Du willst etwas wissen? Tipp auf die Frage.</p>' + G.KidsLexikon.map(function (g) {
       return '<section class="lexg" style="padding:0"><h2><img src="kids/img/tok-' + g[1] + '.webp" alt="">' + g[0] + '</h2><div class="lexl">' + g[2].map(function (e) {
-        return '<details><summary>' + e[0] + '</summary><div class="in">' + (e[2] ? '<div class="kk">' + e[2].split(' ').map(function (c) { var r = +c.slice(1); return '<img src="kids/img/cards/' + F[c[0]] + '-' + (N[r] || r) + '.webp" alt="' + NM[c[0]] + ' ' + (N[r] || r) + '" loading="lazy">'; }).join('') + '</div>' : '') + '<p>' + e[1] + '</p><div class="go">' + (e[4] ? '<a href="#ueben-' + e[4] + '">Das \u00fcben</a>' : '') + '<a href="#lektion-' + e[3] + '">Lektion ' + e[3] + ' ansehen</a></div></div></details>';
+        return '<details><summary>' + e[0] + '</summary><div class="in">' + (e[2] ? '<div class="kk">' + e[2].split(' ').map(function (c) { var r = +c.slice(1); return '<img src="kids/img/cards/' + F[c[0]] + '-' + (N[r] || r) + '.webp" alt="' + NM[c[0]] + ' ' + (N[r] || r) + '" loading="lazy">'; }).join('') + '</div>' : '') + '<p>' + e[1] + '</p><div class="go">' + (G.KidsTraining[e[4]] ? '<a href="#ueben-' + G.KidsTraining[e[4]] + '">Das \u00fcben</a>' : '') + '<a href="#lektion-' + e[3] + '">Lektion ' + e[3] + ' ansehen</a></div></div></details>';
       }).join('') + '</div></section>';
     }).join('') + '</div>';
     window.scrollTo(0, 0);

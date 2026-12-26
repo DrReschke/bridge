@@ -1,8 +1,8 @@
 /* Erzeugt von kids-import.py, nicht von Hand \u00e4ndern */
 (function () {
-// Inhalte der 16 Lektionen. Sprecher: b = Brunton, f = Freddy, m = Marie, e = Elke.
+// Inhalte der 20 Lektionen (17\u201320: Themen aus dem DBV-Heft \u201eBridge for Kids\u201c, mit eigenen Texten und eigenen Bl\u00e4ttern). Sprecher: b = Brunton, f = Freddy, m = Marie, e = Elke.
 // ex: \u00dcbungen der Lektion; kind verweist auf einen Baustein in app.js, n = Anzahl Runden.
-window.STAGES = ['Die Karten kennenlernen', 'Stiche und Trumpf', 'Mini-Bridge', 'Die erste Reizung', 'Die ersten echten Partien'];
+window.STAGES = ['Die Karten kennenlernen', 'Stiche und Trumpf', 'Mini-Bridge', 'Die erste Reizung', 'Die ersten echten Partien', 'Bruntons Trickkiste'];
 
 window.LESSONS = [
 { n: 1, stage: 1, title: 'Die Br\u00fccke im Wald', focus: 'gruppe', video: 'kids/lektion1.mp4', poster: 'kids/img/poster.webp',
@@ -83,7 +83,7 @@ window.LESSONS = [
     ['b', 'Dann z\u00e4hlt dein Pik-Ass nicht. Nur die ausgespielte Farbe kann gewinnen. Und wenn du Coeur hast, musst du Coeur legen.'],
     ['m', 'Wer den Stich gewinnt, spielt als N\u00e4chstes aus.'],
     ['e', 'Die Stiche von Partnern z\u00e4hlen zusammen. Von 13 Stichen gewinnt, wer 7 oder mehr hat.']],
-  learn: ['Ein Stich besteht aus vier Karten, eine von jedem Spieler.', 'Wer die ausgespielte Farbe hat, muss sie legen. Das hei\u00dft bedienen.', 'Die h\u00f6chste Karte der ausgespielten Farbe gewinnt.', 'Wer den Stich gewinnt, spielt als N\u00e4chstes aus.'],
+  learn: ['Ein Stich besteht aus vier Karten, eine von jedem Spieler.', 'Wer die ausgespielte Farbe hat, muss sie legen. Das hei\u00dft bedienen.', 'Die h\u00f6chste Karte der ausgespielten Farbe gewinnt.', 'Wer den Stich gewinnt, spielt als N\u00e4chstes aus.', 'Am Tisch beh\u00e4lt jeder seine Karte: Einen gewonnenen Stich legst du hochkant vor dich, einen verlorenen quer. So sieht jeder, wie es steht.'],
   merk: 'Hast du die Farbe, musst du sie zeigen.',
   home: 'Spielt zu viert mit offenen Karten ein paar Stiche. Vor jedem Stich ruft jemand: Wer gewinnt ihn?',
   ex: [
@@ -94,7 +94,8 @@ window.LESSONS = [
       ['Die h\u00f6chste Karte gewinnt immer, egal in welcher Farbe.', 0, 'Nur die ausgespielte Farbe kann gewinnen, solange es keinen Trumpf gibt.'],
       ['Wer den Stich gewinnt, spielt als N\u00e4chstes aus.', 1, 'Genau so geht es weiter.'],
       ['Wenn ich die ausgespielte Farbe habe, darf ich trotzdem eine andere legen.', 0, 'Hast du die Farbe, musst du sie zeigen.'],
-      ['Die Stiche von Nord und S\u00fcd z\u00e4hlen zusammen.', 1, 'Ja, Partner gewinnen gemeinsam.']] },
+      ['Die Stiche von Nord und S\u00fcd z\u00e4hlen zusammen.', 1, 'Ja, Partner gewinnen gemeinsam.'],
+      ['Einen gewonnenen Stich legst du hochkant vor dich hin.', 1, 'Genau, und einen verlorenen quer. So kannst du am Ende leicht z\u00e4hlen.']] },
     { kind: 'play', t: 'Spiel mit: 5 Stiche', cards: 5 }
   ] },
 
@@ -193,13 +194,14 @@ window.LESSONS = [
     ['b', 'Z\u00e4hl in jeder Farbe deine Karten und die vom Dummy zusammen. Sind es acht oder mehr, wird diese Farbe Trumpf. Sonst spielt ihr Sans Atout, also ohne Trumpf.'],
     ['e', 'Zweitens: Teilspiel oder Vollspiel? Habt ihr zusammen 25 Punkte oder mehr, spielt ihr Vollspiel.'],
     ['m', 'Vollspiel hei\u00dft: 9 Stiche in Sans Atout, 10 in Pik oder Coeur, 11 in Karo oder Treff. Sonst reicht ein Teilspiel.']],
-  learn: ['Acht Karten zusammen in einer Farbe: Trumpf.', 'Keine acht Karten: Sans Atout, kurz SA. Das ist Franz\u00f6sisch und hei\u00dft \u201eohne Trumpf\u201c.', 'Ab 25 Punkten zusammen: Vollspiel.', 'Vollspiel: 9 Stiche in SA, 10 in \u2660/\u2665, 11 in \u2666/\u2663.'],
+  learn: ['Acht Karten zusammen in einer Farbe: Trumpf.', 'Keine acht Karten: Sans Atout, kurz SA. Das ist Franz\u00f6sisch und hei\u00dft \u201eohne Trumpf\u201c.', 'Ab 25 Punkten zusammen: Vollspiel.', 'Vollspiel: 9 Stiche in SA, 10 in \u2660/\u2665, 11 in \u2666/\u2663.', 'Bruntons Punkte-Leiter: 20 Punkte reichen meistens f\u00fcr 7 Stiche. Je 2 bis 3 Punkte mehr bringen einen Stich mehr. Mit Trumpf geht oft noch einer mehr.'],
   merk: 'Acht Karten zusammen machen Trumpf, f\u00fcnfundzwanzig Punkte machen Vollspiel.',
   home: 'Legt bei einer Runde Mini-Bridge die zwei Bl\u00e4tter eines Teams offen hin und entscheidet gemeinsam: Trumpf oder Sans Atout?',
   ex: [
     { kind: 'trumpfSA', t: 'Trumpf oder Sans Atout?', n: 6 },
     { kind: 'vollspiel', t: 'Teilspiel oder Vollspiel?', n: 5 },
     { kind: 'stichzahl', t: 'Wie viele Stiche?', n: 5 },
+    { kind: 'punkteStiche', t: 'Die Punkte-Leiter', n: 5 },
     { kind: 'play', t: 'Mini-Bridge mit Trumpf', cards: 13, mini: 2 }
   ] },
 
@@ -263,8 +265,8 @@ window.LESSONS = [
     ['e', 'Mit Fit hebst du: mit 6 bis 10 Punkten auf 2, mit 11 oder 12 auf 3, mit 13 oder mehr gleich auf 4. Das ist Vollspiel.'],
     ['f', 'Und ohne Fit?'],
     ['b', 'Mit einer eigenen Vierer-Farbe nennst du sie auf der Einer-Stufe. Sonst sagst du mit 6 bis 10 Punkten 1SA.'],
-    ['m', 'Und auf 1SA vom Partner: bis 8 Punkte Pass, mit genau 9 Punkten 2SA, ab 10 Punkten 3SA.']],
-  learn: ['Unter 6 Punkten: Pass.', 'Drei Karten in Partners Oberfarbe: Fit, also heben.', '6\u201310 Punkte heben auf 2, 11\u201312 auf 3, ab 13 auf 4.', 'Kein Fit, keine neue Farbe, 6\u201310 Punkte: 1SA.', 'Auf 1SA: bis 8 Pass, 9 = 2SA, ab 10 = 3SA.'],
+    ['m', 'Und auf 1SA vom Partner: bis 7 Punkte Pass, mit 8 oder 9 Punkten 2SA, ab 10 Punkten 3SA.']],
+  learn: ['Unter 6 Punkten: Pass.', 'Drei Karten in Partners Oberfarbe: Fit, also heben.', '6\u201310 Punkte heben auf 2, 11\u201312 auf 3, ab 13 auf 4.', 'Kein Fit, keine neue Farbe, 6\u201310 Punkte: 1SA.', 'Auf 1SA: bis 7 Pass, 8 oder 9 = 2SA, ab 10 = 3SA.'],
   merk: 'Fit und f\u00fcnfundzwanzig, dann geht es ins Vollspiel.',
   home: 'Einer er\u00f6ffnet 1\u2665, 1\u2660 oder 1SA, der Partner sucht die richtige Antwort. Dann tauscht ihr.',
   ex: [
@@ -305,6 +307,80 @@ window.LESSONS = [
     { kind: 'sterne', t: 'Wie viele Sterne?', n: 6 },
     { kind: 'play', t: 'Turnier-Partie', cards: 13, mini: 2, stars: 1 },
     { kind: 'abschluss', t: 'Gro\u00dfes Abschluss-Quiz', n: 12 }
+  ] },
+{ n: 17, stage: 6, title: 'Kleine Karten ganz gro\u00df', focus: 'brunton', video: 'kids/lektion17.mp4', poster: 'kids/img/poster17.webp',
+  intro: 'Auch eine kleine Vier kann einen Stich gewinnen. Brunton zeigt, wie das mit einer langen Farbe geht.',
+  story: [
+    ['b', 'Schaut mal: Ich habe f\u00fcnf Karo, und mein Partner Freddy hat drei. Zusammen sind das acht.'],
+    ['e', 'Dann haben Marie und ich nur f\u00fcnf Karo. 13 minus 8!'],
+    ['b', 'Richtig gerechnet. Meistens hat einer von euch drei davon und der andere zwei.'],
+    ['f', 'Wir spielen Ass, K\u00f6nig und Dame. Danach habt ihr kein Karo mehr!'],
+    ['m', 'Und dann gewinnen sogar eure kleine Vier und eure kleine Drei. Die kann ja keiner mehr schlagen.'],
+    ['e', 'Solche Stiche hei\u00dfen L\u00e4ngenstiche. Darum spielt man ohne Trumpf zuerst die l\u00e4ngste gemeinsame Farbe.']],
+  learn: ['Z\u00e4hl in einer Farbe eure Karten zusammen. 13 minus eure Karten: So viele haben die Gegner.', 'Haben die Gegner keine Karte dieser Farbe mehr, gewinnt auch eure kleinste.', 'Solche Stiche hei\u00dfen L\u00e4ngenstiche.', 'Ohne Trumpf spielt ihr zuerst eure l\u00e4ngste gemeinsame Farbe.'],
+  merk: 'Lange Farbe, viele Stiche.',
+  home: 'Legt acht Karten einer Farbe offen auf zwei H\u00e4nde und gebt die anderen f\u00fcnf den Gegnern. Spielt die Farbe von oben und schaut, welche kleinen Karten am Ende gewinnen.',
+  ex: [
+    { kind: 'gegnerKarten', t: 'Wie viele haben die Gegner?', n: 5 },
+    { kind: 'laenge', t: 'Kleine Karten ganz gro\u00df', n: 6 },
+    { kind: 'play', t: 'Mini-Bridge ohne Trumpf', cards: 13, mini: 1 }
+  ] },
+
+{ n: 18, stage: 6, title: 'Der K\u00f6nig schleicht sich durch', focus: 'freddy', video: 'kids/lektion18.mp4', poster: 'kids/img/poster18.webp',
+  intro: 'Freddy hat einen K\u00f6nig, aber das Ass haben die Gegner. Brunton zeigt, wie der K\u00f6nig trotzdem einen Stich macht.',
+  story: [
+    ['f', 'Ich habe den Pik-K\u00f6nig, aber das Ass haben die Gegner. Ich spiele ihn einfach aus!'],
+    ['b', 'Halt, Freddy! Dann schnappt sich das Ass deinen K\u00f6nig sofort.'],
+    ['f', 'Und was mache ich dann?'],
+    ['b', 'Spiel eine kleine Karte von der anderen Hand zu deinem K\u00f6nig hin. Dann muss West zuerst legen.'],
+    ['m', 'Legt West das Ass, legst du klein und beh\u00e4ltst den K\u00f6nig. Legt West klein, legst du den K\u00f6nig, und der gewinnt!'],
+    ['e', 'Das klappt, wenn das Ass bei West sitzt, also vor dem K\u00f6nig. Sitzt es bei Ost, hast du Pech gehabt.'],
+    ['f', 'Das ist ja fast wie Maries Schnitt!']],
+  learn: ['Ein K\u00f6nig ohne Ass ist kein sicherer Stich.', 'Spiel eine kleine Karte von der anderen Hand zum K\u00f6nig hin.', 'Legt der Gegner davor das Ass, legst du klein. Legt er klein, legst du den K\u00f6nig.', 'Sitzt das Ass vor dem K\u00f6nig, macht dein K\u00f6nig einen Stich.'],
+  merk: 'Spiel zu den hohen Karten hin, nicht von ihnen weg.',
+  home: 'Legt bei Nord den K\u00f6nig und eine kleine Karte hin, bei S\u00fcd zwei kleine. Gebt das Ass einmal West und einmal Ost. Spielt beide Male klein von S\u00fcd zum K\u00f6nig.',
+  ex: [
+    { kind: 'zumKoenig', t: 'Zum K\u00f6nig hin spielen', n: 8 },
+    { kind: 'play', t: 'Mini-Bridge: Probier es aus', cards: 13, mini: 2, ns: 1 }
+  ] },
+
+{ n: 19, stage: 6, title: 'Erst die Tr\u00fcmpfe holen', focus: 'marie', video: 'kids/lektion19.mp4', poster: 'kids/img/poster19.webp',
+  intro: 'Marie spielt mit Trumpf. Bevor sie ihre hohen Karten ausspielt, holt sie den Gegnern die Tr\u00fcmpfe weg.',
+  story: [
+    ['m', 'Coeur ist Trumpf, und ich habe Ass und K\u00f6nig in Karo. Die spiele ich gleich aus!'],
+    ['b', 'Vorsicht, Marie! Hat ein Gegner kein Karo mehr, sticht er dein Ass mit einem kleinen Trumpf.'],
+    ['m', 'Oh! Dann hole ich mir zuerst ihre Tr\u00fcmpfe.'],
+    ['e', 'Rechne mit: Ihr habt zusammen acht Coeur, also haben die Gegner f\u00fcnf. Spiel so lange Trumpf, bis sie keinen mehr haben.'],
+    ['f', 'Ich habe nur ein einziges Treff. Ist das schlecht?'],
+    ['b', 'Im Gegenteil! Ist dein Treff weg, kannst du die Treff der Gegner stechen.'],
+    ['e', 'Darum z\u00e4hlt ihr mit einem Fit Extrapunkte: einen Punkt f\u00fcr eine Farbe mit zwei Karten, zwei f\u00fcr eine einzelne Karte und drei, wenn eine Farbe ganz fehlt.']],
+  learn: ['Mit Trumpf holst du zuerst die Tr\u00fcmpfe der Gegner. Das hei\u00dft Trumpf ziehen.', 'Rechne: 13 minus eure Tr\u00fcmpfe. So viele haben die Gegner.', 'Danach kann niemand mehr deine hohen Karten stechen.', 'Kurze Farben sind mit Trumpf stark, weil du dort stechen kannst.', 'Mit Fit gibt es daf\u00fcr Extrapunkte: 2 Karten 1 Punkt, 1 Karte 2 Punkte, keine Karte 3 Punkte.'],
+  merk: 'Erst Trumpf ziehen, dann die hohen Karten.',
+  home: 'Spielt eine Runde Mini-Bridge mit Trumpf. Der Alleinspieler sagt nach jedem Trumpf-Stich laut, wie viele Tr\u00fcmpfe die Gegner noch haben.',
+  ex: [
+    { kind: 'trumpfZiehen', t: 'Tr\u00fcmpfe ziehen', n: 6 },
+    { kind: 'kurzPunkte', t: 'Extrapunkte f\u00fcr kurze Farben', n: 6 },
+    { kind: 'play', t: 'Mini-Bridge: Zieh die Tr\u00fcmpfe', cards: 13, mini: 2, ns: 1, fit: 1 }
+  ] },
+
+{ n: 20, stage: 6, title: 'Wir sind die Gegenspieler', focus: 'gruppe', video: 'kids/lektion20.mp4', poster: 'kids/img/poster20.webp',
+  intro: 'Manchmal spielen die anderen. Dann seid ihr die Gegenspieler und schnappt ihnen Stiche weg.',
+  story: [
+    ['b', 'Heute spielen Marie und Elke. Freddy und ich sind die Gegenspieler und wollen ihnen m\u00f6glichst viele Stiche wegschnappen.'],
+    ['f', 'Ich sitze links von Marie, also spiele ich aus. Aber welche Karte?'],
+    ['e', 'Hast du zwei hohe Karten nebeneinander, zum Beispiel K\u00f6nig und Dame, dann spiel die obere aus.'],
+    ['m', 'Sonst spielst du eine kleine Karte aus deiner l\u00e4ngsten Farbe.'],
+    ['b', 'Bist du als Zweiter dran, leg meistens klein. Dein Partner kommt ja noch.'],
+    ['e', 'Bist du als Dritter dran, leg hoch. So hilfst du deinem Partner.'],
+    ['f', 'Zweiter klein, Dritter hoch. Dann schaffen die beiden ihr Spiel bestimmt nicht!']],
+  learn: ['Spielen die anderen, seid ihr die Gegenspieler.', 'Beim Ausspiel: Von zwei hohen Nachbarn, zum Beispiel K\u00f6nig und Dame, spielst du die obere.', 'Sonst spielst du eine kleine Karte aus deiner l\u00e4ngsten Farbe.', 'Als Zweiter legst du meistens klein.', 'Als Dritter legst du hoch.'],
+  merk: 'Zweiter klein, Dritter hoch.',
+  home: 'Spielt Mini-Bridge und tauscht nach jedem Spiel die Pl\u00e4tze, damit jeder einmal Gegenspieler ist. Wer ausspielt, sagt dazu, warum er diese Karte nimmt.',
+  ex: [
+    { kind: 'ausspiel', t: 'Welche Karte spielst du aus?', n: 6 },
+    { kind: 'zweiterDritter', t: 'Zweiter klein, Dritter hoch', n: 8 },
+    { kind: 'play', t: 'Mini-Bridge als Gegenspieler', cards: 13, mini: 2, defend: 1 },
+    { kind: 'meister', t: 'Meister-Quiz', n: 10 }
   ] }
 ];
 
@@ -451,7 +527,8 @@ if (typeof module !== 'undefined') module.exports = api;
 })();
 
 })();
-window.KidsHTML = "<svg width=\"0\" height=\"0\" style=\"position:absolute\" aria-hidden=\"true\">\n <symbol id=\"nut\" viewBox=\"0 0 32 32\"><path d=\"M16 9c7 0 11 5 11 11 0 6-5 9-11 9S5 26 5 20C5 14 9 9 16 9z\" fill=\"#b8742f\"/><path d=\"M7 14c0-5 4-9 9-9s9 4 9 9c-3-2-6-2-9-2s-6 0-9 2z\" fill=\"#7a4a1e\"/><path d=\"M16 3v4\" stroke=\"#5a3412\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><ellipse cx=\"12\" cy=\"20\" rx=\"2.5\" ry=\"4\" fill=\"#d9975a\"/></symbol>\n <symbol id=\"up\" viewBox=\"0 0 24 24\"><path fill=\"currentColor\" d=\"M2 10h4v12H2zM8 22h10c1 0 2-1 2-2l2-8c0-1-1-2-2-2h-6l1-5c0-1-1-3-3-3L8 10z\"/></symbol>\n</svg>\n<header class=\"bar\"><div class=\"wrap\">\n \n <nav class=\"nav\" aria-label=\"Bereiche\"><a href=\"#start\" id=\"navL\">Lektionen</a><a href=\"#ueben\" id=\"navU\">Spielplatz</a><a href=\"#lexikon\" id=\"navX\">Lexikon</a></nav>\n <button class=\"sndb\" id=\"snd\" aria-label=\"T\u00f6ne an oder aus\" aria-pressed=\"true\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 9v6h4l5 4V5L8 9z\" fill=\"currentColor\"/><path class=\"w\" d=\"M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><path class=\"x\" d=\"M16 9l6 6m0-6l-6 6\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button>\n <div class=\"nuts\" title=\"Gesammelte N\u00fcsse\"><svg class=\"nut\"><use href=\"#nut\"/></svg><span id=\"nutCount\">0</span></div>\n</div></header>\n<main id=\"app\"><div class=\"wrap\" style=\"padding:60px 18px\">Der Kurs wird geladen \u2026</div></main>\n<footer><div class=\"wrap\"><span>Bridge for Kids \u00b7 16 Lektionen mit Brunton, Freddy, Marie und Elke</span><span>Ein Online-Kurs f\u00fcr Kinder ab 7 Jahren</span></div></footer>";
+window.KidsHTML = "<svg width=\"0\" height=\"0\" style=\"position:absolute\" aria-hidden=\"true\">\n <symbol id=\"nut\" viewBox=\"0 0 32 32\"><path d=\"M16 9c7 0 11 5 11 11 0 6-5 9-11 9S5 26 5 20C5 14 9 9 16 9z\" fill=\"#b8742f\"/><path d=\"M7 14c0-5 4-9 9-9s9 4 9 9c-3-2-6-2-9-2s-6 0-9 2z\" fill=\"#7a4a1e\"/><path d=\"M16 3v4\" stroke=\"#5a3412\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><ellipse cx=\"12\" cy=\"20\" rx=\"2.5\" ry=\"4\" fill=\"#d9975a\"/></symbol>\n <symbol id=\"up\" viewBox=\"0 0 24 24\"><path fill=\"currentColor\" d=\"M2 10h4v12H2zM8 22h10c1 0 2-1 2-2l2-8c0-1-1-2-2-2h-6l1-5c0-1-1-3-3-3L8 10z\"/></symbol>\n</svg>\n<header class=\"bar\"><div class=\"wrap\">\n \n <nav class=\"nav\" aria-label=\"Bereiche\"><a href=\"#start\" id=\"navL\">Lektionen</a><a href=\"#ueben\" id=\"navU\">Spielplatz</a><a href=\"#lexikon\" id=\"navX\">Lexikon</a></nav>\n <button class=\"sndb\" id=\"snd\" aria-label=\"T\u00f6ne an oder aus\" aria-pressed=\"true\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 9v6h4l5 4V5L8 9z\" fill=\"currentColor\"/><path class=\"w\" d=\"M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><path class=\"x\" d=\"M16 9l6 6m0-6l-6 6\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button>\n <div class=\"nuts\" title=\"Gesammelte N\u00fcsse\"><svg class=\"nut\"><use href=\"#nut\"/></svg><span id=\"nutCount\">0</span></div>\n</div></header>\n<main id=\"app\"><div class=\"wrap\" style=\"padding:60px 18px\">Der Kurs wird geladen \u2026</div></main>\n<footer><div class=\"wrap\"><span>Bridge for Kids \u00b7 20 Lektionen mit Brunton, Freddy, Marie und Elke</span><span>Ein Online-Kurs f\u00fcr Kinder ab 7 Jahren</span></div></footer>";
+window.KidsTraining = {"play": 1, "playT": 2, "partner": 4, "sort": 5, "karte": 6, "farbe": 7, "austeilen": 8, "stich": 9, "spielen": 10, "stichT": 11, "zaehlen": 12, "hcp": 13, "miniBridge": 14, "trumpfSA": 15, "punkteStiche": 16, "sicher": 17, "gebotHoeher": 18, "eroeffnen": 19, "antwort": 20, "schnitt": 21, "sterne": 22, "laenge": 23, "zumKoenig": 24, "trumpfZiehen": 25, "kurzPunkte": 26, "ausspiel": 27, "zweiterDritter": 28};
 window.KidsKurs = function (document, location, addEventListener) {
 {
 /* ---------- Grunddaten ---------- */
@@ -761,23 +838,118 @@ const GEN = {
   },
   antwortSA() {
     const r = until(() => deal().S, h => hcp(h) >= 4 && hcp(h) <= 14 && SUITS.every(s => len(h, s) <= 4)), p = hcp(r), pk = pick(KEYS);
-    const want = p <= 8 ? 'Pass' : p === 9 ? '2SA' : '3SA';
+    const want = p <= 7 ? 'Pass' : p <= 9 ? '2SA' : '3SA';
     return { q: `${P[pk].n} ist ${partnerOf(pk)} und er\u00f6ffnet 1SA. Das zeigt 15 bis 17 Punkte. Du hast ${p} Punkte. Was antwortest du?`, side: fan(r), kind: 'big', wide: true,
       opts: ['Pass', '2SA', '3SA'].map(b => ({ h: `<span class="bid">${bidH(b)}</span>`, ok: b === want })),
-      good: `Richtig! ${p} Punkte: ${want === 'Pass' ? 'Bis 8 Punkte reicht es nicht f\u00fcr ein Vollspiel, also Pass.' : want === '2SA' ? 'Mit genau 9 Punkten sagst du 2SA. Das hei\u00dft: Vielleicht reicht es f\u00fcr ein Vollspiel.' : 'Ab 10 Punkten habt ihr zusammen mindestens 25, also 3SA.'}`,
-      bad: 'Auf 1SA: bis 8 Punkte Pass, mit genau 9 Punkten 2SA, ab 10 Punkten 3SA.' };
+      good: `Richtig! ${p} Punkte: ${want === 'Pass' ? 'Bis 7 Punkte reicht es nicht f\u00fcr ein Vollspiel, also Pass.' : want === '2SA' ? 'Mit 8 oder 9 Punkten sagst du 2SA. Das hei\u00dft: Vielleicht reicht es f\u00fcr ein Vollspiel.' : 'Ab 10 Punkten habt ihr zusammen mindestens 25, also 3SA.'}`,
+      bad: 'Auf 1SA: bis 7 Punkte Pass, mit 8 oder 9 Punkten 2SA, ab 10 Punkten 3SA.' };
   },
   schnitt() {
     const s = pick(SUITS), top = Math.random() < .75 ? 'N' : 'S', low = OPP[top], good = top === 'N' ? 'W' : 'O', bad = OPP[good];
     const x = 2 + rnd(5), lo = shuffle([3, 4, 5, 6, 7, 8, 9].filter(v => v !== x)).slice(0, 3).sort((a, b) => b - a);
     const gabel = [{ s, r: 14 }, { s, r: 12 }, { s, r: x }], small = lo.map(r => ({ s, r }));
-    const layout = k => `<div class="lay"><div class="ln">${SEATN[top]}</div>${rowC(gabel)}<div class="ln">${SEATN[low]}</div>${rowC(small)}${k ? `<div class="kpos">K\u00f6nig ${sy(s)} sitzt bei <b>${SEATN[k]}</b></div>` : ''}</div>`;
+    const layout = k => `<div class="lay"><div class="ln">Nord</div>${rowC(top === 'N' ? gabel : small)}<div class="ln">S\u00fcd</div>${rowC(top === 'N' ? small : gabel)}${k ? `<div class="kpos">K\u00f6nig ${sy(s)} sitzt bei <b>${SEATN[k]}</b></div>` : ''}</div>`;
     const t = rnd(4);
     if (t === 0) return { q: `${SEATN[top]} hat Ass und Dame. Von welcher Hand spielst du die erste kleine Karte?`, side: layout(), kind: 'big', opts: [{ h: SEATN[top], ok: false }, { h: SEATN[low], ok: true }], good: `Richtig! Du spielst von ${SEATN[low]} auf die Gabel zu. So muss ${SEATN[good]} sich zuerst entscheiden.`, bad: 'Spiel immer auf die Gabel zu, also von der anderen Hand.' };
     if (t === 1) return { q: `Du spielst klein von ${SEATN[low]}, ${SEATN[good]} legt eine kleine Karte. Was legst du von ${SEATN[top]}?`, side: layout(), kind: 'cards', opts: gabel.map(c => ({ h: cimg(c), ok: c.r === 12, why: c.r === 14 ? 'Mit dem Ass gewinnst du zwar, aber dann frisst der K\u00f6nig sp\u00e4ter deine Dame.' : 'Mit der kleinen Karte verschenkst du den Stich.' })), good: 'Richtig! Du legst die Dame und hoffst, dass der K\u00f6nig hinter dir nicht liegt.' };
     if (t === 2) return { q: 'Wo muss der K\u00f6nig sitzen, damit der Schnitt klappt?', side: layout(), kind: 'big', opts: [{ h: SEATN[good], ok: true }, { h: SEATN[bad], ok: false }], good: `Richtig! Der K\u00f6nig muss bei ${SEATN[good]} sitzen, also vor der Gabel. Dann spielt ${SEATN[good]} zuerst.`, bad: `Sitzt der K\u00f6nig bei ${SEATN[bad]}, liegt er hinter der Gabel und frisst die Dame.` };
     const k = Math.random() < .5 ? good : bad;
     return { q: 'Du spielst den Schnitt. Gewinnt die Dame?', side: layout(k), kind: 'big', opts: [{ h: 'Ja, die Dame gewinnt', ok: k === good }, { h: 'Nein, der K\u00f6nig frisst sie', ok: k === bad }], good: k === good ? `Richtig! Der K\u00f6nig sitzt bei ${SEATN[good]} vor der Gabel. Die Dame gewinnt.` : `Richtig, leider! Der K\u00f6nig sitzt bei ${SEATN[bad]} hinter der Gabel.`, bad: `Schau, wo der K\u00f6nig sitzt: Vor der Gabel (bei ${SEATN[good]}) gewinnt die Dame, dahinter nicht.` };
+  },
+  // ---- Bruntons Trickkiste (Lektionen 17\u201320 und die Punkte-Leiter): Themen aus dem DBV-Heft \u201eBridge for Kids\u201c, eigene Bl\u00e4tter ----
+  punkteStiche() {
+    const steps = [[20, 22, 7], [23, 24, 8], [25, 26, 9], [27, 29, 10], [30, 32, 11], [33, 36, 12]];
+    const x = pick(steps), p = x[0] + rnd(x[1] - x[0] + 1), lo = Math.max(4, p - 21), hi = Math.min(21, p - 4), a = lo + rnd(hi - lo + 1), b = p - a;
+    const leiter = `<div class="leiter"><div class="lh">Bruntons Punkte-Leiter</div>${steps.slice().reverse().map(y => `<div><b>${y[0]} bis ${y[1]} Punkte</b><span>${y[2]} Stiche</span></div>`).join('')}</div>`;
+    return { q: `Du hast ${a} Punkte, dein Partner hat ${b}. Schau auf die Punkte-Leiter: Wie viele Stiche traut ihr euch zu?`, side: leiter, kind: 'big',
+      opts: numOpts(x[2], 7, 2).filter(o => +o.h <= 13), good: `Richtig! Zusammen habt ihr ${p} Punkte. Das reicht meistens f\u00fcr ${x[2]} Stiche.`, bad: 'Z\u00e4hl erst eure Punkte zusammen. Such die Zahl dann auf der Leiter.' };
+  },
+  gegnerKarten() {
+    const s = pick(SUITS), a = 2 + rnd(4), b = 2 + rnd(4), cs = shuffle(Array.from({ length: 13 }, (_, i) => i + 2)).slice(0, a + b);
+    const n = cs.slice(0, a).sort((x, y) => y - x), m = cs.slice(a).sort((x, y) => y - x), opp = 13 - a - b;
+    return { q: `Wie viele ${SU[s].n}-Karten ${sy(s)} haben die Gegner zusammen?`, side: `<div class="lbl">Dein Partner</div>${rowC(n.map(r => ({ s, r })))}<div class="lbl">Du</div>${rowC(m.map(r => ({ s, r })))}`, kind: 'big',
+      opts: numOpts(opp, 2, 2), good: `Richtig! Ihr habt ${a} + ${b} = ${a + b} Karten. 13 minus ${a + b} sind ${opp}.`, bad: 'Z\u00e4hl eure Karten zusammen und zieh sie von 13 ab. Jede Farbe hat 13 Karten.' };
+  },
+  laenge() {
+    const s = pick(SUITS), L = 4 + rnd(3), S = L === 6 ? 2 + rnd(2) : 3 - (L === 5 && Math.random() < .3 ? 1 : 0), opp = 13 - L - S, mx = Math.ceil(opp / 2), mn = opp - mx;
+    const tops = [14, 13, 12].slice(0, mx), small = shuffle([2, 3, 4, 5, 6, 7, 8, 9]), give = S >= 2 && Math.random() < .4 ? tops[tops.length - 1] : 0;
+    const long = tops.filter(v => v !== give).concat(small.slice(0, L - mx + (give ? 1 : 0))).sort((x, y) => y - x), short = (give ? [give] : []).concat(small.slice(5, 5 + S - (give ? 1 : 0))).sort((x, y) => y - x);
+    const me = Math.random() < .5, top = me ? short : long, bot = me ? long : short;
+    const side = `<div class="lbl">Dein Partner</div>${rowC(top.map(r => ({ s, r })))}<div class="lbl">Du</div>${rowC(bot.map(r => ({ s, r })))}<div class="kpos">Bei den Gegnern: <b>${mx}</b> und <b>${mn}</b> Karten</div>`;
+    if (Math.random() < .35) return { q: `Wie oft m\u00fcsst ihr ${SU[s].n} ${sy(s)} spielen, bis die Gegner keine Karte dieser Farbe mehr haben?`, side, kind: 'big', opts: [1, 2, 3, 4].map(v => ({ h: v + '-mal', ok: v === mx })),
+      good: `Richtig! Ein Gegner hat ${mx} Karten. Nach ${mx} Runden sind beide leer.`, bad: 'Schau auf den Gegner mit den meisten Karten. So oft m\u00fcsst ihr die Farbe spielen.' };
+    return { q: `Ihr spielt ${SU[s].n} ${sy(s)} von oben: erst die hohen Karten, dann die kleinen. Wie viele Stiche macht ihr in dieser Farbe?`, side, kind: 'big', opts: numOpts(L, 2, 2),
+      good: `Richtig! Nach ${mx} Runden haben die Gegner kein ${SU[s].n} mehr. Dann gewinnen auch die kleinen Karten. Das sind ${L} Stiche, so viele wie die l\u00e4ngere Hand Karten hat.`,
+      bad: 'Die hohen Karten holen den Gegnern alle Karten dieser Farbe weg. Danach gewinnt jede Karte der l\u00e4ngeren Hand.' };
+  },
+  zumKoenig() {
+    const s = pick(SUITS), top = Math.random() < .7 ? 'N' : 'S', low = OPP[top], good = top === 'N' ? 'W' : 'O', bad = OPP[good];
+    const x = 2 + rnd(5), lo = shuffle([3, 4, 5, 6, 7, 8, 9].filter(v => v !== x)).slice(0, 2).sort((a, b) => b - a);
+    const kx = [{ s, r: 13 }, { s, r: x }], small = lo.map(r => ({ s, r }));
+    const layout = k => `<div class="lay"><div class="ln">Nord</div>${rowC(top === 'N' ? kx : small)}<div class="ln">S\u00fcd</div>${rowC(top === 'N' ? small : kx)}${k ? `<div class="kpos">Ass ${sy(s)} sitzt bei <b>${SEATN[k]}</b></div>` : ''}</div>`;
+    const t = pick([0, 1, 1, 2, 3]);
+    if (t === 0) return { q: `${SEATN[top]} hat den K\u00f6nig, aber das Ass haben die Gegner. Von welcher Hand spielst du die erste Karte?`, side: layout(), kind: 'big', opts: [{ h: SEATN[top], ok: false }, { h: SEATN[low], ok: true }], good: `Richtig! Du spielst von ${SEATN[low]} zum K\u00f6nig hin. So muss ${SEATN[good]} vor dem K\u00f6nig legen.`, bad: 'Spiel zum K\u00f6nig hin, also von der anderen Hand.' };
+    if (t === 1) {
+      const ace = Math.random() < .5;
+      return { q: `Du spielst klein von ${SEATN[low]}. ${SEATN[good]} legt ${ace ? 'das Ass' : 'eine kleine Karte'}. Was legst du von ${SEATN[top]}?`, side: layout(), kind: 'cards',
+        opts: kx.map(c => ({ h: cimg(c), ok: (c.r === 13) !== ace, why: ace ? 'Das Ass liegt schon. Dein K\u00f6nig w\u00fcrde verlieren. Heb ihn auf, er gewinnt sp\u00e4ter.' : 'Jetzt ist der Moment f\u00fcr den K\u00f6nig! Das Ass kommt nicht mehr vor ihm.' })),
+        good: ace ? 'Richtig! Du legst klein und beh\u00e4ltst den K\u00f6nig. Er ist jetzt die h\u00f6chste Karte dieser Farbe.' : `Richtig! ${SEATN[good]} hat klein gelegt, also legst du den K\u00f6nig.` };
+    }
+    if (t === 2) return { q: 'Wo muss das Ass sitzen, damit dein K\u00f6nig einen Stich macht?', side: layout(), kind: 'big', opts: [{ h: SEATN[good], ok: true }, { h: SEATN[bad], ok: false }], good: `Richtig! Das Ass muss bei ${SEATN[good]} sitzen, also vor dem K\u00f6nig. Dann muss ${SEATN[good]} zuerst legen.`, bad: `Sitzt das Ass bei ${SEATN[bad]}, liegt es hinter dem K\u00f6nig und schnappt ihn sich.` };
+    const k = Math.random() < .5 ? good : bad;
+    return { q: `Du spielst klein von ${SEATN[low]} zum K\u00f6nig. Macht der K\u00f6nig einen Stich?`, side: layout(k), kind: 'big', opts: [{ h: 'Ja, der K\u00f6nig macht einen Stich', ok: k === good }, { h: 'Nein, das Ass schnappt ihn', ok: k === bad }],
+      good: k === good ? `Richtig! Das Ass sitzt bei ${SEATN[good]} vor dem K\u00f6nig. Legt ${SEATN[good]} das Ass, bleibst du klein. Legt ${SEATN[good]} klein, gewinnt der K\u00f6nig sofort.` : `Richtig, leider! Das Ass sitzt bei ${SEATN[bad]} hinter dem K\u00f6nig.`,
+      bad: `Schau, wo das Ass sitzt: Vor dem K\u00f6nig (bei ${SEATN[good]}) klappt es, dahinter nicht.` };
+  },
+  trumpfZiehen() {
+    const s = pick(SUITS), t = rnd(3);
+    if (t === 0) {
+      const a = 4 + rnd(2), b = 8 + rnd(3) - a, cs = shuffle(Array.from({ length: 13 }, (_, i) => i + 2)).slice(0, a + b), opp = 13 - a - b;
+      const n = cs.slice(0, b).sort((x, y) => y - x), m = cs.slice(b).sort((x, y) => y - x);
+      return { q: `${SU[s].n} ${sy(s)} ist Trumpf. Wie viele Tr\u00fcmpfe haben die Gegner?`, side: `<div class="lbl">Dein Partner</div>${rowC(n.map(r => ({ s, r })))}<div class="lbl">Du</div>${rowC(m.map(r => ({ s, r })))}`, kind: 'big',
+        opts: numOpts(opp, 1, 2), good: `Richtig! Ihr habt zusammen ${a + b} Tr\u00fcmpfe. 13 minus ${a + b} sind ${opp}.`, bad: 'Z\u00e4hl eure Tr\u00fcmpfe zusammen und zieh sie von 13 ab.' };
+    }
+    if (t === 1) {
+      const ours = 8 + rnd(2), opp = 13 - ours, r = 1 + rnd(2), left = opp - 2 * r;
+      return { q: `${SU[s].n} ${sy(s)} ist Trumpf, und ihr habt zusammen ${ours} Tr\u00fcmpfe. Du spielst ${r === 1 ? 'eine Runde' : 'zwei Runden'} Trumpf. Beide Gegner bedienen jedes Mal. Wie viele Tr\u00fcmpfe haben die Gegner jetzt noch?`, kind: 'big',
+        opts: [0, 1, 2, 3, 4].map(v => ({ h: String(v), ok: v === left })), good: `Richtig! Die Gegner hatten ${opp} Tr\u00fcmpfe, ${2 * r} davon sind gespielt. ${left ? `Es ${left === 1 ? 'ist noch 1' : 'sind noch ' + left} drau\u00dfen.` : 'Jetzt haben sie keinen mehr.'}`,
+        bad: `Die Gegner haben am Anfang 13 minus ${ours} Tr\u00fcmpfe. In jeder Runde legen sie zusammen zwei davon.` };
+    }
+    const o = pick(SUITS.filter(x => x !== s)), k = pick([0, 0, 2, 3]);
+    return { q: `${SU[s].n} ${sy(s)} ist Trumpf. Du bist am Ausspiel und hast hohe Tr\u00fcmpfe und dazu das ${SU[o].n}-Ass. Die Gegner haben ${k ? `noch ${k} Tr\u00fcmpfe` : 'keinen Trumpf mehr'}. Was spielst du?`, kind: 'big',
+      opts: [{ h: 'Einen hohen Trumpf', ok: k > 0 }, { h: `Das ${SU[o].n}-Ass`, ok: k === 0 }],
+      good: k ? 'Richtig! Erst holst du den Gegnern die Tr\u00fcmpfe weg. Dann kann niemand mehr dein Ass stechen.' : 'Richtig! Die Gegner haben keinen Trumpf mehr. Jetzt sind deine hohen Karten sicher, und deine Tr\u00fcmpfe hebst du dir auf.',
+      bad: k ? 'Vorsicht: Hat ein Gegner diese Farbe nicht, sticht er dein Ass. Zieh erst die Tr\u00fcmpfe.' : 'Die Gegner haben keinen Trumpf mehr. Noch mehr Trumpf zu spielen bringt nichts.' };
+  },
+  kurzPunkte() {
+    const T = pick(SUITS), val = n => [3, 2, 1][n] || 0, ex = h => SUITS.filter(s => s !== T).reduce((t, s) => t + val(len(h, s)), 0);
+    const h = until(() => deal().S, x => len(x, T) >= 3 && len(x, T) <= 5 && (ex(x) > 0 || Math.random() < .15)), e = ex(h);
+    const parts = SUITS.filter(s => s !== T && len(h, s) <= 2).map(s => `${SU[s].n}: ${len(h, s) === 0 ? 'keine Karte, 3 Punkte' : len(h, s) === 1 ? '1 Karte, 2 Punkte' : '2 Karten, 1 Punkt'}`);
+    return { q: `Ihr habt einen Fit in ${SU[T].n} ${sy(T)}. Wie viele Extrapunkte bekommst du f\u00fcr deine kurzen Farben?`, side: fan(h), kind: 'big', wide: true, opts: numOpts(e, 0, 2),
+      good: e ? `Richtig! ${parts.join('. ')}. Das ${e === 1 ? 'ist 1 Extrapunkt' : 'sind ' + e + ' Extrapunkte'}.` : 'Richtig! Du hast keine kurze Farbe, also gibt es keine Extrapunkte.',
+      bad: `Schau dir die drei anderen Farben an, nicht ${SU[T].n}: 2 Karten z\u00e4hlen 1 Punkt, 1 Karte z\u00e4hlt 2 Punkte, keine Karte z\u00e4hlt 3 Punkte.` };
+  },
+  ausspiel() {
+    const s = pick(SUITS), seq = Math.random() < .55; let rs;
+    if (seq) { const top = pick([14, 13, 12, 11]); rs = [top, top - 1, ...shuffle([2, 3, 4, 5, 6, 7, 8].filter(v => v < top - 2)).slice(0, 2).sort((a, b) => b - a)] }
+    else { const top = pick([13, 12]); rs = [top, ...until(() => shuffle([2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 3).sort((a, b) => b - a), r => r[0] - r[1] >= 2)] }
+    const want = seq ? rs[0] : rs[3], nm = r => RN[r] || r;
+    return { q: `Du bist Gegenspieler und spielst ${SU[s].n} ${sy(s)} aus. Welche Karte nimmst du?`, kind: 'cards',
+      opts: rs.map((r, i) => ({ h: cimg({ s, r }), ok: r === want, why: seq ? (i === 1 ? 'Fast! Von zwei hohen Nachbarn spielst du die obere. So wei\u00df dein Partner, dass du die n\u00e4chste auch hast.' : 'Du hast zwei hohe Nachbarn. Spiel die obere davon aus.') : (i === 0 ? 'Die hohe Karte steht allein. Heb sie auf und spiel klein.' : 'Fast! Ohne zwei hohe Nachbarn spielst du deine kleinste Karte.') })),
+      good: seq ? `Richtig! ${nm(rs[0])} und ${nm(rs[1])} sind Nachbarn. Du spielst die obere aus.` : 'Richtig! Ohne zwei hohe Nachbarn spielst du klein aus deiner langen Farbe.' };
+  },
+  zweiterDritter() {
+    const seats = duSeats(), s = pick(SUITS), third = Math.random() < .5, hi = pick(third ? [14, 13, 12] : [13, 12]);
+    const lows = shuffle([2, 3, 4, 5, 6, 7, 8, 9]), mine = [hi, ...lows.slice(0, 2).sort((a, b) => b - a)], lead = third ? 'N' : 'O';
+    const cards = third ? { N: { s, r: lows[2] }, O: { s, r: lows[3] } } : { O: { s, r: lows[2] } }, nm = d => P[seats[d]].n;
+    const want = third ? hi : mine[2];
+    return { q: third ? `${nm('N')} ist ${partnerOf(seats.N)} und spielt eine kleine Karte aus. ${nm('O')} legt auch klein. Du bist als Dritter dran. Welche Karte legst du?` : `${nm('O')} sitzt rechts von dir und spielt eine kleine Karte aus. Du bist als Zweiter dran. Welche Karte legst du?`,
+      side: trickTable(cards, lead, null, seats), kind: 'cards',
+      opts: mine.map((r, i) => ({ h: cimg({ s, r }), ok: r === want, why: third ? 'Als Dritter legst du hoch. Sonst gewinnen die Gegner den Stich ganz billig.' : (i === 0 ? `Als Zweiter legst du klein. Heb dir die hohe Karte auf, ${nm('N')} kommt ja noch dran.` : 'Fast! Leg deine kleinste Karte.') })),
+      good: third ? `Richtig! Dritter hoch. So hilfst du ${nm('N')}, und ${nm('W')} muss noch h\u00f6her legen, um zu gewinnen.` : `Richtig! Zweiter klein. ${nm('N')} kommt nach ${nm('W')} noch dran und kann den Stich holen.` };
+  },
+  meister(i) {
+    return GEN[pick(['punkteStiche', 'gegnerKarten', 'laenge', 'zumKoenig', 'trumpfZiehen', 'kurzPunkte', 'ausspiel', 'zweiterDritter', 'schnitt', 'sicher', 'sterne'])](i, {});
   },
   sterne() {
     const lvl = pick([1, 2, 3, 3, 4, 4, 5, 6]), st_ = lvl === 6 ? pick(['S', 'H', 'SA']) : lvl >= 4 ? (lvl === 4 ? pick(['S', 'H']) : pick(['C', 'D'])) : lvl === 3 ? pick(['SA', 'C', 'D', 'H']) : pick(['S', 'H', 'D', 'C', 'SA']);
@@ -1014,7 +1186,8 @@ function runPlay(ex, idx) {
   (async () => {
     let cfg, need, goalSide = 'NS', intro, game = false;
     if (mini) {
-      const d = PLAY.miniDeal(Math.random() < .7), pts = d.pts, nsSum = pts.N + pts.S;
+      const wantNS = ex.defend ? false : ex.ns ? true : Math.random() < .7;
+      const d = until(() => PLAY.miniDeal(wantNS), x => !ex.fit || !!PLAY.contract(x.hands, x.declarer).trump, 60), pts = d.pts, nsSum = pts.N + pts.S;
       await ask('Du sitzt im S\u00fcden. Z\u00e4hl zuerst deine Punkte. Wie viele hast du?', numOpts(pts.S, 0, 3), `Richtig, ${pts.S} Punkte!`, 'Z\u00e4hl die Figuren einzeln: Ass 4, K\u00f6nig 3, Dame 2, Bube 1.', fan(d.hands.S)); if (!live()) return;
       const ptab = tableTok(seats, null, true, Object.fromEntries(CW.map(x => [x, pts[x] + ' P'])));
       await ask(`Alle sagen ihre Punkte an. Du spielst mit ${nm('N')} zusammen. Welches Paar hat mehr Punkte und spielt?`, [{ h: `Wir: du und ${nm('N')}`, ok: d.ns }, { h: `Die anderen: ${nm('W')} und ${nm('O')}`, ok: !d.ns }],
@@ -1152,7 +1325,7 @@ function reveal() {
 }
 const suitsIn = t => t.replace(/[\u2660\u2665\u2666\u2663]/g, m => sy({ '\u2660': 'S', '\u2665': 'H', '\u2666': 'D', '\u2663': 'C' }[m]));
 const FRIEND = { brunton: 'erkl\u00e4rt alles in Ruhe', freddy: 'probiert alles sofort aus', marie: 'liebt schlaue Tricks', elke: 'merkt sich jede Karte' };
-const STCOL = ['#2f6fe0', '#d63346', '#23875a', '#b85c00', '#7a4fd0'];
+const STCOL = ['#2f6fe0', '#d63346', '#23875a', '#b85c00', '#7a4fd0', '#0b7f8c'];
 const floaters = `<div class="floaters" aria-hidden="true"><span style="left:46%;top:9%;--d:0s">\u2660</span><span style="left:60%;top:22%;--d:-2s">\u2665</span><span style="left:88%;top:8%;--d:-4s">\u2666</span><span style="left:74%;top:5%;--d:-1s">\u2663</span></div>`;
 const bridgePic = `<svg class="bridge" viewBox="0 0 420 230" role="img" aria-label="Die vier Freunde treffen sich auf einer Br\u00fccke">
   <rect x="70" y="176" width="280" height="26" rx="13" fill="#9fd0f2"/><path d="M100 190q14-10 28 0m36 0q14-10 28 0m36 0q14-10 28 0m36 0q14-10 28 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
@@ -1180,12 +1353,19 @@ const PRACTICE = { n: 0, practice: true, ex: [
   { kind: 'hcp', t: 'Punkte z\u00e4hlen', n: 6, from: 8 },
   { kind: 'miniBridge', t: 'Wer spielt, wer ist Dummy?', n: 8, from: 9 },
   { kind: 'trumpfSA', t: 'Trumpf oder Sans Atout?', n: 6, from: 10 },
+  { kind: 'punkteStiche', t: 'Punkte-Leiter: Wie viele Stiche?', n: 6, from: 10 },
   { kind: 'sicher', t: 'Sichere Stiche z\u00e4hlen', n: 8, from: 11 },
   { kind: 'gebotHoeher', t: 'Welches Gebot ist h\u00f6her?', n: 8, from: 12 },
   { kind: 'eroeffnen', t: 'Was er\u00f6ffnest du?', n: 8, from: 13 },
   { kind: 'antwort', t: 'Was antwortest du?', n: 8, from: 14 },
   { kind: 'schnitt', t: 'Der Schnitt', n: 8, from: 15 },
-  { kind: 'sterne', t: 'Wie viele Sterne?', n: 6, from: 16 }
+  { kind: 'sterne', t: 'Wie viele Sterne?', n: 6, from: 16 },
+  { kind: 'laenge', t: 'Kleine Karten ganz gro\u00df', n: 8, from: 17 },
+  { kind: 'zumKoenig', t: 'Zum K\u00f6nig hin spielen', n: 8, from: 18 },
+  { kind: 'trumpfZiehen', t: 'Tr\u00fcmpfe ziehen', n: 8, from: 19 },
+  { kind: 'kurzPunkte', t: 'Extrapunkte f\u00fcr kurze Farben', n: 6, from: 19 },
+  { kind: 'ausspiel', t: 'Welche Karte spielst du aus?', n: 8, from: 20 },
+  { kind: 'zweiterDritter', t: 'Zweiter klein, Dritter hoch', n: 8, from: 20 }
 ] };
 const GICON = ['<span class="sp">\u2660</span>', '<span class="he">\u2665</span>', '<svg viewBox="0 0 24 24"><path fill="#ffc83d" d="m12 2 3 6.6 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21.2l1.5-7L2 9.4l7-.8z"/></svg>'];
 const ptile = (e, i) => { const l = LESSONS[e.from - 1], did = st.done[0]?.[i];
@@ -1221,7 +1401,7 @@ function startPage() {
   $('#app').innerHTML = `
   <div class="hero">${floaters}<div class="wrap">
     <div class="txt"><span class="tag">Online-Kurs f\u00fcr Kinder ab 7</span><h1>Bridge lernen mit Brunton</h1>
-      <p>Vier Freunde, ein Tisch und 16 kurze Lektionen. Du schaust ein Video, \u00fcbst mit echten Spielkarten und spielst selbst mit. Dabei sammelst du N\u00fcsse.</p>
+      <p>Vier Freunde, ein Tisch und ${LESSONS.length} kurze Lektionen. Du schaust ein Video, \u00fcbst mit echten Spielkarten und spielst selbst mit. Dabei sammelst du N\u00fcsse.</p>
       <div class="cta"><a class="btn big" href="#lektion-${nextL.n}">\u25b6 ${doneN ? 'Weiter mit Lektion ' + nextL.n : 'Los geht\u2019s mit Lektion 1'}</a><a class="btn ghost" href="#ueben">\u00dcben und spielen</a></div></div>
     <div class="pic"><img src="kids/img/gruppe.webp" alt="Brunton der B\u00e4r, Freddy der Biber, Marie die F\u00fcchsin und Elke das Eichh\u00f6rnchen am Bridgetisch"></div>
   </div></div>
@@ -1259,7 +1439,7 @@ function lessonPage(n) {
   const figImg = L.focus === 'gruppe' ? 'gruppe' : L.focus;
   $('#app').innerHTML = `
   <div class="lhero ${L.focus === 'gruppe' ? 'grp' : ''}" style="--sc:${STCOL[L.stage - 1]}">${floaters}<div class="wrap">
-    <div class="txt"><a class="back" href="#start">\u2190 Alle Lektionen</a><span class="tag">Stufe ${L.stage}: ${STAGES[L.stage - 1]} \u00b7 Lektion ${L.n} von 16</span><h1>${L.title}</h1><p>${L.intro}</p></div>
+    <div class="txt"><a class="back" href="#start">\u2190 Alle Lektionen</a><span class="tag">Stufe ${L.stage}: ${STAGES[L.stage - 1]} \u00b7 Lektion ${L.n} von ${LESSONS.length}</span><h1>${L.title}</h1><p>${L.intro}</p></div>
     <div class="pic"><img src="kids/img/${figImg}.webp" alt=""></div>
   </div></div>
   <div class="steps" style="--sc:${STCOL[L.stage - 1]}"><div class="wrap"><button data-go="video"><b>1</b>Anschauen</button><button data-go="uebungen"><b>2</b>\u00dcben</button><button data-go="zuhause"><b>3</b>Zu Hause</button></div></div>
