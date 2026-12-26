@@ -29,6 +29,8 @@
 
   // ---------------- Einstellungen ----------------
   var DISPLAY_DEFAULTS = { theme: 'auto', four: false, robot: 'dd', speed: 'normal', showDD: true };
+  // Seit 26.12.2026 ist \u201egenau 9\u201c voreingestellt. Fr\u00fcher gespeicherte Einstellungen enthalten das alte 8-9 mit, ohne dass es jemand gew\u00e4hlt hat.
+  if (!App.store.get('nt2neu', 0)) { var altBid = App.store.get('bid', {}); if (altBid.nt2Invite === '8-9') { delete altBid.nt2Invite; App.store.set('bid', altBid); } App.store.set('nt2neu', 1); }
   App.settings = {
     bid: Object.assign({}, Bidder.DEFAULTS, App.store.get('bid', {})),
     sig: Object.assign({}, Play.SIG_DEFAULTS, App.store.get('sig', {})),

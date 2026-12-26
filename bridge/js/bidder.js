@@ -5,7 +5,7 @@
   var B = G.B;
   var SP = 0, HE = 1, DI = 2, CL = 3, NT = 4;
   var SN = ['\u2660', '\u2665', '\u2666', '\u2663', 'SA'];
-  var DEFAULTS = { rkcb: '0314', weak2: 'feature', twoOverOneNT: '15-17', vs1NT: 'natural', michaels: true, unusual: true, weakJumpOvercall: true, nt2Invite: '8-9' };
+  var DEFAULTS = { rkcb: '0314', weak2: 'feature', twoOverOneNT: '15-17', vs1NT: 'natural', michaels: true, unusual: true, weakJumpOvercall: true, nt2Invite: '9' };
 
   function bf(l, st) { return B.bidFrom(l, st); }
   function R(bid, expl, refs) { return { bid: bid, expl: expl, refs: refs || [] }; }
@@ -363,8 +363,8 @@
       if (hcp >= 18) return R('6N', '18\u201319 F: 6SA direkt (15\u201317 + 18 = 33+).', refs);
       if (hcp >= 16) return R('4N', '4SA quantitativ: 16\u201317, l\u00e4dt zu 6SA ein.', refs.concat(['KV-QUANT']));
       if (fl >= 10) return R('3N', '3SA: 10\u201315 FL ohne 4er-OF.', refs);
-      if (fl >= 8 && (set.nt2Invite === '8-9' || fl >= 9)) return R('2N', '2SA einladend: ' + fl + ' FL (Club: genau 9, Skript 8\u20139), keine 4er-OF.', refs);
-      return R('P', 'Passe: 0\u20137 Punkte ohne 5er-OF.', refs);
+      if (fl >= 8 && (set.nt2Invite === '8-9' || fl >= 9)) return R('2N', '2SA einladend: ' + fl + ' FL (' + (set.nt2Invite === '8-9' ? '8\u20139' : 'genau 9') + '), keine 4er-OF.', refs);
+      return R('P', 'Passe: 0\u2013' + (set.nt2Invite === '8-9' ? 7 : 8) + ' Punkte ohne 5er-OF.', refs);
     }
     if (hcp >= 13) return R('6N', '13+ F gegen\u00fcber 20\u201321: 6SA.', refs);
     if (hcp >= 11) return R('4N', '4SA quantitativ (11\u201312).', refs);

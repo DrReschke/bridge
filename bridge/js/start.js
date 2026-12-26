@@ -57,7 +57,7 @@
         sel('bid', 'michaels', [['true', 'ja'], ['false', 'nein']], 'Michaels-Cuebid', 'Im Club noch offen.') +
         sel('bid', 'unusual', [['true', 'ja'], ['false', 'nein']], 'Unusual 2SA', 'Im Club noch offen.') +
         sel('bid', 'weakJumpOvercall', [['true', 'schwach, Sechserfarbe'], ['false', 'nicht schwach']], 'Einmischung im Sprung') +
-        sel('bid', 'nt2Invite', [['8-9', '8 bis 9 FL'], ['9', 'genau 9 FL']], '1SA, dann 2SA als Einladung')) +
+        sel('bid', 'nt2Invite', [['9', 'genau 9 FL (Club)'], ['8-9', '8 bis 9 FL']], '1SA, dann 2SA als Einladung')) +
       grp('sig', 'Ausspiel und Markierung',
         sel('sig', 'akLead', [['A', 'Ass (Club)'], ['K', 'K\u00f6nig']], 'Ausspiel von A K') +
         sel('sig', 'leadSmall', [['35', '3./5. Karte (Club)'], ['figur', 'klein verspricht eine Figur']], 'Kleine Karte im Farbspiel') +
