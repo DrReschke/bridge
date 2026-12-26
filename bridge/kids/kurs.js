@@ -42,13 +42,16 @@ window.LESSONS = [
     ['b', 'Fast! Die Farben hei\u00dfen Treff \u2663, Karo \u2666, Coeur \u2665 und Pik \u2660. Jede Farbe hat 13 Karten.'],
     ['m', 'Und welche Farbe ist die st\u00e4rkste?'],
     ['b', 'Pik ist die h\u00f6chste, dann kommen Coeur und Karo, und Treff ist die kleinste. Klein f\u00e4ngt der Klee an, ganz oben steht der Spaten.'],
+    ['f', 'Also zwei Farben oben und zwei unten?'],
+    ['b', 'Genau! Pik und Coeur hei\u00dfen Oberfarben. Karo und Treff hei\u00dfen Unterfarben.'],
     ['e', 'In jeder Farbe gibt es eine Reihenfolge: 2, 3, 4 bis 10, dann Bube, Dame, K\u00f6nig und ganz oben das Ass.'],
     ['b', 'Beim Sortieren legt ihr jede Farbe zusammen: erst Pik, dann Coeur, dann Karo und ganz rechts Treff. Und jede Farbe von hoch nach niedrig.']],
-  learn: ['Ein Spiel hat 52 Karten: vier Farben mit je 13 Karten.', 'Die Farben von klein nach gro\u00df: Treff \u2663, Karo \u2666, Coeur \u2665, Pik \u2660.', 'In jeder Farbe: 2 bis 10, Bube, Dame, K\u00f6nig, Ass.', 'Ass, K\u00f6nig, Dame und Bube hei\u00dfen Figuren.', 'Coeur ist Franz\u00f6sisch und hei\u00dft Herz. Man spricht es \u201eK\u00f6r\u201c.'],
+  learn: ['Ein Spiel hat 52 Karten: vier Farben mit je 13 Karten.', 'Die Farben von klein nach gro\u00df: Treff \u2663, Karo \u2666, Coeur \u2665, Pik \u2660.', 'Pik \u2660 und Coeur \u2665 sind die Oberfarben. Karo \u2666 und Treff \u2663 sind die Unterfarben.', 'In jeder Farbe: 2 bis 10, Bube, Dame, K\u00f6nig, Ass.', 'Ass, K\u00f6nig, Dame und Bube hei\u00dfen Figuren.', 'Coeur ist Franz\u00f6sisch und hei\u00dft Herz. Man spricht es \u201eK\u00f6r\u201c.'],
   merk: 'Ass schl\u00e4gt K\u00f6nig, K\u00f6nig schl\u00e4gt Dame, und die Zwei schl\u00e4gt niemanden.',
   home: 'Gib dir 13 Karten und sortiere sie so schnell du kannst. Lass jemanden die Zeit stoppen und versuch, beim zweiten Mal schneller zu sein.',
   ex: [
     { kind: 'farbe', t: 'Welche Farbe ist h\u00f6her?', n: 5 },
+    { kind: 'oberUnter', t: 'Oberfarbe oder Unterfarbe?', n: 6 },
     { kind: 'karte', t: 'Welche Karte ist h\u00f6her?', n: 6 },
     { kind: 'figur', t: 'Figuren finden', n: 4 },
     { kind: 'sort', t: 'Karten sortieren', n: 4 }
@@ -194,7 +197,7 @@ window.LESSONS = [
     ['b', 'Z\u00e4hl in jeder Farbe deine Karten und die vom Dummy zusammen. Sind es acht oder mehr, wird diese Farbe Trumpf. Sonst spielt ihr Sans Atout, also ohne Trumpf.'],
     ['e', 'Zweitens: Teilspiel oder Vollspiel? Habt ihr zusammen 25 Punkte oder mehr, spielt ihr Vollspiel.'],
     ['m', 'Vollspiel hei\u00dft: 9 Stiche in Sans Atout, 10 in Pik oder Coeur, 11 in Karo oder Treff. Sonst reicht ein Teilspiel.']],
-  learn: ['Acht Karten zusammen in einer Farbe: Trumpf.', 'Keine acht Karten: Sans Atout, kurz SA. Das ist Franz\u00f6sisch und hei\u00dft \u201eohne Trumpf\u201c.', 'Ab 25 Punkten zusammen: Vollspiel.', 'Vollspiel: 9 Stiche in SA, 10 in \u2660/\u2665, 11 in \u2666/\u2663.', 'Bruntons Punkte-Leiter: 20 Punkte reichen meistens f\u00fcr 7 Stiche. Je 2 bis 3 Punkte mehr bringen einen Stich mehr. Mit Trumpf geht oft noch einer mehr.'],
+  learn: ['Acht Karten zusammen in einer Farbe: Trumpf.', 'Keine acht Karten: Sans Atout, kurz SA. Das ist Franz\u00f6sisch und hei\u00dft \u201eohne Trumpf\u201c.', 'Ab 25 Punkten zusammen: Vollspiel.', 'Vollspiel: 9 Stiche in SA, 10 in einer Oberfarbe (\u2660/\u2665), 11 in einer Unterfarbe (\u2666/\u2663).', 'Bruntons Punkte-Leiter: 20 Punkte reichen meistens f\u00fcr 7 Stiche. Je 2 bis 3 Punkte mehr bringen einen Stich mehr. Mit Trumpf geht oft noch einer mehr.'],
   merk: 'Acht Karten zusammen machen Trumpf, f\u00fcnfundzwanzig Punkte machen Vollspiel.',
   home: 'Legt bei einer Runde Mini-Bridge die zwei Bl\u00e4tter eines Teams offen hin und entscheidet gemeinsam: Trumpf oder Sans Atout?',
   ex: [
@@ -248,7 +251,7 @@ window.LESSONS = [
     ['m', 'Hast du f\u00fcnf oder mehr Pik oder Coeur, er\u00f6ffnest du in dieser Farbe. Sind beide gleich lang, nimmst du Pik.'],
     ['e', 'Sonst er\u00f6ffnest du in der l\u00e4ngeren Unterfarbe, Karo oder Treff. Bei je vier nimmst du Karo, bei je drei Treff.'],
     ['b', 'Und denkt dran: Warten ist auch Bridge.']],
-  learn: ['Unter 12 Punkten: Pass.', '15 bis 17 Punkte und gleichm\u00e4\u00dfig: 1SA.', 'F\u00fcnf Pik oder f\u00fcnf Coeur: 1\u2660 oder 1\u2665.', 'Sonst die l\u00e4ngere Unterfarbe: 1\u2666 oder 1\u2663.'],
+  learn: ['Unter 12 Punkten: Pass.', '15 bis 17 Punkte und gleichm\u00e4\u00dfig: 1SA.', 'F\u00fcnf Karten in einer Oberfarbe (Pik oder Coeur): 1\u2660 oder 1\u2665.', 'Sonst die l\u00e4ngere Unterfarbe (Karo oder Treff): 1\u2666 oder 1\u2663.'],
   merk: 'Zw\u00f6lf Punkte, dann geht es los.',
   home: 'Gebt Karten. Jeder z\u00e4hlt seine Punkte und sagt, was er er\u00f6ffnen w\u00fcrde. Die anderen pr\u00fcfen nach.',
   ex: [
@@ -528,7 +531,7 @@ if (typeof module !== 'undefined') module.exports = api;
 
 })();
 window.KidsHTML = "<svg width=\"0\" height=\"0\" style=\"position:absolute\" aria-hidden=\"true\">\n <symbol id=\"nut\" viewBox=\"0 0 32 32\"><path d=\"M16 9c7 0 11 5 11 11 0 6-5 9-11 9S5 26 5 20C5 14 9 9 16 9z\" fill=\"#b8742f\"/><path d=\"M7 14c0-5 4-9 9-9s9 4 9 9c-3-2-6-2-9-2s-6 0-9 2z\" fill=\"#7a4a1e\"/><path d=\"M16 3v4\" stroke=\"#5a3412\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><ellipse cx=\"12\" cy=\"20\" rx=\"2.5\" ry=\"4\" fill=\"#d9975a\"/></symbol>\n <symbol id=\"up\" viewBox=\"0 0 24 24\"><path fill=\"currentColor\" d=\"M2 10h4v12H2zM8 22h10c1 0 2-1 2-2l2-8c0-1-1-2-2-2h-6l1-5c0-1-1-3-3-3L8 10z\"/></symbol>\n</svg>\n<header class=\"bar\"><div class=\"wrap\">\n \n <nav class=\"nav\" aria-label=\"Bereiche\"><a href=\"#start\" id=\"navL\">Lektionen</a><a href=\"#ueben\" id=\"navU\">Spielplatz</a><a href=\"#lexikon\" id=\"navX\">Lexikon</a></nav>\n <button class=\"sndb\" id=\"snd\" aria-label=\"T\u00f6ne an oder aus\" aria-pressed=\"true\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 9v6h4l5 4V5L8 9z\" fill=\"currentColor\"/><path class=\"w\" d=\"M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><path class=\"x\" d=\"M16 9l6 6m0-6l-6 6\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button>\n <div class=\"nuts\" title=\"Gesammelte N\u00fcsse\"><svg class=\"nut\"><use href=\"#nut\"/></svg><span id=\"nutCount\">0</span></div>\n</div></header>\n<main id=\"app\"><div class=\"wrap\" style=\"padding:60px 18px\">Der Kurs wird geladen \u2026</div></main>\n<footer><div class=\"wrap\"><span>Bridge for Kids \u00b7 20 Lektionen mit Brunton, Freddy, Marie und Elke</span><span>Ein Online-Kurs f\u00fcr Kinder ab 7 Jahren</span></div></footer>";
-window.KidsTraining = {"play": 1, "playT": 2, "partner": 4, "sort": 5, "karte": 6, "farbe": 7, "austeilen": 8, "stich": 9, "spielen": 10, "stichT": 11, "zaehlen": 12, "hcp": 13, "miniBridge": 14, "trumpfSA": 15, "punkteStiche": 16, "sicher": 17, "gebotHoeher": 18, "eroeffnen": 19, "antwort": 20, "schnitt": 21, "sterne": 22, "laenge": 23, "zumKoenig": 24, "trumpfZiehen": 25, "kurzPunkte": 26, "ausspiel": 27, "zweiterDritter": 28};
+window.KidsTraining = {"play": 1, "playT": 2, "partner": 4, "sort": 5, "karte": 6, "farbe": 7, "oberUnter": 8, "austeilen": 9, "stich": 10, "spielen": 11, "stichT": 12, "zaehlen": 13, "hcp": 14, "miniBridge": 15, "trumpfSA": 16, "punkteStiche": 17, "sicher": 18, "gebotHoeher": 19, "eroeffnen": 20, "antwort": 21, "schnitt": 22, "sterne": 23, "laenge": 24, "zumKoenig": 25, "trumpfZiehen": 26, "kurzPunkte": 27, "ausspiel": 28, "zweiterDritter": 29};
 window.KidsKurs = function (document, location, addEventListener) {
 {
 /* ---------- Grunddaten ---------- */
@@ -658,6 +661,30 @@ const GEN = {
     const [a, b] = shuffle(SUITS).slice(0, 2), hi = SUITS.indexOf(a) < SUITS.indexOf(b) ? a : b;
     return { q: 'Welche Farbe ist h\u00f6her?', kind: 'big', opts: [a, b].map(s => ({ h: `<span class="sym">${sy(s)}</span>${SU[s].n}`, ok: s === hi })),
       good: `Richtig! ${SU[hi].n} ist h\u00f6her. Von klein nach gro\u00df: Treff, Karo, Coeur, Pik.`, bad: `Noch nicht. Die Reihenfolge ist Treff, Karo, Coeur, Pik. Klein f\u00e4ngt der Klee an, ganz oben steht der Spaten.` };
+  },
+  oberUnter(i) {
+    const OB = ['S', 'H'], UN = ['D', 'C'], art = s => OB.includes(s) ? 'Oberfarbe' : 'Unterfarbe', t = i % 4, ob = Math.random() < .5;
+    const merk = `Pik ${sy('S')} und Coeur ${sy('H')} sind die Oberfarben. Karo ${sy('D')} und Treff ${sy('C')} sind die Unterfarben.`;
+    const haus = 'Denk an die Reihenfolge: Die zwei hohen Farben wohnen oben, die zwei kleinen unten.';
+    if (t === 0) {
+      const c = { s: pick(ob ? OB : UN), r: 2 + rnd(13) };
+      return { q: `Du hast ${cname(c)} in der Hand. Ist ${SU[c.s].n} eine Oberfarbe oder eine Unterfarbe?`, side: `<div class="lone">${cimg(c, 'lg')}</div>`, kind: 'big', opts: textOpts(['Oberfarbe', 'Unterfarbe'], art(c.s)),
+        good: `Richtig! ${SU[c.s].n} ${sy(c.s)} ist eine ${art(c.s)}. ${merk}`, bad: `Noch nicht. ${merk}` };
+    }
+    if (t === 1) {
+      const one = pick(ob ? OB : UN), W = ob ? 'Oberfarbe' : 'Unterfarbe';
+      return { q: `Welche Farbe ist eine ${W}?`, kind: 'big', opts: shuffle([one, ...(ob ? UN : OB)]).map(s => ({ h: `<span class="sym">${sy(s)}</span>${SU[s].n}`, ok: s === one })),
+        good: `Richtig! ${SU[one].n} ${sy(one)} ist eine ${W}. ${merk}`, bad: `Noch nicht. ${haus} ${merk}` };
+    }
+    if (t === 2) {
+      const h = deal().S, [a, b] = ob ? OB : UN, n = len(h, a) + len(h, b), W = ob ? 'Oberfarben' : 'Unterfarben';
+      return { q: `Wie viele Karten hast du in den ${W}?`, side: fan(h), kind: 'big', wide: true, opts: numOpts(n, 0, 2),
+        good: `Richtig! ${len(h, a)} ${SU[a].n} und ${len(h, b)} ${SU[b].n}, das sind zusammen ${n} Karten in den ${W}.`, bad: `Die ${W} sind ${SU[a].n} ${sy(a)} und ${SU[b].n} ${sy(b)}. Z\u00e4hl diese Karten zusammen.` };
+    }
+    const ranks = shuffle([2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]), ziel = { s: pick(ob ? OB : UN), r: ranks[0] }, W = ob ? 'Oberfarbe' : 'Unterfarbe';
+    const rest = [1, 2, 3].map(k => ({ s: (ob ? UN : OB)[k % 2], r: ranks[k] }));
+    return { q: `Welche Karte geh\u00f6rt zu einer ${W}?`, kind: 'cards', opts: shuffle([ziel, ...rest]).map(c => ({ h: cimg(c), ok: c === ziel })),
+      good: `Richtig! ${cname(ziel)}: ${SU[ziel.s].n} ${sy(ziel.s)} ist eine ${W}.`, bad: `Noch nicht. ${merk}` };
   },
   karte() {
     const s = pick(SUITS), [a, b] = shuffle(Array.from({ length: 13 }, (_, i) => i + 2)).slice(0, 2).map(r => ({ s, r })), hi = a.r > b.r ? a : b;
@@ -1346,6 +1373,7 @@ const PRACTICE = { n: 0, practice: true, ex: [
   { kind: 'sort', t: 'Karten sortieren', n: 4, from: 2 },
   { kind: 'karte', t: 'Welche Karte ist h\u00f6her?', n: 8, from: 2 },
   { kind: 'farbe', t: 'Welche Farbe ist h\u00f6her?', n: 6, from: 2 },
+  { kind: 'oberUnter', t: 'Oberfarbe oder Unterfarbe?', n: 8, from: 2 },
   { kind: 'austeilen', t: 'Karten austeilen', n: 2, from: 3 },
   { kind: 'stich', t: 'Wer gewinnt den Stich?', n: 8, from: 4 },
   { kind: 'spielen', t: 'Welche Karte darfst du legen?', n: 8, from: 5 },

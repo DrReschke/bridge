@@ -3,6 +3,7 @@
 window.KidsLexikon = [
   ['Karten und Punkte', 'brunton', [
     ['Welche Karte ist die h\u00f6chste?', 'Das Ass ist der Chef. Danach kommen K\u00f6nig, Dame und Bube, dann die 10 und immer weiter runter bis zur 2.', 'S14 S13 S12 S11 S10', 2, 'karte'],
+    ['Was sind Oberfarben und Unterfarben?', 'Pik und Coeur sind die zwei hohen Farben, sie hei\u00dfen Oberfarben. Karo und Treff sind die zwei kleinen, sie hei\u00dfen Unterfarben.', 'S14 H14 D14 C14', 2, 'oberUnter'],
     ['Was hei\u00dft Figur?', 'Ass, K\u00f6nig, Dame und Bube hei\u00dfen Figuren. Sie sind stark und bringen Punkte. Alle anderen Karten sind kleine Karten.', 'H14 H13 H12 H11', 2, 'karte'],
     ['Wie viele Punkte bringt eine Karte?', 'Ass 4, K\u00f6nig 3, Dame 2, Bube 1. Alle anderen Karten z\u00e4hlen null. Zusammen gibt es im ganzen Spiel 40 Punkte.', 'S14 S13 S12 S11', 8, 'hcp'],
     ['Wann ist mein Blatt gut?', 'Es gibt 40 Punkte f\u00fcr vier Spieler, also hat jeder ungef\u00e4hr 10. Mit 12 oder mehr Punkten hast du ein starkes Blatt.', '', 8, 'hcp'],
