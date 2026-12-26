@@ -265,8 +265,8 @@ window.LESSONS = [
     ['e', 'Mit Fit hebst du: mit 6 bis 10 Punkten auf 2, mit 11 oder 12 auf 3, mit 13 oder mehr gleich auf 4. Das ist Vollspiel.'],
     ['f', 'Und ohne Fit?'],
     ['b', 'Mit einer eigenen Vierer-Farbe nennst du sie auf der Einer-Stufe. Sonst sagst du mit 6 bis 10 Punkten 1SA.'],
-    ['m', 'Und auf 1SA vom Partner: bis 7 Punkte Pass, mit 8 oder 9 Punkten 2SA, ab 10 Punkten 3SA.']],
-  learn: ['Unter 6 Punkten: Pass.', 'Drei Karten in Partners Oberfarbe: Fit, also heben.', '6\u201310 Punkte heben auf 2, 11\u201312 auf 3, ab 13 auf 4.', 'Kein Fit, keine neue Farbe, 6\u201310 Punkte: 1SA.', 'Auf 1SA: bis 7 Pass, 8 oder 9 = 2SA, ab 10 = 3SA.'],
+    ['m', 'Und auf 1SA vom Partner: bis 8 Punkte Pass, mit genau 9 Punkten 2SA, ab 10 Punkten 3SA.']],
+  learn: ['Unter 6 Punkten: Pass.', 'Drei Karten in Partners Oberfarbe: Fit, also heben.', '6\u201310 Punkte heben auf 2, 11\u201312 auf 3, ab 13 auf 4.', 'Kein Fit, keine neue Farbe, 6\u201310 Punkte: 1SA.', 'Auf 1SA: bis 8 Pass, genau 9 = 2SA, ab 10 = 3SA.'],
   merk: 'Fit und f\u00fcnfundzwanzig, dann geht es ins Vollspiel.',
   home: 'Einer er\u00f6ffnet 1\u2665, 1\u2660 oder 1SA, der Partner sucht die richtige Antwort. Dann tauscht ihr.',
   ex: [
@@ -837,12 +837,13 @@ const GEN = {
       good: 'Richtig! ' + ansWhy(r, M, want), bad: 'Noch nicht. ' + ansWhy(r, M, want) };
   },
   antwortSA() {
-    const r = until(() => deal().S, h => hcp(h) >= 4 && hcp(h) <= 14 && SUITS.every(s => len(h, s) <= 4)), p = hcp(r), pk = pick(KEYS);
-    const want = p <= 7 ? 'Pass' : p <= 9 ? '2SA' : '3SA';
+    const sa = p => p <= 8 ? 'Pass' : p === 9 ? '2SA' : '3SA', ziel = pick(['Pass', '2SA', '3SA']);
+    const r = until(() => deal().S, h => hcp(h) >= 4 && hcp(h) <= 14 && SUITS.every(s => len(h, s) <= 4) && sa(hcp(h)) === ziel), p = hcp(r), pk = pick(KEYS);
+    const want = sa(p);
     return { q: `${P[pk].n} ist ${partnerOf(pk)} und er\u00f6ffnet 1SA. Das zeigt 15 bis 17 Punkte. Du hast ${p} Punkte. Was antwortest du?`, side: fan(r), kind: 'big', wide: true,
       opts: ['Pass', '2SA', '3SA'].map(b => ({ h: `<span class="bid">${bidH(b)}</span>`, ok: b === want })),
-      good: `Richtig! ${p} Punkte: ${want === 'Pass' ? 'Bis 7 Punkte reicht es nicht f\u00fcr ein Vollspiel, also Pass.' : want === '2SA' ? 'Mit 8 oder 9 Punkten sagst du 2SA. Das hei\u00dft: Vielleicht reicht es f\u00fcr ein Vollspiel.' : 'Ab 10 Punkten habt ihr zusammen mindestens 25, also 3SA.'}`,
-      bad: 'Auf 1SA: bis 7 Punkte Pass, mit 8 oder 9 Punkten 2SA, ab 10 Punkten 3SA.' };
+      good: `Richtig! ${p} Punkte: ${want === 'Pass' ? 'Bis 8 Punkte reicht es nicht f\u00fcr ein Vollspiel, also Pass.' : want === '2SA' ? 'Mit genau 9 Punkten sagst du 2SA. Das hei\u00dft: Vielleicht reicht es f\u00fcr ein Vollspiel.' : 'Ab 10 Punkten habt ihr zusammen mindestens 25, also 3SA.'}`,
+      bad: 'Auf 1SA: bis 8 Punkte Pass, mit genau 9 Punkten 2SA, ab 10 Punkten 3SA.' };
   },
   schnitt() {
     const s = pick(SUITS), top = Math.random() < .75 ? 'N' : 'S', low = OPP[top], good = top === 'N' ? 'W' : 'O', bad = OPP[good];
