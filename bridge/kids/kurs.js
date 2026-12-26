@@ -43,7 +43,7 @@ window.LESSONS = [
     ['m', 'Und welche Farbe ist die st\u00e4rkste?'],
     ['b', 'Pik ist die h\u00f6chste, dann kommen Coeur und Karo, und Treff ist die kleinste. Klein f\u00e4ngt der Klee an, ganz oben steht der Spaten.'],
     ['e', 'In jeder Farbe gibt es eine Reihenfolge: 2, 3, 4 bis 10, dann Bube, Dame, K\u00f6nig und ganz oben das Ass.'],
-    ['b', 'Beim Sortieren legt ihr jede Farbe zusammen, rot und schwarz abwechselnd, und jede Farbe von hoch nach niedrig.']],
+    ['b', 'Beim Sortieren legt ihr jede Farbe zusammen: erst Pik, dann Coeur, dann Karo und ganz rechts Treff. Und jede Farbe von hoch nach niedrig.']],
   learn: ['Ein Spiel hat 52 Karten: vier Farben mit je 13 Karten.', 'Die Farben von klein nach gro\u00df: Treff \u2663, Karo \u2666, Coeur \u2665, Pik \u2660.', 'In jeder Farbe: 2 bis 10, Bube, Dame, K\u00f6nig, Ass.', 'Ass, K\u00f6nig, Dame und Bube hei\u00dfen Figuren.', 'Coeur ist Franz\u00f6sisch und hei\u00dft Herz. Man spricht es \u201eK\u00f6r\u201c.'],
   merk: 'Ass schl\u00e4gt K\u00f6nig, K\u00f6nig schl\u00e4gt Dame, und die Zwei schl\u00e4gt niemanden.',
   home: 'Gib dir 13 Karten und sortiere sie so schnell du kannst. Lass jemanden die Zeit stoppen und versuch, beim zweiten Mal schneller zu sein.',
@@ -480,7 +480,7 @@ const asp = k => P[k].f ? 'Alleinspielerin' : 'Alleinspieler';
 /* ---------- Karten ---------- */
 const SU = { S: { n: 'Pik', f: 'pik', c: 'sp', y: '\u2660' }, H: { n: 'Coeur', f: 'coeur', c: 'he', y: '\u2665' }, D: { n: 'Karo', f: 'karo', c: 'di', y: '\u2666' }, C: { n: 'Treff', f: 'treff', c: 'cl', y: '\u2663' } };
 const SUITS = ['S', 'H', 'D', 'C'];                    // Rang: Pik > Coeur > Karo > Treff
-const SORT = ['S', 'H', 'C', 'D'];                     // Anzeige: rot/schwarz abwechselnd
+const SORT = SUITS;                                    // Anzeige immer nach Rang: Pik, Coeur, Karo, Treff
 const RN = { 11: 'Bube', 12: 'Dame', 13: 'K\u00f6nig', 14: 'Ass' }, RF = { 11: 'bube', 12: 'dame', 13: 'koenig', 14: 'ass' }, RS = { 11: 'B', 12: 'D', 13: 'K', 14: 'A' };
 const HCP = { 14: 4, 13: 3, 12: 2, 11: 1 };
 const sy = s => `<span class="${SU[s].c}">${SU[s].y}</span>`;
@@ -886,10 +886,10 @@ function runSort(ex, idx) {
     const order = mixed ? sortHand(cards) : cards.slice().sort((a, b) => b.r - a.r);
     let k = 0, fault = false;
     $('#stage').innerHTML = `<div class="panel one"><div><h3>${ex.t} <small>${i + 1} von ${ex.n}</small></h3>
-      <div class="q">${mixed ? 'Sortier das Blatt: Pik, Coeur, Treff, Karo, und jede Farbe von hoch nach niedrig. Tipp die Karten der Reihe nach an.' : 'Tipp die Karten von der h\u00f6chsten zur niedrigsten an.'}</div>
+      <div class="q">${mixed ? 'Sortier das Blatt: Pik, Coeur, Karo, Treff, und jede Farbe von hoch nach niedrig. Tipp die Karten der Reihe nach an.' : 'Tipp die Karten von der h\u00f6chsten zur niedrigsten an.'}</div>
       <div class="row pool">${cards.map((c, j) => `<button class="cbtn fc" style="--i:${j}" data-j="${j}">${cimg(c)}</button>`).join('')}</div>
       <div class="lbl">Dein Blatt</div><div class="row dest" id="dest"></div>
-      ${say(mixed ? 'Zuerst alle Pik, dann Coeur, dann Treff, dann Karo.' : 'Ganz oben steht das Ass.')}${meter(i, ex.n)}<div id="go"></div></div></div>`;
+      ${say(mixed ? 'Zuerst alle Pik, dann Coeur, dann Karo, dann Treff.' : 'Ganz oben steht das Ass.')}${meter(i, ex.n)}<div id="go"></div></div></div>`;
     $$('.pool .cbtn').forEach(b => b.onclick = () => {
       const c = cards[+b.dataset.j];
       if (same(c, order[k])) { k++; b.remove(); $('#dest').insertAdjacentHTML('beforeend', cimg(c)); if (k === order.length) { if (!fault) { ok++; addNut($('#dest')) } else snd('ok'); i++; setSay(fault ? 'Fertig sortiert!' : 'Perfekt sortiert!', 'good'); $('#go').innerHTML = `<button class="btn" id="nx">${i >= ex.n ? 'Fertig' : 'Weiter'}</button>`; $('#nx').onclick = round } }
