@@ -2,7 +2,7 @@ import { createHash, timingSafeEqual } from "node:crypto";
 import { getStore } from "@netlify/blobs";
 
 // Ablage in Frankfurt; die Region muss bei jedem Zugriff gleich sein.
-export const ablage = (name: "meister" | "korrekturen" | "feedback") =>
+export const ablage = (name: "meister" | "korrekturen" | "feedback" | "raeume") =>
   getStore({ name, region: "eu-central-1", consistency: "strong" });
 
 export const hash = (text: string) => createHash("sha256").update(text).digest("hex");

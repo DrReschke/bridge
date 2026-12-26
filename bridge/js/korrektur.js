@@ -50,21 +50,7 @@
     if (m[1] === 'lektion') { var l = G.Learn && G.Learn.map[m[2]]; return l ? l.th : null; }
     var e = App.kbMap[m[2]]; return e ? e.b : null;
   };
-  // Reizung ohne f\u00fchrende Passe vergleichen
-  function kern(a) { var i = 0; while (i < a.length && a[i] === 'P') i++; return a.slice(i).join(' '); }
-  K.gebot = function (auction, hand) {
-    if (!K.regeln.length) return null;
-    var k = kern(auction);
-    for (var i = K.regeln.length - 1; i >= 0; i--) {
-      var r = K.regeln[i], b = r.bedingung || {}; if (kern(r.reizung) !== k) continue;
-      var f = B.hcp(hand), L = B.lens(hand);
-      if (b.fMin != null && f < b.fMin || b.fMax != null && f > b.fMax) continue;
-      if (b.ausgeglichen != null && B.isBalanced(hand) !== !!b.ausgeglichen) continue;
-      if (Object.keys(b.laenge || {}).some(function (s) { var n = L['SHDC'.indexOf(s)], g = b.laenge[s]; return n < g[0] || n > g[1]; })) continue;
-      return { bid: r.gebot, expl: r.erklaerung + ' (Club-Korrektur)' };
-    }
-    return null;
-  };
+  K.gebot = function (auction, hand) { return G.Bidder.ausRegeln(K.regeln, auction, hand); };
 
   // ---------- anwenden ----------
   function anwenden() {

@@ -12,12 +12,13 @@ Bridge analysieren, lernen, üben und nachschlagen, dazu der Kinderkurs „Bridg
 | Ordner | Inhalt |
 |---|---|
 | `bridge/` | die Seite |
-| `netlify/functions/` | Meldungen speichern, Meister-Zugang, Antworten des Bridge-Mate |
+| `netlify/functions/` | Meldungen speichern, Meister-Zugang, Antworten des Bridge-Mate, Partner-Training |
 | `bridge-app/` | frühere App „Bridge-Schule“, ihre Inhalte stecken in „Lernen“ und „Üben“ |
 
 ## Server
 
 - Meldungen, Korrekturen und der Meister-Schlüssel liegen in Netlify Blobs (Region Frankfurt).
+- Partner-Training: Jeder Raum ist ein Eintrag in Netlify Blobs. Der Server teilt aus, zeigt jedem nur das eigene Blatt und reizt für die Gegner mit demselben Rechner wie die Seite (`bridge/js/bidder.js`). 30 Tage unbenutzte Räume löscht `raum-putzen` täglich.
 - `EINRICHTUNGSCODE` (Umgebungsvariable, mindestens 16 Zeichen) erlaubt einmal, das Meister-Passwort festzulegen. Für ein neues Passwort einen neuen Code setzen und neu veröffentlichen.
 - Der Bridge-Mate antwortet über Netlifys AI Gateway mit Claude Opus 5.6, nur für den angemeldeten Meister, weil es Netlify-Guthaben kostet.
 

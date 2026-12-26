@@ -1174,5 +1174,21 @@
     return { auction: auction, notes: notes };
   }
 
-  G.Bidder = { suggest: suggest, bidDeal: bidDeal, explainCall: explainCall, evalHand: evalHand, DEFAULTS: DEFAULTS, analyse: analyse };
+  // Vom Meister freigegebene Reizregeln (korrektur.js, Partner-Training); die neueste passende gilt
+  function kern(a) { var i = 0; while (i < a.length && a[i] === 'P') i++; return a.slice(i).join(' '); } // ohne f\u00fchrende Passe
+  function ausRegeln(regeln, auction, hand) {
+    if (!regeln.length) return null;
+    var k = kern(auction);
+    for (var i = regeln.length - 1; i >= 0; i--) {
+      var r = regeln[i], b = r.bedingung || {}; if (kern(r.reizung) !== k) continue;
+      var f = B.hcp(hand), L = B.lens(hand);
+      if (b.fMin != null && f < b.fMin || b.fMax != null && f > b.fMax) continue;
+      if (b.ausgeglichen != null && B.isBalanced(hand) !== !!b.ausgeglichen) continue;
+      if (Object.keys(b.laenge || {}).some(function (s) { var n = L['SHDC'.indexOf(s)], g = b.laenge[s]; return n < g[0] || n > g[1]; })) continue;
+      return { bid: r.gebot, expl: r.erklaerung + ' (Club-Korrektur)' };
+    }
+    return null;
+  }
+
+  G.Bidder = { ausRegeln: ausRegeln, suggest: suggest, bidDeal: bidDeal, explainCall: explainCall, evalHand: evalHand, DEFAULTS: DEFAULTS, analyse: analyse };
 })(typeof window !== 'undefined' ? window : globalThis);

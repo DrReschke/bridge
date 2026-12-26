@@ -33,8 +33,9 @@
       return App.miniSpiel($('#uB', el), id, function (ok) { if (ok) { var s = App.store.get('karten', {}); s[id] = 1; App.store.set('karten', s); } });
     }
     if (a === 'mix') return mix(el);
+    if (a === 'partner') return App.partner(el, id);
     function tile(h, big, t, p) { return '<a class="tile" href="#ueben/' + h + '"><div class="big">' + App.txt(big) + '</div><h3>' + t + '</h3><p>' + App.txt(p) + '</p></a>'; }
-    el.innerHTML = '<h1>\u00dcben</h1><div class="panel lhead"><div><h2 style="margin:0 0 .2em">Freies Blatt</h2><p style="margin:0">Reize und spiele ein ganzes Blatt gegen den Computer. Zu jedem Gebot bekommst du eine R\u00fcckmeldung.</p></div><a class="btn pri big" href="#ueben/frei" id="uNeu">Karten austeilen</a></div><h2 class="sech">Gezielt trainieren</h2><div class="tiles">' +
+    el.innerHTML = '<h1>\u00dcben</h1><div class="panel lhead"><div><h2 style="margin:0 0 .2em">Freies Blatt</h2><p style="margin:0">Reize und spiele ein ganzes Blatt gegen den Computer. Zu jedem Gebot bekommst du eine R\u00fcckmeldung.</p></div><a class="btn pri big" href="#ueben/frei" id="uNeu">Karten austeilen</a></div><div class="panel lhead" style="margin-top:14px"><div><h2 style="margin:0 0 .2em">Zu zweit reizen</h2><p style="margin:0">Du und dein Partner, jeder am eigenen Ger\u00e4t. Ihr reizt dasselbe Blatt und seht danach gemeinsam, was gepasst hat.</p></div><a class="btn pri big" href="#ueben/partner">Partner einladen</a></div><h2 class="sech">Gezielt trainieren</h2><div class="tiles">' +
       tile('reizen', '1\u2665', 'Reizen', 'Ein Gebot zu einem Thema, immer neue Bl\u00e4tter.') + tile('spielen', '\u2660A', 'Spielen', 'Alleinspiel und Gegenspiel nach Themen.') +
       tile('ausspiel', '\u26665', 'Ausspielen', 'Die erste Karte: welche und warum?') + tile('markieren', '\u26639', 'Markieren', 'Mit kleinen Karten etwas sagen.') +
       tile('karten', '\u2665B', 'Karten\u00fcbungen', 'Kurze Aufgaben zu Schnitt, Ducken und mehr.') + tile('mix', '?', 'Gemischte Fragen', 'Quer durch den Kurs. Was nicht sitzt, kommt \u00f6fter.') + '</div>';
