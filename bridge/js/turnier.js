@@ -91,6 +91,27 @@
   function prozent(n) { return String(n).replace('.', ',') + ' %'; }
   function karte(k) { return k ? B.cardHTML('SHDC'.indexOf(k[0]), B.RANK_PBN.indexOf(k[1])) : ''; }
   App.turnierTisch = meinTisch;
+  // Wer auf welchem Platz sa\u00df: { namen: [N, O, S, W], cls, tausch: Seiten, deren Pl\u00e4tze der DBV nicht kennt }
+  // Gemerkt wird ein Tausch nur f\u00fcr das eigene Paar (dbvplatz), f\u00fcr die anderen gilt er, solange das Turnier offen ist.
+  App.turnierPlaetze = function (T, t) {
+    var m = meinTisch(T, t); if (!m) return null;
+    var namen = [], cls = [], tausch = [];
+    [m.ns, m.ow].forEach(function (id, a) {
+      var p = T.paare.filter(function (x) { return x.id === id; })[0], fest = m.leute && m.leute[a] && m.leute[a + 2] ? [m.leute[a], m.leute[a + 2]] : null, n = fest || (p && p.spieler) || [paarName(T, id), paarName(T, id)];
+      if (!fest && p && p.spieler) { tausch.push(a); if (getauscht(T, id, a)) n = [n[1], n[0]]; }
+      namen[a] = n[0]; namen[a + 2] = n[1]; cls[a] = cls[a + 2] = id === T.ich ? 'wir' : 'die';
+    });
+    return { namen: namen, cls: cls, tausch: tausch };
+  };
+  function getauscht(T, id, a) { var k = a + paarName(T, id); return T.dreh && k in T.dreh ? T.dreh[k] : id === T.ich && !!App.store.get('dbvplatz', {})[k]; }
+  App.turnierTausch = function (T, t, a) {
+    var m = meinTisch(T, t), id = a ? m.ow : m.ns, k = a + paarName(T, id), neu = !getauscht(T, id, a);
+    (T.dreh = T.dreh || {})[k] = neu;
+    if (id === T.ich) { var g = App.store.get('dbvplatz', {}); g[k] = neu; App.store.set('dbvplatz', g); }
+  };
+  App.turnierTauschHTML = function (pl) {
+    return !pl || !pl.tausch.length ? '' : '<div class="tplatz"><p class="small muted">Beim DBV steht nur, welches Paar hier sa\u00df, nicht wer auf welchem Platz. Stimmt es nicht, tausche:</p><div class="row">' + pl.tausch.map(function (a) { return '<button type="button" class="btn sm" data-platz="' + a + '">' + (a ? 'Ost und West' : 'Nord und S\u00fcd') + ' tauschen</button>'; }).join('') + '</div></div>';
+  };
   // Eigenes Paar: zuerst \u00fcber die DBV-Anmeldung, sonst die zuletzt gew\u00e4hlten Namen
   App.turnierPaar = function (g) {
     if (g.ich) return g.ich;
@@ -98,7 +119,7 @@
   };
   App.turnierKopf = function (T, t, stand) {
     var m = meinTisch(T, t), seite = m && (m.ns === T.ich ? 0 : 1), h = '<section class="tkarte" aria-label="Turnier"><div class="tk1"><h2>Board ' + t.nr + '</h2><span>' + esc(T.titel) + '</span></div>';
-    h += '<label class="f" for="tIch">Euer Paar<select id="tIch"><option value="">Bitte w\u00e4hlen</option>' + T.paare.map(function (p) { return '<option value="' + esc(p.id) + '"' + (p.id === T.ich ? ' selected' : '') + '>' + esc(p.name) + '</option>'; }).join('') + '</select></label>';
+    h += '<label class="f" for="tIch">Euer Paar<select id="tIch"' + (m ? ' class="wir"' : '') + '><option value="">Bitte w\u00e4hlen</option>' + T.paare.map(function (p) { return '<option value="' + esc(p.id) + '"' + (p.id === T.ich ? ' selected' : '') + '>' + esc(p.name) + '</option>'; }).join('') + '</select></label>';
     h += '<p>Teiler ' + B.SEAT_NAMES[t.dealer] + ', Gefahr ' + ({ None: 'keiner', NS: 'Nord/S\u00fcd', EW: 'Ost/West', All: 'alle' })[t.vul] + '. ' +
       (m ? 'Ihr wart ' + (seite ? 'Ost/West' : 'Nord/S\u00fcd') + ': <b>' + kHTML(m.kontrakt) + '</b>' + (ergebnis(m.kontrakt) ? ', ' + ergebnis(m.kontrakt) : '') + (m.prozent != null ? ', ' + prozent(seite ? Math.round(1000 - m.prozent * 10) / 10 : m.prozent) + ' f\u00fcr euch' : '') + '.' : T.ich ? 'Euer Paar hat dieses Board nicht gespielt.' : 'W\u00e4hle dein Paar, dann siehst du euer Ergebnis.') + '</p>';
     return h + '<button type="button" class="btn' + (stand ? '' : ' pri') + '" id="tStand">Wie im Turnier</button></section>';

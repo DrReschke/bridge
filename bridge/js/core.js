@@ -364,14 +364,16 @@
       return '<div class="hrow"><span class="hs ' + B.suitClass(s) + '">' + B.SUITS[s] + '</span><span class="hc">' + (rs || '<span class="void">\u2013</span>') + '</span></div>';
     }).join('');
     var info = opts.info === false ? '' : '<div class="hinfo">' + B.hcp(hand) + ' F \u00b7 ' + B.lens(hand).join('-') + '</div>';
-    return '<div class="hand' + (opts.cls ? ' ' + opts.cls : '') + '">' + (opts.title ? '<div class="htitle">' + opts.title + '</div>' : '') + rows + info + '</div>';
+    return '<div class="hand' + (opts.cls ? ' ' + opts.cls : '') + '">' + (opts.title ? '<div class="htitle">' + opts.title + '</div>' : '') + (opts.name ? '<div class="hname">' + B.esc(opts.name) + '</div>' : '') + rows + info + '</div>';
   };
+  // Name und Seite (wir/die) an eine Hand schreiben; pl kommt aus App.turnierPlaetze
+  B.platz = function (pl, p, o) { if (pl) { o.name = pl.namen[p]; o.cls = pl.cls[p]; } return o; };
   B.dealHTML = function (h, opts) {
     opts = opts || {};
     var show = opts.show || [1, 1, 1, 1];
     function cell(p) {
       var t = '<span>' + B.SEAT_NAMES[p] + '</span>' + (opts.dealer === p ? '<span class="badge">Teiler</span>' : '');
-      return show[p] ? B.handHTML(h[p], { title: t }) : '<div class="hand hidden-hand"><div class="htitle">' + t + '</div><div class="muted">verdeckt</div></div>';
+      return show[p] ? B.handHTML(h[p], B.platz(opts.plaetze, p, { title: t })) : '<div class="hand hidden-hand"><div class="htitle">' + t + '</div><div class="muted">verdeckt</div></div>';
     }
     var mid = '<div class="compass' + (opts.center ? '' : ' plain') + '"><div>N</div><div><span>W</span><span>O</span></div><div>S</div>' + (opts.center || '') + '</div>';
     return '<div class="deal"><div class="dN">' + cell(0) + '</div><div class="dW">' + cell(3) + '</div><div class="dC">' + mid + '</div><div class="dE">' + cell(1) + '</div><div class="dS">' + cell(2) + '</div></div>';

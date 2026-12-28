@@ -322,6 +322,10 @@ figure.viz,.viz.lite{margin:20px 0;padding:20px 18px 16px;border-radius:16px;bac
 .tkarte{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:6px 24px;align-items:end;background:var(--panel);border-radius:18px;padding:16px 18px;margin-top:14px}
 .tkarte h2{margin:0;font-size:28px;line-height:1.1}.tk1 span{color:var(--muted)}.tkarte p{grid-column:1/-1;margin:6px 0 0}.tkarte select{width:100%}.tkarte .btn{grid-column:3;grid-row:1}
 @media(max-width:900px){.tkarte{grid-template-columns:minmax(0,1fr);gap:12px;padding:14px}.tkarte p{margin:0}.tkarte .btn{grid-column:auto;grid-row:auto}}
+.hname{font-weight:700;font-size:15px;line-height:1.25;margin:0 0 6px;padding:5px 9px;border-radius:8px;overflow-wrap:anywhere}
+.hand.wir{border:2px solid var(--ok)}.hand.die{border:2px solid var(--bad)}
+.wir .hname{background:color-mix(in srgb,var(--ok) 13%,var(--card));color:var(--ok)}.die .hname{background:color-mix(in srgb,var(--bad) 11%,var(--card));color:var(--bad)}
+.tkarte select.wir{border:2px solid var(--ok);color:var(--ok);font-weight:700}.tplatz{margin-top:12px}.tplatz p{margin:0 0 8px}
 .tquelle{margin:14px 0 0}.tdaten{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0 0 16px}.tdaten dt{color:var(--muted)}.tdaten dd{margin:0}
 table.tturnier{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.35}.tturnier th{text-align:left;font-size:14px;color:var(--muted);font-weight:600;padding:0 12px 8px 8px}.tturnier td{border-top:1px solid var(--line);padding:9px 12px 9px 8px;vertical-align:top}.tturnier th:last-child,.tturnier td:last-child{text-align:right;padding-right:8px;font-variant-numeric:tabular-nums}.tturnier td:nth-child(2){white-space:nowrap}.tturnier tr.ich td{background:var(--accentSoft)}
 .tliste button:hover{color:var(--accent)}.tliste small{font-weight:400;font-size:15px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}

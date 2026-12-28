@@ -101,27 +101,56 @@ function abspiel(zeilen: unknown) {
 
 const zahl = (v: unknown) => (v !== "" && v != null && Number.isFinite(Number(v)) ? Number(v) : null);
 
+// Teamkämpfe haben je Kampf und Abschnitt einen Sitzplan: H/V für Heim und Gast, die Zahl ist die Stelle im Team.
+// Ergebnis für ein Board: Namen auf Nord, Ost, Süd, West (null, wo nichts hinterlegt ist).
+function sitzplan(d: any, namen: (nr: number) => string[]) {
+  const plan = (Array.isArray(d?.Matches) ? d.Matches : []).flatMap((m: any) => {
+    const teile = Array.isArray(m?.Segmente) ? m.Segmente : [];
+    return teile.flatMap((s: any) =>
+      ["H", "V"].map((x) => ({
+        von: teile.length > 1 ? Number(s[`Board1`]) : 0,
+        bis: teile.length > 1 ? Number(s[`Board1`]) + Number(s[`AnzBoards`]) : Infinity,
+        ns: Number(s[`${x}_PNrNS`]),
+        ow: Number(s[`${x}_PNrOW`]),
+        wer: Object.fromEntries(["N", "O", "S", "W"].map((p) => [p, Number(s[`${x}_${p}`])])),
+      })),
+    );
+  });
+  const wer = (nr: number, stelle?: number) => (stelle && namen(Math.floor(nr / 100))[stelle - 1]) || null;
+  return (board: unknown, ns: number, ow: number) => {
+    const da = plan.filter((p: any) => Number(board) >= p.von && Number(board) < p.bis);
+    const a = da.find((p: any) => p.ns === ns)?.wer, b = da.find((p: any) => p.ow === ow)?.wer;
+    return [wer(ns, a?.N), wer(ow, b?.O), wer(ns, a?.S), wer(ow, b?.W)];
+  };
+}
+
 // Boards, Spielpaare und die Ergebnisse aller Tische. dbvNr: Nummer des Angemeldeten, damit sein Paar vorgewählt ist;
 // Nummern der Spieler gehen nicht an den Browser.
 export function auswerten(turnier: any, dbvNr: string | null) {
   type Tisch = Record<string, unknown>;
-  type Gruppe = { namen: string[]; ich: string | null; paare: Map<string, { id: string; nr: number; name: string }>; boards: { nr: number; dealer: number; vul: string; deal: string; tische: Tisch[] }[] };
+  type Gruppe = { namen: string[]; ich: string | null; paare: Map<string, { id: string; nr: number; name: string; spieler?: string[] }>; boards: { nr: number; dealer: number; vul: string; deal: string; tische: Tisch[] }[] };
   const gruppen = new Map<string, Gruppe>();
   const klassen = Array.isArray(turnier?.Klassen) ? turnier.Klassen : [];
   klassen.forEach((k: any, ki: number) => {
     const einheiten = new Map<number, any>((Array.isArray(k?.Spieler) ? k.Spieler : []).map((e: any) => [Number(e?.Startnr), e]));
     const team = k?.Art === "T" || turnier.Typ === "T";
     const leute = (e: any) => (Array.isArray(e?.Spieler) ? e.Spieler : []);
+    const namen = (nr: number): string[] => leute(einheiten.get(nr)).map((s: any) => String(s?.Name ?? "").trim().slice(0, 60));
     const name = (nr: number) => {
       if (team) {
         const e = einheiten.get(Math.floor(nr / 100));
         return `${String(e?.Teamname || `Team ${Math.floor(nr / 100)}`).slice(0, 60)}, Paar ${nr % 100}`;
       }
-      return leute(einheiten.get(nr)).map((s: any) => String(s?.Name ?? "").trim().slice(0, 60)).filter(Boolean).join(" – ") || `Paar ${nr}`;
+      return namen(nr).filter(Boolean).join(" – ") || `Paar ${nr}`;
+    };
+    // Bei Paaren kennt der DBV nur die beiden Namen, nicht wer von ihnen auf welchem Platz saß.
+    const paar = (nr: number) => {
+      const n = team || k?.Art === "I" ? [] : namen(nr);
+      return { id: `${ki}-${nr}`, nr, name: name(nr), ...(n.length === 2 && n.every(Boolean) ? { spieler: n } : {}) };
     };
     const runden = Array.isArray(k?.Durchgaenge) ? k.Durchgaenge : [];
     for (const d of runden) {
-      const boards: Gruppe["boards"] = [], paare: Gruppe["paare"] = new Map();
+      const boards: Gruppe["boards"] = [], paare: Gruppe["paare"] = new Map(), sitze = sitzplan(d, namen);
       for (const b of Array.isArray(d?.Boards) ? d.Boards : []) {
         const h = Array.isArray(b?.Verteilungen) ? b.Verteilungen.map(hand) : [], nr = Number(b?.Nr);
         if (h.length !== 4 || h.some((x: string | null) => !x) || !Number.isInteger(nr) || nr < 1) continue;
@@ -131,11 +160,13 @@ export function auswerten(turnier: any, dbvNr: string | null) {
         for (const r of Array.isArray(b.Results) ? b.Results : []) {
           const ns = Number(r?.PNrN), ow = Number(r?.PNrO);
           if (!(ns > 0) || !(ow > 0)) continue;
-          for (const p of [ns, ow]) if (!paare.has(`${ki}-${p}`)) paare.set(`${ki}-${p}`, { id: `${ki}-${p}`, nr: p, name: name(p) });
+          for (const p of [ns, ow]) if (!paare.has(`${ki}-${p}`)) paare.set(`${ki}-${p}`, paar(p));
           const mn = zahl(r.NSMP), mo = zahl(r.OWMP), k0 = kontrakt(r.Contract);
           const t: Tisch = { ns: `${ki}-${ns}`, ow: `${ki}-${ow}`, kontrakt: k0, ausspiel: karte(r.Lead), punkte: k0 && (!r.Scoretype) ? zahl(r.Score) : null };
           if (k.Scoreart === 0 && !team && mn != null && mo != null && mn + mo > 0) t.prozent = Math.round((1000 * mn) / (mn + mo)) / 10;
           const rz = reizung(r.Reizungen), ab = abspiel(r.Abspiele);
+          const platz = team ? sitze(b.ID, ns, ow) : k?.Art === "I" ? [ns, ow, Number(r.PNrS), Number(r.PNrW)].map((n) => namen(n)[0] || null) : null;
+          if (platz?.some(Boolean)) t.leute = platz;
           if (rz) t.reizung = rz;
           if (ab) t.spiel = ab;
           tische.push(t);

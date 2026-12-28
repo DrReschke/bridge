@@ -4,6 +4,7 @@
 // \u00c4nderungen aus dem Bridge-Mate, die inzwischen fest in der Quelle oder im neuen Film stecken (Kennung k\u2026): Sie gelten dann nicht mehr doppelt.
 window.Eingebaut = [];
 window.Umbauten = [
+  ['2026-12-28T19:58:44Z', 'Analyse, Turnier: Namen an Nord, Ost, S\u00fcd und West, das eigene Paar gr\u00fcn, die Gegner rot'],
   ['2026-12-28T19:35:04Z', 'Analyse, Turnier: Board und Turnier stehen immer dabei, Spielpaar w\u00e4hlbar, Knopf \u201eWie im Turnier\u201c, Ergebnisse aller Tische'],
   ['2026-12-28T19:16:19Z', 'Lernvideos: sechs Filme ruhiger, mit mehr Pausen und Zwischenfragen, und \u201eAss\u201c richtig gesprochen'],
   ['2026-12-28T19:03:30Z', 'Anmeldung f\u00fcr Sch\u00fcler und Admin: Das Passwort entscheidet; Bridge-Mate und Logbuch nur noch f\u00fcr Admins; Zugang f\u00fcr den Wochenbericht'],
