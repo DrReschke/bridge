@@ -387,7 +387,7 @@ figure.viz,.viz.lite{margin:20px 0;padding:20px 18px 16px;border-radius:16px;bac
 @media(max-width:760px){
  header.top .bar{justify-content:space-between;min-height:58px}
  a.brand{font-size:27px;margin-right:auto}
- nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;background:var(--bg);border-top:1px solid var(--line);padding:5px 6px calc(5px + env(safe-area-inset-bottom,0px))}
+ nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;background:var(--bg);border-top:1px solid var(--line);padding:5px 6px calc(5px + env(safe-area-inset-bottom,0px))}
  nav.tabs a,nav.tabs a.on,nav.tabs a:hover{flex-direction:column;gap:1px;padding:4px 2px;font-size:13.5px;justify-content:center;background:transparent}
  nav.tabs a .ni{display:grid;place-items:center;font-size:21px;width:46px;height:30px;border-radius:9px;line-height:1}
  nav.tabs a.on .ni{background:var(--accentSoft)}
@@ -395,7 +395,7 @@ figure.viz,.viz.lite{margin:20px 0;padding:20px 18px 16px;border-radius:16px;bac
  .kidslink{padding:8px 12px;font-size:15px}
  main{padding-block:24px 60px}.hero{margin-top:-24px}
  footer.site{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
- #mateBtn{z-index:41;right:6px;bottom:calc(5px + env(safe-area-inset-bottom,0px));width:calc((100vw - 12px)/5);background:transparent;box-shadow:none;color:var(--muted);flex-direction:column;gap:1px;padding:4px 2px;font:600 13.5px/1.6 var(--disp)}
+ #mateBtn{z-index:41;right:6px;bottom:calc(5px + env(safe-area-inset-bottom,0px));width:calc((100vw - 12px)/6);background:transparent;box-shadow:none;color:var(--muted);flex-direction:column;gap:1px;padding:4px 2px;font:600 13.5px/1.6 var(--disp)}
  #mateBtn .mlabel span{display:none}
  #mateBtn .mface{width:46px;height:30px;display:flex;justify-content:center;gap:0;padding:0 3px;font-size:11.5px;border-radius:9px;background:#e9edfa}
  #matePanel{right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));width:calc(100vw - 16px);max-height:calc(100dvh - 20px)}
@@ -440,3 +440,30 @@ h1,h2,h3,.brand,#matePanel header b{font-variation-settings:'opsz' 18}
 .pcode{text-transform:uppercase;letter-spacing:.16em;font-weight:700}
 .pinfo{display:flex;flex-wrap:wrap;gap:2px 20px;margin:0 0 20px}.pinfo b{color:var(--ink)}
 .pein{max-width:560px;margin-bottom:24px}.pgross{font:700 clamp(38px,11vw,60px)/1.1 var(--disp);letter-spacing:.12em;margin:6px 0 16px}
+/* Lernvideos */
+nav.tabs em{font-style:normal}
+.vband{display:flex;align-items:center;gap:8px 28px;flex-wrap:wrap;text-decoration:none;color:var(--ink);border-top:1px solid var(--line);margin-top:34px;padding-top:30px}
+.vband h2{margin:0}.vband p{margin:0;color:var(--muted);flex:1 1 300px}.vband:hover h2{color:var(--accent)}
+.vliste{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px}
+.vliste a{text-decoration:none;color:var(--ink)}.vliste h2{margin:16px 0 .2em}.vliste p{margin:0;color:var(--muted)}.vliste a:hover h2{color:var(--accent)}
+.vbild{position:relative;display:block;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#123c36}
+.vbild img{width:100%;height:100%;object-fit:cover;display:block}
+.vbild i{position:absolute;left:16px;bottom:16px;width:60px;height:60px;border-radius:50%;background:#fff}
+.vbild i::after{content:"";position:absolute;left:24px;top:19px;border-left:18px solid #1f3aa8;border-block:11px solid transparent}
+.vbild b{position:absolute;right:16px;bottom:16px;background:#fff;color:#15171c;font-weight:600;font-size:15px;border-radius:8px;padding:3px 10px}
+.vzur{margin:0 0 8px}
+.vseite{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:32px;align-items:start}
+.vseite video{width:100%;aspect-ratio:16/9;border-radius:14px;background:#123c36;display:block}
+.vseite nav h2{margin:0 0 8px;font-size:24px}
+.vkap{list-style:none;margin:0;padding:0}.vkap li{border-top:1px solid var(--line)}
+.vkap button{display:flex;justify-content:space-between;gap:12px;width:100%;min-height:46px;align-items:center;border:0;background:none;color:var(--ink);font:inherit;text-align:left;padding:8px 10px;cursor:pointer}
+.vkap button:hover{background:var(--panel)}.vkap time{color:var(--muted);font-variant-numeric:tabular-nums}
+.vkap button[aria-current]{background:var(--accentSoft);font-weight:600}
+@media(max-width:1000px){.vseite{grid-template-columns:minmax(0,1fr);gap:18px}}
+@media(max-width:640px){.vliste{grid-template-columns:minmax(0,1fr)}.vbild i{transform:scale(.75);transform-origin:0 100%}}
+@media(min-width:761px) and (max-width:1000px){header.top .bar{gap:6px 14px}nav.tabs{gap:0}nav.tabs a{padding:9px;font-size:15px}}
+@media(max-width:760px){nav.tabs em{display:none}nav.tabs a[data-v="videos"] span::first-letter{text-transform:uppercase}nav.tabs a[data-v="videos"] span{display:block}
+ nav.tabs .nv::after{content:"";border-left:15px solid currentColor;border-block:9px solid transparent;margin-left:3px}}
+/* Bridge-Mate: Anmeldung */
+#mateForm[hidden],#mateClear[hidden]{display:none}
+.mtuer{display:grid;gap:12px;align-content:start}.mtuer p{margin:0}.mtuer .btn{justify-self:start}.mtuer .err:empty{display:none}

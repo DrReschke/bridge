@@ -30,7 +30,7 @@ export default async (req: Request) => {
   const strom = new Anthropic().messages.stream({
     model: MODELL,
     max_tokens: 16_000,
-    output_config: { effort: bilder.length ? "medium" : "low" },
+    output_config: { effort: "medium" },
     messages,
   });
   const enc = new TextEncoder();
