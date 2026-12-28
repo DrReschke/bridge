@@ -1,0 +1,18 @@
+/* Admin-Bereich, Logbuch und Anmeldung am Bridge-Mate (js/admin.js) */
+#mateForm[hidden],#mateClear[hidden]{display:none}
+.adminlink{width:auto;display:flex;align-items:center;gap:6px;padding:0 12px;text-decoration:none;font-weight:600;font-size:15.5px;margin-left:-14px}
+.adminlink.on{background:var(--panel)}
+.aform{display:grid;gap:14px;justify-items:start}.aform p{margin:0}.aform label.f,.aform input{width:100%}.aform .err:empty{display:none}
+.aein{max-width:440px}.aein+.aein{margin-top:30px}
+.akopf{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 30px;flex-wrap:wrap;margin-bottom:26px}.akopf h1{margin-bottom:6px}.akopf p{margin:0}
+.lbf{margin-bottom:10px}
+.adminseite h3{margin:30px 0 6px;font-size:18px}
+.lb{list-style:none;margin:0;padding:0}
+.lbz{display:grid;grid-template-columns:170px minmax(0,1fr) auto;gap:6px 24px;padding:16px 0;border-top:1px solid var(--line);align-items:start}
+.lbw{display:grid;font-weight:600;overflow-wrap:anywhere}.lbw time{font-weight:400;color:var(--muted);font-size:15px}
+.lbt p{margin:4px 0 0;overflow-wrap:anywhere}
+.lbd{margin-top:6px}.lbd summary{cursor:pointer;color:var(--accent);font-weight:600;padding:6px 0;width:max-content}
+.lbd blockquote{margin:6px 0;padding:10px 14px;background:var(--panel);border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.lbd del{color:var(--bad)}.lbd ins{color:var(--ok);text-decoration:none;font-weight:600}
+@media(max-width:1000px){.adminlink span{display:none}.adminlink{width:44px;padding:0;justify-content:center}}
+@media(max-width:760px){.lbz{grid-template-columns:minmax(0,1fr)}.lbw{display:flex;justify-content:space-between;gap:12px}.lbf{display:flex;flex-wrap:wrap}}

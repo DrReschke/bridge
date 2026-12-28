@@ -6,11 +6,13 @@
    wissen      {titel, bereich, text}                       neuer Wissenseintrag
    einstellung {gruppe:'bid'|'sig', schluessel, wert}       Voreinstellung f\u00fcr alle
    reizregel   {reizung:[...], bedingung:{fMin,fMax,laenge:{S:[min,max]},ausgeglichen}, gebot, erklaerung}
+   seitentext  {suche, ersetze}                              Beschriftung irgendwo auf der Seite
+   stil        {css, was}                                    Gestaltung (abgesichert, gilt nie im Admin-Bereich)
    zurueck     {id}                                         nimmt eine Korrektur zur\u00fcck */
 (function (G) {
   'use strict';
   var App = G.App, B = G.B, C = G.crypto && G.crypto.subtle;
-  var K = G.Korrektur = { liste: [], regeln: [], geladen: false, meister: null, stand: 'l\u00e4dt' };
+  var K = G.Korrektur = { liste: [], regeln: [], geladen: false, meister: null, name: '', stand: 'l\u00e4dt', hoerer: [] };
   var orig = { lektion: {}, wissen: {} }, pub = null;
   var ERLAUBT = {
     bid: { rkcb: ['0314', '1430'], weak2: ['feature', 'ogust'], vs1NT: ['natural', 'multilandy'], michaels: [true, false], unusual: [true, false], weakJumpOvercall: [true, false], nt2Invite: ['8-9', '9'] },
@@ -42,6 +44,11 @@
       var legal = B.legalBids(d.reizung, 0); if (legal.indexOf(d.gebot) < 0) return 'Das Gebot ist an dieser Stelle nicht erlaubt';
       return '';
     }
+    if (d.art === 'seitentext') {
+      if (!istText(d.suche, 300) || d.suche.trim().length < 3 || typeof d.ersetze !== 'string' || d.ersetze.length > 600) return 'Text fehlt';
+      var da = false; textKnoten(document.body, function (n) { if (trifft(n.nodeValue, d.suche)) da = true; }); return da ? '' : 'Diese Beschriftung steht gerade nicht auf der Seite';
+    }
+    if (d.art === 'stil') return pruefStil(d);
     if (d.art === 'zurueck') return istText(d.id, 80) ? '' : 'Eintrag fehlt';
     return 'Art unbekannt';
   };
@@ -52,6 +59,60 @@
   };
   K.gebot = function (auction, hand) { return G.Bidder.ausRegeln(K.regeln, auction, hand); };
 
+  // ---------- Gestaltung und Beschriftungen ----------
+  function pruefStil(d) {
+    if (!istText(d.css, 2500) || !istText(d.was, 200)) return 'Gestaltung unklar';
+    if (/[<\\]|@import|@font-face|@charset|url\s*\(|image-set|expression|javascript:/i.test(d.css)) return 'Diese Gestaltung ist nicht erlaubt';
+    if (/mate|admin/i.test(d.css)) return 'Bridge-Mate und Admin-Bereich bleiben, wie sie sind';
+    if (/(^|[},])\s*(html|body|:root|main|#view|header[^{,]*|\*)\s*(,[^{]*)?\{[^}]*(display\s*:\s*none|visibility|opacity|pointer-events)/i.test(d.css)) return 'Das w\u00fcrde die Seite unbenutzbar machen';
+    var blatt = document.createElement('style'), n = 0; blatt.media = 'not all'; blatt.textContent = d.css; document.head.appendChild(blatt); try { n = blatt.sheet.cssRules.length; } catch (e) { } blatt.remove();
+    return n && d.css.split('{').length === d.css.split('}').length ? '' : 'Gestaltung unklar';
+  }
+  // Kurze Beschriftungen m\u00fcssen ganz \u00fcbereinstimmen, damit \u201eStart\u201c nicht auch \u201eStartseite\u201c trifft
+  function trifft(t, suche) { suche = suche.trim(); return t.trim() === suche || (suche.length >= 12 && t.indexOf(suche) >= 0); }
+  function textKnoten(wurzel, fn) {
+    if (wurzel.nodeType === 3) { if (wurzel.parentNode && !wurzel.parentNode.closest('#mate,.adminseite,script,style,textarea,option')) fn(wurzel); return; }
+    if (wurzel.nodeType !== 1) return;
+    var w = document.createTreeWalker(wurzel, NodeFilter.SHOW_TEXT), n, l = []; while ((n = w.nextNode())) l.push(n);
+    l.forEach(function (x) { if (x.nodeValue.trim()) textKnoten(x, fn); });
+  }
+  var texte = [], stilEl = null, waechter = null, vorher = new Map();
+  function beschriften(wurzel) {
+    textKnoten(wurzel, function (n) {
+      var v = vorher.get(n); if (v && v.neu === n.nodeValue) return;
+      var t = n.nodeValue; texte.forEach(function (d) { if (trifft(t, d.suche)) t = t.split(d.suche.trim()).join(d.ersetze); });
+      if (t !== n.nodeValue) { vorher.set(n, { alt: n.nodeValue, neu: t }); n.nodeValue = t; }
+    });
+  }
+  function oberflaeche(css, neu) {
+    vorher.forEach(function (v, n) { if (n.nodeValue === v.neu) n.nodeValue = v.alt; }); vorher.clear(); texte = neu;
+    if (css || stilEl) { if (!stilEl) { stilEl = document.createElement('style'); stilEl.id = 'korrStil'; document.head.appendChild(stilEl); } stilEl.textContent = css; K.bereich(App.route); }
+    if (waechter) { waechter.disconnect(); waechter = null; }
+    if (!texte.length) return;
+    beschriften(document.body);
+    waechter = new MutationObserver(function (l) {
+      l.forEach(function (m) { if (m.type === 'characterData') beschriften(m.target); else m.addedNodes.forEach(beschriften); });
+      if (vorher.size > 400) vorher.forEach(function (v, n) { if (!n.isConnected) vorher.delete(n); });
+    });
+    waechter.observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+  // Der Admin-Bereich bleibt ohne ge\u00e4nderte Gestaltung, damit sich dort immer alles zur\u00fccknehmen l\u00e4sst
+  K.bereich = function (name) { if (stilEl) stilEl.disabled = name === 'admin'; };
+  // Was gerade zu sehen ist, f\u00fcr den Bridge-Mate: Bauteil und Beschriftung
+  K.umriss = function () {
+    var l = [], da = {}, laenge = 0;
+    ['header.top', '#view', 'footer.site'].forEach(function (s) {
+      var w = document.querySelector(s); if (!w) return;
+      textKnoten(w, function (n) {
+        var p = n.parentNode; if (!p.getClientRects().length || laenge > 5000) return;
+        var name = function (e) { return e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (typeof e.className === 'string' && e.className.trim() ? '.' + e.className.trim().split(/\s+/).join('.') : ''); };
+        var z = (p === w ? s : s + ' ' + (p.parentNode !== w ? name(p.parentNode) + ' > ' : '') + name(p)) + ': ' + n.nodeValue.trim().slice(0, 90);
+        if (!da[z]) { da[z] = 1; l.push(z); laenge += z.length; }
+      });
+    });
+    return l.join('\n');
+  };
+
   // ---------- anwenden ----------
   function anwenden() {
     var Lm = (G.Learn && G.Learn.map) || {};
@@ -59,11 +120,13 @@
     Object.keys(orig.wissen).forEach(function (id) { if (App.kbMap[id]) App.kbMap[id].b = orig.wissen[id]; });
     if (App.kb) App.kb.entries = App.kb.entries.filter(function (e) { if (e.neu) delete App.kbMap[e.id]; return !e.neu; });
     K.regeln = [];
-    var weg = {}, std = { bid: {}, sig: {} };
+    var css = '', neueTexte = [], weg = {}, std = { bid: {}, sig: {} };
     K.liste.forEach(function (x) { if (x.d.art === 'zurueck') weg[x.d.id] = 1; });
     K.liste.forEach(function (x) {
       x.zurueck = !!weg[x.id]; var d = x.d; if (x.zurueck || d.art === 'zurueck') return;
       if (d.art === 'reizregel') K.regeln.push(d);
+      else if (d.art === 'stil') css += d.css + '\n';
+      else if (d.art === 'seitentext') neueTexte.push(d);
       else if (d.art === 'einstellung') std[d.gruppe][d.schluessel] = d.wert;
       else if (d.art === 'text') {
         var id = d.ziel.split(':')[1], w = d.ziel.indexOf('wissen') === 0, o = w ? App.kbMap[id] : Lm[id]; if (!o) return;
@@ -75,6 +138,7 @@
     // Club-Vorgaben gelten, solange die Person selbst nichts anderes eingestellt hat
     ['bid', 'sig'].forEach(function (g) { var own = App.store.get(g, {}); var base = g === 'bid' ? G.Bidder.DEFAULTS : G.Play.SIG_DEFAULTS; Object.assign(App.settings[g], base, std[g], App.eigene(g, own)); });
     K.std = std;
+    oberflaeche(css, neueTexte);
   }
   K.anwenden = anwenden;
 
@@ -95,7 +159,8 @@
   function pruefSig(doc, id) { return C.verify(SIG, pub, un64(doc.sig), zuSchreiben(id, doc.daten)).catch(function () { return false; }); }
 
   // Erstes Einrichten (nur die Person, der die Seite geh\u00f6rt; das sichert auch die Datenbankregel)
-  K.einrichten = function (pw, code) {
+  K.einrichten = function (pw, code, name) {
+    K.name = name;
     var salt = G.crypto.getRandomValues(new Uint8Array(16)), iv = G.crypto.getRandomValues(new Uint8Array(12)), paar;
     return C.generateKey(ALG, true, ['sign', 'verify']).then(function (p) { paar = p; return Promise.all([C.exportKey('jwk', p.publicKey), C.exportKey('pkcs8', p.privateKey), ausPasswort(pw, salt)]); })
       .then(function (x) { return C.encrypt({ name: 'AES-GCM', iv: iv }, x[2], x[1]).then(function (c) { return { pub: JSON.stringify(x[0]), geheim: b64(c), salt: b64(salt), iv: b64(iv), created: new Date().toISOString() }; }); })
@@ -106,27 +171,31 @@
       .then(function () { K.meister = paar.privateKey; pub = paar.publicKey; K.stand = 'bereit'; return App.getDB(); })
       .then(function (db) { // vorhandene, gepr\u00fcfte Korrekturen mit dem neuen Schl\u00fcssel unterschreiben
         return K.liste.reduce(function (p, x) {
-          return p.then(function () { var daten = JSON.stringify(x.d); return C.sign(SIG, K.meister, zuSchreiben(x.id, daten)).then(function (s) { return db.collection('korrekturen').doc(x.id).set({ daten: daten, sig: b64(s), created: x.created, name: x.name || '' }); }); });
+          return p.then(function () { var daten = JSON.stringify(x.d); return C.sign(SIG, K.meister, zuSchreiben(x.id, daten)).then(function (s) { return db.collection('korrekturen').doc(x.id).set({ daten: daten, sig: b64(s), created: x.created, name: x.name || '', auftrag: x.auftrag || '' }); }); });
         }, Promise.resolve());
-      });
+      }).then(function () { K.melde(); });
   };
-  K.anmelden = function (pw) {
+  K.melde = function () { K.hoerer.forEach(function (f) { f(); }); };
+  // Der Name geh\u00f6rt zur Anmeldung und steht danach bei jeder \u00c4nderung im Logbuch
+  K.anmelden = function (pw, name) {
+    name = String(name || '').trim(); if (name.length < 2) return Promise.reject(new Error('name'));
     var db;
     return App.getDB().then(function (x) { if (!x) throw new Error('db'); db = x; return db.doc('meister/schluessel').get(); }).then(function (s) {
       if (!s.exists) throw new Error('fehlt'); var d = s.data();
       return db.anmelden ? nachweis(pw, un64(d.salt)).then(function (n) { return db.anmelden(n); }).then(function (g) { return Object.assign({}, d, g); }) : d;
     }).then(function (d) {
       return ausPasswort(pw, un64(d.salt)).then(function (k) { return C.decrypt({ name: 'AES-GCM', iv: un64(d.iv) }, k, un64(d.geheim)); }).then(function (raw) { return C.importKey('pkcs8', raw, ALG, false, ['sign']); }, function () { throw new Error('falsch'); });
-    }).then(function (k) { K.meister = k; });
+    }).then(function (k) { K.meister = k; K.name = name.slice(0, 60); return K.lade(); }).then(function () { K.melde(); });
   };
-  K.abmelden = function () { K.meister = null; App.getDB().then(function (db) { if (db && db.abmelden) db.abmelden(); }); };
-  K.speichere = function (d, name) {
+  K.abmelden = function () { K.meister = null; K.name = ''; K.melde(); App.getDB().then(function (db) { if (db && db.abmelden) db.abmelden(); }); };
+  // auftrag: was die Person dazu geschrieben hat
+  K.speichere = function (d, auftrag) {
     var grund = K.pruefe(d); if (grund) return Promise.reject(new Error(grund));
-    if (!K.meister) return Promise.reject(new Error('Nicht angemeldet'));
+    if (!K.meister || !K.name) return Promise.reject(new Error('Nicht angemeldet'));
     var id = 'k' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), daten = JSON.stringify(d);
     return C.sign(SIG, K.meister, zuSchreiben(id, daten)).then(function (s) {
-      var doc = { daten: daten, sig: b64(s), created: new Date().toISOString(), name: String(name || '').slice(0, 60) };
-      return App.getDB().then(function (db) { return db.collection('korrekturen').doc(id).set(doc); }).then(function () { K.liste.push({ id: id, d: d, created: doc.created, name: doc.name }); anwenden(); return id; });
+      var doc = { daten: daten, sig: b64(s), created: new Date().toISOString(), name: K.name, auftrag: String(auftrag || '').slice(0, 2000) };
+      return App.getDB().then(function (db) { return db.collection('korrekturen').doc(id).set(doc); }).then(function () { K.liste.push({ id: id, d: d, created: doc.created, name: doc.name, auftrag: doc.auftrag }); anwenden(); return id; });
     });
   };
   K.lade = function () {
@@ -135,7 +204,7 @@
       return db.doc('meister/schluessel').get().then(function (s) {
         if (!s.exists) { K.stand = 'offen'; return; }
         return C.importKey('jwk', JSON.parse(s.data().pub), ALG, true, ['verify']).then(function (k) { pub = k; K.stand = 'bereit'; return db.collection('korrekturen').get(); }).then(function (q) {
-          return Promise.all(q.docs.map(function (x) { var d = x.data(); return pruefSig(d, x.id).then(function (ok) { if (!ok) return null; try { return { id: x.id, d: JSON.parse(d.daten), created: d.created, name: d.name }; } catch (e) { return null; } }); }));
+          return Promise.all(q.docs.map(function (x) { var d = x.data(); return pruefSig(d, x.id).then(function (ok) { if (!ok) return null; try { return { id: x.id, d: JSON.parse(d.daten), created: d.created, name: d.name, auftrag: d.auftrag }; } catch (e) { return null; } }); }));
         }).then(function (l) { return App.loadKB().catch(function () { }).then(function () { K.liste = l.filter(Boolean).sort(function (a, b) { return String(a.created) < String(b.created) ? -1 : 1; }); if (K.liste.length) { anwenden(); return true; } }); });
       });
     }).catch(function (e) { K.stand = 'kein'; if (G.console) console.warn(e); }).then(function (neu) { K.geladen = true; return neu; });
@@ -146,6 +215,9 @@
     if (d.art === 'wissen') return 'Neuer Wissenseintrag: ' + d.titel;
     if (d.art === 'einstellung') return 'Voreinstellung: ' + d.schluessel + ' = ' + d.wert;
     if (d.art === 'reizregel') return 'Reizregel: ' + (d.reizung.length ? d.reizung.map(B.bidText).join(' \u2013 ') + ' \u2013 ' : 'Er\u00f6ffnung ') + B.bidText(d.gebot);
+    if (d.art === 'seitentext') return 'Beschriftung ge\u00e4ndert';
+    if (d.art === 'stil') return 'Gestaltung: ' + d.was;
+    if (d.art === 'zurueck') { var z = K.liste.filter(function (x) { return x.id === d.id; })[0]; return 'Zur\u00fcckgenommen: ' + (z ? K.titel(z.d) : d.id); }
     return d.art;
   };
 })(window);

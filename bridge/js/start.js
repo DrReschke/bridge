@@ -11,10 +11,11 @@
     for (var i = 0; i < keys.length; i++) if (hash === keys[i] || hash.indexOf(keys[i] + '/') === 0) { hash = ALT[keys[i]]; break; }
     var parts = hash.split('/'), name = parts[0] || 'start'; if (!App.views[name]) name = 'start';
     if (App.leave) { try { App.leave(); } catch (e) { } App.leave = null; }
-    App.route = name; App.fbContext = null;
+    App.route = name; App.fbContext = null; document.documentElement.setAttribute('data-bereich', name); G.Korrektur.bereich(name);
     var nav = { spiel: 'ueben' }[name] || name;
     if (name !== 'spiel' && name !== 'lernen') App.playReturn = null;
     App.$$('#tabs a').forEach(function (a) { var on = a.getAttribute('data-v') === nav; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    $('#adminLink').classList.toggle('on', name === 'admin');
     $('#kidsLink').classList.toggle('on', name === 'kids');
     document.documentElement.classList.toggle('kids', name === 'kids');
     var el = $('#view'); el.className = name === 'kids' ? 'kidsview' : 'gut'; el.innerHTML = '';
@@ -65,7 +66,6 @@
         sel('sig', 'att', [['hoch', 'hoch hei\u00dft positiv (Club)'], ['tief', 'tief hei\u00dft positiv']], 'Positiv und negativ') +
         sel('sig', 'count', [['hochtief', 'hoch, dann tief: gerade (Club)'], ['tiefhoch', 'tief, dann hoch: gerade']], 'L\u00e4ngenmarke') +
         sel('sig', 'discard', [['lavinthal', 'Lavinthal (Club)'], ['oddeven', 'Odd-Even'], ['revolving', 'Revolving'], ['direkt', 'direkt']], 'Abw\u00fcrfe')) +
-      App.fold('opt-meister', 'Meister-Zugang f\u00fcr den Bridge-Mate', '<div id="oMeister"></div>', false) +
       '<p style="margin-top:26px"><button class="btn" id="reset">Alles zur\u00fccksetzen</button></p></div>';
     App.$$('select[data-g]', el).forEach(function (s) {
       s.onchange = function () {
@@ -75,13 +75,12 @@
       };
     });
     $('#reset', el).onclick = function () { var st = (G.Korrektur && G.Korrektur.std) || {}; App.store.set('bid', {}); App.store.set('sig', {}); S.bid = Object.assign({}, Bidder.DEFAULTS, st.bid); S.sig = Object.assign({}, Play.SIG_DEFAULTS, st.sig); S.ui = Object.assign({}, App.DISPLAY_DEFAULTS); App.store.set('ui', S.ui); App.applyUI(); App.render(); App.toast('Zur\u00fcckgesetzt'); };
-    App.meisterPanel($('#oMeister', el));
   };
 
   App.applyUI();
   function boot() {
     App.loadKB().catch(function () { }); App.render(); App.DD.init();
-    G.Korrektur.lade().then(function (neu) { if (neu && /^(lernen|wissen|optionen)$/.test(App.route)) { App._noScroll = true; App.render(); } });
+    G.Korrektur.lade().then(function (neu) { if (neu && /^(lernen|wissen|optionen|admin)$/.test(App.route)) { App._noScroll = true; App.render(); } });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else setTimeout(boot, 0);
 })(window);
