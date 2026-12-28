@@ -2,6 +2,7 @@
    [Zeit in UTC oder nur Datum, was sich f\u00fcr die Besucher ge\u00e4ndert hat]
    \u00c4nderungen aus dem Bridge-Mate stehen nicht hier, die speichert der Server selbst (korrekturen). */
 window.Umbauten = [
+  ['2026-12-28T18:27:02Z', 'Wissen neu gestaltet: einfache S\u00e4tze, Beispiele zum Durchklicken, Fragen und kleine Rechner; vier Fehler im Wissen berichtigt'],
   ['2026-12-28T18:24:10Z', 'Lernvideos: Schnitt, Impass und Expass'],
   ['2026-12-28T18:19:18Z', 'Lernvideos: Das Endspiel, Er\u00f6ffnen mit Sans Atout'],
   ['2026-12-28T18:17:00Z', 'Bridge-Mate nur mit Name und Passwort, Fehler werden direkt umgebaut, Logbuch und Admin-Bereich'],
