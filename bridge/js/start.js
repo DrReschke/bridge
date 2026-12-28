@@ -34,7 +34,7 @@
     el.innerHTML = '<section class="hero bleed"><div class="in"><div class="txt"><h1>Bridge</h1><p>Lernen, \u00fcben und jedes Blatt verstehen.</p>' +
       '<a class="btn pri big" href="#lernen/' + n.l.id + '">' + (n.neu ? 'Von vorn anfangen' : 'Weiterlernen') + '</a> <a class="alt" href="#analyse">Blatt analysieren</a></div><div class="fan" aria-hidden="true">' + fan + '</div></div></section>' +
       '<div class="areas">' + a('analyse', 0, 'Analyse', 'Was war drin? Reizung und Spiel, erkl\u00e4rt.') + a('lernen', 1, 'Lernen', 'Schritt f\u00fcr Schritt von Mini-Bridge bis zum Endspiel.') + a('ueben', 2, '\u00dcben', 'Reizen, spielen, ausspielen. Immer neue Bl\u00e4tter.') + a('wissen', 3, 'Wissen', 'Regeln, Konventionen und Technik zum Nachschlagen.') + '</div>' +
-      '<a class="vband" href="#videos"><h2>Lernvideos</h2><p>Grundlagen, Reizung und Spieltechniken: in rund zehn Minuten je Film erkl\u00e4rt, mit Quiz.</p><span class="btn">Zu den Videos</span></a>' +
+      '<a class="vband" href="#videos"><h2>Lernvideos</h2><p>Grundlagen, Reizung und Spieltechniken: in kurzen Filmen erkl\u00e4rt, mit Fragen zum Mitdenken.</p><span class="btn">Zu den Videos</span></a>' +
       '<a class="kidsband" href="#kids"><div><h2>Bridge for Kids</h2><p>Brunton der B\u00e4r und seine Freunde zeigen Kindern ab 7, wie Bridge geht. Mit Videos und Spielen.</p><span class="btn pri">Zum Kinderkurs</span></div><img src="kids/img/gruppe.webp" alt="B\u00e4r, Biber, F\u00fcchsin und Eichh\u00f6rnchen am Bridgetisch" loading="lazy"></a>';
   };
 

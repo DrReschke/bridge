@@ -462,6 +462,12 @@ nav.tabs em{font-style:normal}
 .vbild i::after{content:"";position:absolute;left:24px;top:19px;border-left:18px solid #1f3aa8;border-block:11px solid transparent}
 .vbild b{position:absolute;right:16px;bottom:16px;background:#fff;color:#15171c;font-weight:600;font-size:15px;border-radius:8px;padding:3px 10px}
 .vzur{margin:0 0 8px}
+.vteile{list-style:none;margin:12px 0 0;padding:0}.vteile li{border-top:1px solid var(--line)}
+.vteile a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:46px;padding:6px 2px}.vteile a:hover{color:var(--accent)}.vteile small{color:var(--muted);font-size:15px;white-space:nowrap}
+.vwahl{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px}
+.vwahl a{display:flex;flex-direction:column;gap:1px;flex:0 1 auto;padding:9px 16px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);font-weight:600;line-height:1.3}
+.vwahl small{font-size:14px;font-weight:400;color:var(--muted)}.vwahl a:hover{background:var(--panel)}.vwahl a[aria-current]{background:var(--accentSoft);border-color:var(--accent)}
+@media(max-width:640px){.vwahl{flex-direction:column}}
 .vseite{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:32px;align-items:start}
 .vseite video{width:100%;aspect-ratio:16/9;border-radius:14px;background:#123c36;display:block}
 .vseite nav h2{margin:0 0 8px;font-size:24px}
