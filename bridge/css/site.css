@@ -445,7 +445,8 @@ nav.tabs em{font-style:normal}
 .vband{display:flex;align-items:center;gap:8px 28px;flex-wrap:wrap;text-decoration:none;color:var(--ink);border-top:1px solid var(--line);margin-top:34px;padding-top:30px}
 .vband h2{margin:0}.vband p{margin:0;color:var(--muted);flex:1 1 300px}.vband:hover h2{color:var(--accent)}
 .vliste{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px}
-.vliste a{text-decoration:none;color:var(--ink)}.vliste h2{margin:16px 0 .2em}.vliste p{margin:0;color:var(--muted)}.vliste a:hover h2{color:var(--accent)}
+.vliste a{text-decoration:none;color:var(--ink)}.vliste h3{font:600 21px/1.2 var(--disp);margin:16px 0 .25em}.vliste p{margin:0;color:var(--muted)}.vliste a:hover h3{color:var(--accent)}
+.vgruppe{border-top:1px solid var(--line);margin-top:34px;padding-top:26px}.vgruppe>h2{font-size:clamp(26px,3vw,32px);margin:0 0 18px}.vgruppe>p{margin:0}
 .vbild{position:relative;display:block;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#123c36}
 .vbild img{width:100%;height:100%;object-fit:cover;display:block}
 .vbild i{position:absolute;left:16px;bottom:16px;width:60px;height:60px;border-radius:50%;background:#fff}
