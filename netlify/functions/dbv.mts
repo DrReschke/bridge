@@ -1,6 +1,6 @@
 import type { Config } from "@netlify/functions";
 import { fehler, lies, text } from "../lib/ablage.mts";
-import { alsCookie, dbv, DbvFehler, nichtErreichbar, sitzungAus, verteilungen } from "../lib/dbv.mts";
+import { alsCookie, dbv, DbvFehler, nichtErreichbar, sitzungAus, auswerten } from "../lib/dbv.mts";
 
 // Turnierlisten und Boards von der Ergebnisseite des DBV holen.
 export default async (req: Request) => {
@@ -32,7 +32,9 @@ export default async (req: Request) => {
       if (daten?.Status === 2) return fehler(sitzung ? 403 : 401, sitzung ? "Dieses Turnier ist nur für Clubmitglieder oder Mitspieler freigegeben." : "Dieses Turnier ist geschützt. Melde dich bitte zuerst an.");
       if (daten?.Status === 5 || daten?.Status === 6) return fehler(403, "Dieses Turnier ist für dich nicht freigegeben.");
       if (daten?.Status !== 0) return fehler(404, "Dieses Turnier ließ sich nicht öffnen.");
-      return Response.json({ name: text(daten.Name, 120), datum: text(daten.Datum, 10), gruppen: verteilungen(daten) }, { headers: kopf });
+      const wer = sitzung ? await dbv("login.php", sitzung).catch(() => null) : null;
+      const nr = String(wer?.daten?.login ?? "");
+      return Response.json({ name: text(daten.Name, 120), datum: text(daten.Datum, 10), gruppen: auswerten(daten, /^[1-9]\d*$/.test(nr) ? nr : null) }, { headers: kopf });
     }
     return fehler(400, "Unvollständig");
   } catch (e) {

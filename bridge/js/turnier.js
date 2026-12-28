@@ -20,7 +20,7 @@
     var m = /^(?:https?:\/\/)?ergebnisse\.bridge-verband\.de\/.*[?&]turid=(\d{1,9})(?:&|#|$)/i.exec(t); return m ? +m[1] : null;
   }
 
-  // box: Platz f\u00fcr die Auswahl; uebernimm(pbn, name) l\u00e4dt die Bl\u00e4tter in die Analyse
+  // box: Platz f\u00fcr die Auswahl; uebernimm(gruppe, name) l\u00e4dt Boards, Paare und Ergebnisse in die Analyse
   App.turnier = function (box, uebernimm) {
     if (!online()) {
       box.innerHTML = '<div class="picker"><p style="margin-top:0">Turniere direkt vom DBV holen geht auf der \u00f6ffentlichen Bridge-Seite.</p><a class="btn pri" href="' + SEITE + '#analyse" target="_blank" rel="noopener">\u00d6ffentliche Seite \u00f6ffnen</a></div>'; return;
@@ -65,10 +65,10 @@
         if (!da() || ich !== holt) return;
         var titel = d.name + (d.datum ? ', ' + d.datum : '');
         if (!d.gruppen.length) { msg('Zu \u201e' + titel + '\u201c sind keine Verteilungen hinterlegt.', true); return; }
-        if (d.gruppen.length === 1) { uebernimm(d.gruppen[0].pbn, titel); return; }
+        if (d.gruppen.length === 1) { uebernimm(d.gruppen[0], titel); return; }
         msg(''); var g = $('#tGruppen', box);
-        g.innerHTML = '<p><b>' + esc(titel) + '</b>: Welche Boards?</p><div class="chips">' + d.gruppen.map(function (x, i) { return '<button type="button" class="chip" data-g="' + i + '">' + esc(x.name) + ' <span class="muted">' + x.anzahl + '</span></button>'; }).join('') + '</div>';
-        App.$$('[data-g]', g).forEach(function (b) { b.onclick = function () { var x = d.gruppen[+b.getAttribute('data-g')]; uebernimm(x.pbn, titel + ', ' + x.name); }; });
+        g.innerHTML = '<p><b>' + esc(titel) + '</b>: Welche Boards?</p><div class="chips">' + d.gruppen.map(function (x, i) { return '<button type="button" class="chip" data-g="' + i + '">' + esc(x.name) + ' <span class="muted">' + x.boards.length + '</span></button>'; }).join('') + '</div>';
+        App.$$('[data-g]', g).forEach(function (b) { b.onclick = function () { var x = d.gruppen[+b.getAttribute('data-g')]; uebernimm(x, titel + ', ' + x.name); }; });
         g.scrollIntoView({ block: 'nearest' });
       }, function (e) { if (!da() || ich !== holt) return; msg(e.message, true); abgelaufen(e); $('#tMsg', box).scrollIntoView({ block: 'nearest' }); });
     }
@@ -78,5 +78,44 @@
       hole(id);
     };
     ruf('', { was: 'stand' }).then(function (d) { if (da()) { name = d.name; konto(); } }, function () { if (da()) konto(); });
+  };
+
+  // ---------- Ein Board, wie es im Turnier war ----------
+  // T: { titel, paare, ich }, t: Board aus dbv.mts { nr, dealer, vul, tische }
+  var B = G.B;
+  function paarName(T, id) { var p = T.paare.filter(function (x) { return x.id === id; })[0]; return p ? p.name : 'Paar'; }
+  function meinTisch(T, t) { return T.ich ? t.tische.filter(function (x) { return x.ns === T.ich || x.ow === T.ich; })[0] || null : null; }
+  function ergebnis(k) { if (!k || k.stiche == null) return ''; var d = k.stiche - k.level - 6; return d === 0 ? 'genau erf\u00fcllt' : d > 0 ? d + ' \u00dcberstich' + (d > 1 ? 'e' : '') : -d + ' Faller'; }
+  function kHTML(k) { return !k ? 'kein Ergebnis' : k.passe ? 'Alle passen' : B.contractHTML(k); }
+  function vorz(n) { return n > 0 ? '+' + n : n < 0 ? '\u2212' + -n : '0'; }
+  function prozent(n) { return String(n).replace('.', ',') + ' %'; }
+  function karte(k) { return k ? B.cardHTML('SHDC'.indexOf(k[0]), B.RANK_PBN.indexOf(k[1])) : ''; }
+  App.turnierTisch = meinTisch;
+  // Eigenes Paar: zuerst \u00fcber die DBV-Anmeldung, sonst die zuletzt gew\u00e4hlten Namen
+  App.turnierPaar = function (g) {
+    if (g.ich) return g.ich;
+    var n = App.store.get('dbvpaar', null), p = n && g.paare.filter(function (x) { return x.name === n; })[0]; return p ? p.id : null;
+  };
+  App.turnierKopf = function (T, t, stand) {
+    var m = meinTisch(T, t), seite = m && (m.ns === T.ich ? 0 : 1), h = '<section class="tkarte" aria-label="Turnier"><div class="tk1"><h2>Board ' + t.nr + '</h2><span>' + esc(T.titel) + '</span></div>';
+    h += '<label class="f" for="tIch">Euer Paar<select id="tIch"><option value="">Bitte w\u00e4hlen</option>' + T.paare.map(function (p) { return '<option value="' + esc(p.id) + '"' + (p.id === T.ich ? ' selected' : '') + '>' + esc(p.name) + '</option>'; }).join('') + '</select></label>';
+    h += '<p>Teiler ' + B.SEAT_NAMES[t.dealer] + ', Gefahr ' + ({ None: 'keiner', NS: 'Nord/S\u00fcd', EW: 'Ost/West', All: 'alle' })[t.vul] + '. ' +
+      (m ? 'Ihr wart ' + (seite ? 'Ost/West' : 'Nord/S\u00fcd') + ': <b>' + kHTML(m.kontrakt) + '</b>' + (ergebnis(m.kontrakt) ? ', ' + ergebnis(m.kontrakt) : '') + (m.prozent != null ? ', ' + prozent(seite ? Math.round(1000 - m.prozent * 10) / 10 : m.prozent) + ' f\u00fcr euch' : '') + '.' : T.ich ? 'Euer Paar hat dieses Board nicht gespielt.' : 'W\u00e4hle dein Paar, dann siehst du euer Ergebnis.') + '</p>';
+    return h + '<button type="button" class="btn' + (stand ? '' : ' pri') + '" id="tStand">Wie im Turnier</button></section>';
+  };
+  App.turnierTafel = function (T, t) {
+    var m = meinTisch(T, t), h = '';
+    if (m) {
+      var k = m.kontrakt, wir = function (id) { return esc(paarName(T, id)) + (id === T.ich ? ' <span class="badge open">ihr</span>' : ''); };
+      h += '<h2 style="margin-top:0">An eurem Tisch</h2><div class="result"><span class="k">' + (k && !k.passe ? B.bidHTML(B.bidFrom(k.level, k.strain)) + (k.dbl ? ' ' + k.dbl : '') : k ? 'Passe' : '\u2013') + '</span><span>' + (k && !k.passe ? 'gespielt von ' + B.SEAT_NAMES[k.declarer] + (ergebnis(k) ? ', ' + ergebnis(k) : '') : k ? 'Alle vier haben gepasst.' : 'Hier ist kein Kontrakt hinterlegt.') + '</span></div>' +
+        '<dl class="tdaten"><dt>Nord/S\u00fcd</dt><dd>' + wir(m.ns) + '</dd><dt>Ost/West</dt><dd>' + wir(m.ow) + '</dd>' + (m.ausspiel ? '<dt>Ausspiel</dt><dd>' + karte(m.ausspiel) + '</dd>' : '') + (m.punkte != null ? '<dt>Punkte</dt><dd>' + vorz(m.punkte) + ' f\u00fcr Nord/S\u00fcd</dd>' : '') + '</dl>' +
+        (m.reizung ? '<h3>So habt ihr gereizt</h3>' + B.auctionHTML(m.reizung, t.dealer, {}) : '<p class="small muted">Eure Reizung ist beim DBV nicht hinterlegt. Der Reiter \u201eReizung\u201c zeigt, was das System vorschl\u00e4gt.</p>');
+    } else h += '<p>' + (T.ich ? 'Euer Paar hat dieses Board nicht gespielt.' : 'W\u00e4hle oben dein Paar, dann steht hier euer Tisch.') + '</p>';
+    var alle = t.tische.slice().sort(function (a, b) { return (b.punkte == null ? -1e9 : b.punkte) - (a.punkte == null ? -1e9 : a.punkte); });
+    if (alle.length) h += '<h2>Alle Tische</h2><div class="scroll"><table class="tturnier"><tr><th>Nord/S\u00fcd und Ost/West</th><th>Kontrakt</th><th>Punkte N/S</th></tr>' + alle.map(function (x) {
+      var k = x.kontrakt, d = k && k.stiche != null ? k.stiche - k.level - 6 : null;
+      return '<tr' + (x === m ? ' class="ich"' : '') + '><td>' + esc(paarName(T, x.ns)) + '<br><span class="muted">' + esc(paarName(T, x.ow)) + '</span></td><td>' + kHTML(k) + (d == null ? '' : ' ' + (d ? vorz(d) : '=')) + (x.ausspiel ? '<br><span class="muted">Ausspiel ' + karte(x.ausspiel) + '</span>' : '') + '</td><td>' + (x.punkte == null ? '\u2013' : vorz(x.punkte)) + (x.prozent != null ? '<br><span class="muted">' + prozent(x.prozent) + '</span>' : '') + '</td></tr>';
+    }).join('') + '</table></div>';
+    return h;
   };
 })(window);

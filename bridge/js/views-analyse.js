@@ -225,8 +225,25 @@
     function turnier(auf) {
       var box = $('#aTur', el), k = $('#aTurBtn', el); k.classList.toggle('on', auf); k.setAttribute('aria-expanded', auf);
       if (!auf) { box.innerHTML = ''; return; }
-      msg(''); S.hand = null; drawHand(); App.turnier(box, function (pbn, name) { importAll([{ t: pbn, n: name }]); });
+      msg(''); S.hand = null; drawHand(); App.turnier(box, ausTurnier);
     }
+    // Ganzes Turnier: jedes Board beh\u00e4lt seine Turnierdaten in bd.t und das Turnier in bd.T
+    function ausTurnier(g, titel) {
+      var T = { titel: titel, paare: g.paare, ich: App.turnierPaar(g) };
+      var all = g.boards.map(function (b) { var bd = App.newBoard(B.parseDealPBN(b.deal), { board: b.nr, dealer: b.dealer, vul: b.vul, source: titel }); bd.T = T; bd.t = b; return mk(bd); }).filter(function (x) { return !B.validateDeal(x.bd.hands).length; });
+      if (!all.length) { msg('<span class="err">Zu diesem Turnier sind keine vollst\u00e4ndigen Verteilungen hinterlegt.</span>'); return; }
+      all.forEach(wieImTurnier); msg('<span class="okc">' + all.length + (all.length === 1 ? ' Blatt' : ' Bl\u00e4tter') + ' geladen.</span>');
+      turnier(false); S.hand = null; S.boards = all; S.cur = 0; S.tab = 'turnier'; zeigeStand(); App.setBoard(X().bd); drawAll();
+    }
+    // Teiler, Gefahr, Reizung und Kontrakt so, wie sie am eigenen Tisch waren
+    function wieImTurnier(x) {
+      var bd = x.bd, m = App.turnierTisch(bd.T, bd.t), k = m && m.kontrakt && !m.kontrakt.passe ? m.kontrakt : null, c = k && { level: k.level, strain: k.strain, declarer: k.declarer, dbl: k.dbl }, r = m && m.reizung;
+      if (r && !(B.auctionOver(r) && (c ? same(B.finalContract(r, bd.t.dealer), c) : !B.finalContract(r, bd.t.dealer)))) r = null;
+      bd.dealer = bd.t.dealer; bd.vul = bd.t.vul; bd.auction = r || null; bd.auctionBy = r ? 'import' : null; bd.notes = null; bd.contract = c; bd.playRaw = m && m.spiel ? { first: 0, cards: m.spiel } : null; bd.result = k && k.stiche != null ? k.stiche : null;
+      x.orig = null; x.res = {}; x.line = null; x.wahl = c;
+    }
+    function istStand(x) { var bd = x.bd, m = App.turnierTisch(bd.T, bd.t), k = m && m.kontrakt && !m.kontrakt.passe ? m.kontrakt : null; return bd.dealer === bd.t.dealer && bd.vul === bd.t.vul && (k ? same(x.wahl, k) : !x.wahl) && S.sicht === (eigeneReizung(x) ? 'tisch' : 'alle'); }
+    function zeigeStand() { S.sicht = eigeneReizung(X()) ? 'tisch' : 'alle'; }
     $('#aTurBtn', el).onclick = function () { turnier(!$('#aTur', el).firstChild); };
     $('#aRand', el).onclick = function () { msg(''); S.hand = null; nimm(App.newBoard(B.randomDeal())); };
     $('#aHandBtn', el).onclick = function () { turnier(false); S.hand = S.hand ? null : { h: B.emptyHands(), p: 2 }; drawHand(); };
@@ -294,7 +311,7 @@
     function drawAll() {
       var box = $('#aBoards', el);
       box.innerHTML = S.boards.length > 1 ? S.boards.map(function (x, i) { return '<button type="button" class="chip' + (i === S.cur ? ' on' : '') + '" data-i="' + i + '">Board ' + x.bd.board + '</button>'; }).join('') : '';
-      App.$$('button', box).forEach(function (b) { b.onclick = function () { S.cur = +b.getAttribute('data-i'); App.setBoard(X().bd); S.sicht = X().bd.auctionBy === 'import' || X().bd.auctionBy === 'du' ? 'tisch' : S.sicht === 'tisch' ? 'alle' : S.sicht; App.DD.cancelPlay(); drawAll(); }; });
+      App.$$('button', box).forEach(function (b) { b.onclick = function () { S.cur = +b.getAttribute('data-i'); App.setBoard(X().bd); S.sicht = X().bd.t ? (eigeneReizung(X()) ? 'tisch' : S.sicht === 'tisch' ? 'alle' : S.sicht) : X().bd.auctionBy === 'import' || X().bd.auctionBy === 'du' ? 'tisch' : S.sicht === 'tisch' ? 'alle' : S.sicht; App.DD.cancelPlay(); drawAll(); }; });
       drawHand(); drawBoard();
     }
     function eigeneReizung(x) { var bd = x.bd; return !!(bd.auction && (bd.auctionBy === 'import' || bd.auctionBy === 'du')); }
@@ -310,10 +327,13 @@
 
     function drawBoard() {
       var x = X(), bd = x.bd, body = $('#aBody', el);
+      if (S.tab === 'turnier' && !bd.t) S.tab = App.wide() ? 'reizung' : 'blatt';
+      var kopf = bd.t ? App.turnierKopf(bd.T, bd.t, istStand(x)) : /^(Zufall|Eingegeben|Eingef\u00fcgt)$/.test(bd.source || 'Zufall') ? '' : '<p class="tquelle"><b>Board ' + bd.board + '</b> ' + esc(bd.source) + '</p>';
       reizung(x);
-      var TABS = [['blatt', 'Blatt'], ['reizung', 'Reizung'], ['spiel', 'Spiel'], ['tipps', 'Tipps']], sicht = SICHT.concat(eigeneReizung(x) ? [['tisch', bd.auctionBy === 'du' ? 'Meine Reizung' : 'Aus der Datei']] : []);
+      var TABS = [['blatt', 'Blatt'], ['reizung', 'Reizung'], ['spiel', 'Spiel'], ['tipps', 'Tipps']], sicht = SICHT.concat(eigeneReizung(x) ? [['tisch', bd.auctionBy === 'du' ? 'Meine Reizung' : bd.t ? 'Wie am Tisch' : 'Aus der Datei']] : []);
+      if (bd.t) TABS.splice(1, 0, ['turnier', 'Turnier']);
       var weit = App.wide(), opt = '<div class="opt' + (weit ? ' leiste' : '') + '"><span>Teiler</span>' + seg('oT', [[0, 'Nord'], [1, 'Ost'], [2, 'S\u00fcd'], [3, 'West']], bd.dealer) + '<span>Wer reizt?</span>' + seg('oS', sicht, S.sicht) + '<span>Gefahr</span>' + seg('oV', [['None', 'keiner'], ['NS', 'N/S'], ['EW', 'O/W'], ['All', 'alle']], bd.vul === 'Both' ? 'All' : bd.vul) + '</div>';
-      body.innerHTML = (weit ? opt : '') + '<div class="ana" data-tab="' + S.tab + '"><div class="aleft">' + B.dealHTML(bd.hands, { dealer: bd.dealer }) + (weit ? '' : opt) +
+      body.innerHTML = kopf + (weit ? opt : '') + '<div class="ana" data-tab="' + S.tab + '"><div class="aleft">' + B.dealHTML(bd.hands, { dealer: bd.dealer }) + (weit ? '' : opt) +
         App.fold('aDD', 'Was ist machbar?', '<div id="aSum"><span class="spin"></span> rechnet \u2026</div><p class="small muted">Stiche, wenn alle vier mit offenen Karten perfekt spielen:</p>' + App.ddTableHTML('aDDt'), false) +
         App.fold('aMehr', 'Karten \u00e4ndern oder speichern', '<div class="row"><button type="button" class="btn sm" id="aEdit">Karten \u00e4ndern</button><button type="button" class="btn sm" id="aSave">Als PBN speichern</button></div>', false) + '</div>' +
         '<div class="aright"><div class="atabs" role="tablist">' + TABS.map(function (t) { return '<button type="button" role="tab" class="t-' + t[0] + '" data-t="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div><div class="apane" id="aPane"></div></div></div>';
@@ -323,6 +343,10 @@
         neuRechnen(x); App.setBoard(bd); drawBoard(); }; });
       App.$$('#oV button', body).forEach(function (b) { b.onclick = function () { bd.vul = b.getAttribute('data-v'); neuRechnen(x); App.setBoard(bd); drawBoard(); }; });
       App.$$('#oS button', body).forEach(function (b) { b.onclick = function () { S.sicht = b.getAttribute('data-v'); x.wahl = null; x.line = null; App.DD.cancelPlay(); drawBoard(); }; });
+      if (bd.t) {
+        $('#tStand', body).onclick = function () { wieImTurnier(x); zeigeStand(); S.tab = 'turnier'; App.DD.cancelPlay(); App.setBoard(bd); drawBoard(); var k = $('#tStand', el); if (k) k.focus({ preventScroll: true }); };
+        $('#tIch', body).onchange = function () { var T = bd.T; T.ich = this.value || null; App.store.set('dbvpaar', T.ich ? T.paare.filter(function (p) { return p.id === T.ich; })[0].name : null); S.boards.forEach(function (y) { if (y.bd.T === T) wieImTurnier(y); }); zeigeStand(); App.DD.cancelPlay(); App.setBoard(bd); drawBoard(); var k = $('#tIch', el); if (k) k.focus({ preventScroll: true }); };
+      }
       $('#aEdit', body).onclick = function () { S.hand = { h: B.cloneHands(bd.hands), p: 2, alt: true }; drawHand(); $('#aHand', el).scrollIntoView({ block: 'start' }); };
       $('#aSave', body).onclick = function () { B.download('bridge-board-' + bd.board + '.pbn', B.boardsToPBN(S.boards.map(function (y) { return App.boardToExport(y.bd); }))); };
       App.$$('.atabs button', body).forEach(function (b) { b.onclick = function () { S.tab = b.getAttribute('data-t'); tab(); }; });
@@ -336,7 +360,7 @@
       App.$$('.atabs button', a).forEach(function (b) { var on = b.getAttribute('data-t') === t; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
       if (t !== 'blatt') { if (S.tab === 'blatt') S.tab = 'reizung'; pane(); }
     }
-    function pane() { var p = $('#aPane', el); if (!p) return; if (S.tab === 'spiel') spiel(p); else if (S.tab === 'tipps') tipps(p); else reiz(p); }
+    function pane() { var p = $('#aPane', el); if (!p) return; if (S.tab === 'turnier') p.innerHTML = App.turnierTafel(X().bd.T, X().bd.t); else if (S.tab === 'spiel') spiel(p); else if (S.tab === 'tipps') tipps(p); else reiz(p); }
     function aendern(x) { return App.wide() ? '' : '<p class="small muted" style="margin:0 0 12px">Teiler ' + B.SEAT_NAMES[x.bd.dealer] + ', ' + (S.sicht === 'tisch' ? 'gereizt wie am Tisch' : SICHT.filter(function (s) { return s[0] === S.sicht; })[0][1].toLowerCase().replace(/nord/, 'Nord').replace(/s\u00fcd/, 'S\u00fcd').replace(/ost/, 'Ost').replace(/west/, 'West').replace('gegenreizung', 'Gegenreizung')) + '. <button type="button" class="linkbtn" data-blatt style="padding:0">\u00c4ndern</button></p>'; }
     function bindBlatt(p) { App.$$('[data-blatt]', p).forEach(function (b) { b.onclick = function () { S.tab = 'blatt'; tab(); }; }); }
 
@@ -369,7 +393,7 @@
     function auswahl(x) {
       var bd = x.bd, o = [], add = function (t, c) { if (c && !o.some(function (y) { return same(y.c, c); })) o.push({ t: t, c: c }); };
       add('aus der Reizung', B.finalContract(reizung(x).auction, bd.dealer)); if (eigeneReizung(x)) add('vom Tisch', B.finalContract(bd.auction, bd.dealer) || bd.contract);
-      if (bd.contract) add('gespielt', bd.contract);
+      if (bd.contract) add(bd.t ? 'im Turnier' : 'gespielt', bd.contract);
       if (voll(x.tab)) { var pr = Play.par(x.tab, bd.vul); if (pr.contract) add('bestes Ergebnis', { level: pr.contract.level, strain: pr.contract.strain, declarer: pr.contract.declarer, dbl: pr.contract.dbl || '' }); }
       if (x.wahl) add('gew\u00e4hlt', x.wahl); return o;
     }

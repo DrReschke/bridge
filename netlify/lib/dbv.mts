@@ -45,7 +45,7 @@ export const alsCookie = (sitzung: string | null) =>
 
 export const nichtErreichbar = () => fehler(502, "Die DBV-Seite antwortet gerade nicht. Versuch es später noch einmal.");
 
-const RICHTUNG = ["N", "E", "S", "W"], GEFAHR = ["None", "NS", "EW", "All"];
+const GEFAHR = ["None", "NS", "EW", "All"];
 
 function hand(v: unknown) {
   if (typeof v !== "string") return null;
@@ -53,27 +53,107 @@ function hand(v: unknown) {
   return f.length === 4 && f.every((x) => /^[AKQJT2-9]*$/.test(x)) && f.join("").length === 13 ? f.join(".") : null;
 }
 
-// Aus dem Turnier werden nur die Verteilungen übernommen, keine Namen und keine Ergebnisse.
-export function verteilungen(turnier: any) {
-  const gruppen: { name: string; anzahl: number; pbn: string }[] = [], bekannt = new Set<string>();
+const sitz = (s: string) => "NESW".indexOf(s === "O" ? "E" : s);
+const farbe = (s: string) => (s === "SA" || s === "NT" || s === "N" ? 4 : "SHDC".indexOf(s));
+
+// "S: 4 !H X -1" → Kontrakt und Stiche
+function kontrakt(v: unknown) {
+  if (typeof v !== "string") return null;
+  if (/^\s*pass/i.test(v)) return { passe: true };
+  const m = /^\s*([NOESW])(?:\/[NOESW])?\s*:\s*([1-7])\s*!?(SA|NT|[SHDCN])\s*(X{0,2})\s*([+=-]?)\s*(\d*)/.exec(v.toUpperCase());
+  if (!m) return null;
+  const stiche = m[5] === "=" ? Number(m[2]) + 6 : m[5] && m[6] ? Number(m[2]) + 6 + (m[5] === "-" ? -1 : 1) * Number(m[6]) : null;
+  return { level: Number(m[2]), strain: farbe(m[3]), declarer: sitz(m[1]), dbl: m[4], stiche };
+}
+
+function karte(v: unknown) {
+  const m = typeof v === "string" ? /!?([SHDC])\s*(10|[AKQJTDB2-9])\s*$/.exec(v.replace(/^[AW]+(?=!)/, "").toUpperCase()) : null;
+  return m ? m[1] + m[2].replace("10", "T").replace("D", "Q").replace("B", "J") : null;
+}
+
+// Die Spalten der Reizung sind West, Nord, Ost, Süd; "-" steht vor dem Teiler.
+function reizung(zeilen: unknown) {
+  if (!Array.isArray(zeilen)) return null;
+  const gebote = zeilen.flatMap((z) => String(z?.Bidding ?? "").split(";")).map((g) => g.replace(/\([AZ]\)/g, "").trim().toUpperCase());
+  const erg: string[] = [];
+  for (const g of gebote) {
+    if (g === "-" || g === "") continue;
+    const m = /^([1-7])\s*!?(SA|NT|[SHDCN])$/.exec(g);
+    if (/^PASS/.test(g)) erg.push("P");
+    else if (g === "X" || g === "XX") erg.push(g);
+    else if (m) erg.push(m[1] + "SHDCN"[farbe(m[2])]);
+    else return null;
+  }
+  return erg.length >= 4 && erg.length < 100 ? erg : null;
+}
+
+// Karten je Stich in der Reihenfolge Nord, Ost, Süd, West
+function abspiel(zeilen: unknown) {
+  if (!Array.isArray(zeilen)) return null;
+  const erg: string[] = [];
+  for (const z of zeilen.slice(0, 13)) {
+    const k = String(z?.Play ?? "").split(",").map(karte);
+    if (k.length !== 4 || k.some((x) => !x)) break;
+    erg.push(k[1]!, k[2]!, k[3]!, k[0]!);
+  }
+  return erg.length ? erg : null;
+}
+
+const zahl = (v: unknown) => (v !== "" && v != null && Number.isFinite(Number(v)) ? Number(v) : null);
+
+// Boards, Spielpaare und die Ergebnisse aller Tische. dbvNr: Nummer des Angemeldeten, damit sein Paar vorgewählt ist;
+// Nummern der Spieler gehen nicht an den Browser.
+export function auswerten(turnier: any, dbvNr: string | null) {
+  type Tisch = Record<string, unknown>;
+  type Gruppe = { namen: string[]; ich: string | null; paare: Map<string, { id: string; nr: number; name: string }>; boards: { nr: number; dealer: number; vul: string; deal: string; tische: Tisch[] }[] };
+  const gruppen = new Map<string, Gruppe>();
   const klassen = Array.isArray(turnier?.Klassen) ? turnier.Klassen : [];
-  for (const k of klassen) {
+  klassen.forEach((k: any, ki: number) => {
+    const einheiten = new Map<number, any>((Array.isArray(k?.Spieler) ? k.Spieler : []).map((e: any) => [Number(e?.Startnr), e]));
+    const team = k?.Art === "T" || turnier.Typ === "T";
+    const leute = (e: any) => (Array.isArray(e?.Spieler) ? e.Spieler : []);
+    const name = (nr: number) => {
+      if (team) {
+        const e = einheiten.get(Math.floor(nr / 100));
+        return `${String(e?.Teamname || `Team ${Math.floor(nr / 100)}`).slice(0, 60)}, Paar ${nr % 100}`;
+      }
+      return leute(einheiten.get(nr)).map((s: any) => String(s?.Name ?? "").trim().slice(0, 60)).filter(Boolean).join(" – ") || `Paar ${nr}`;
+    };
     const runden = Array.isArray(k?.Durchgaenge) ? k.Durchgaenge : [];
     for (const d of runden) {
-      const blaetter: string[] = [];
+      const boards: Gruppe["boards"] = [], paare: Gruppe["paare"] = new Map();
       for (const b of Array.isArray(d?.Boards) ? d.Boards : []) {
-        const h = Array.isArray(b?.Verteilungen) ? b.Verteilungen.map(hand) : [];
-        const nr = Number(b?.Nr);
+        const h = Array.isArray(b?.Verteilungen) ? b.Verteilungen.map(hand) : [], nr = Number(b?.Nr);
         if (h.length !== 4 || h.some((x: string | null) => !x) || !Number.isInteger(nr) || nr < 1) continue;
-        const t = RICHTUNG[b.Teiler], g = GEFAHR[b.Gefahr];
-        blaetter.push(`[Board "${nr}"]\n${t ? `[Dealer "${t}"]\n` : ""}${g ? `[Vulnerable "${g}"]\n` : ""}[Deal "N:${h.join(" ")}"]\n`);
+        const dealer = [0, 1, 2, 3].includes(b.Teiler) ? b.Teiler : (nr - 1) % 4;
+        const vul = GEFAHR[b.Gefahr] ?? GEFAHR[[0, 1, 2, 3, 1, 2, 3, 0, 2, 3, 0, 1, 3, 0, 1, 2][(nr - 1) % 16]];
+        const tische: Tisch[] = [];
+        for (const r of Array.isArray(b.Results) ? b.Results : []) {
+          const ns = Number(r?.PNrN), ow = Number(r?.PNrO);
+          if (!(ns > 0) || !(ow > 0)) continue;
+          for (const p of [ns, ow]) if (!paare.has(`${ki}-${p}`)) paare.set(`${ki}-${p}`, { id: `${ki}-${p}`, nr: p, name: name(p) });
+          const mn = zahl(r.NSMP), mo = zahl(r.OWMP), k0 = kontrakt(r.Contract);
+          const t: Tisch = { ns: `${ki}-${ns}`, ow: `${ki}-${ow}`, kontrakt: k0, ausspiel: karte(r.Lead), punkte: k0 && (!r.Scoretype) ? zahl(r.Score) : null };
+          if (k.Scoreart === 0 && !team && mn != null && mo != null && mn + mo > 0) t.prozent = Math.round((1000 * mn) / (mn + mo)) / 10;
+          const rz = reizung(r.Reizungen), ab = abspiel(r.Abspiele);
+          if (rz) t.reizung = rz;
+          if (ab) t.spiel = ab;
+          tische.push(t);
+        }
+        boards.push({ nr, dealer, vul, deal: `N:${h.join(" ")}`, tische });
       }
-      const pbn = blaetter.join("\n");
-      if (!pbn || bekannt.has(pbn)) continue; // mehrere Gruppen spielen oft dieselben Blätter
-      bekannt.add(pbn);
-      const teile = [klassen.length > 1 && String(k.Bezeichnung ?? "").slice(0, 40), runden.length > 1 && `Durchgang ${Number(d.Nr) || gruppen.length + 1}`].filter(Boolean);
-      gruppen.push({ name: teile.join(", ") || "Alle Boards", anzahl: blaetter.length, pbn });
+      if (!boards.length) continue;
+      const teile = [klassen.length > 1 && String(k.Bezeichnung ?? "").slice(0, 40), runden.length > 1 && `Durchgang ${Number(d.Nr) || 1}`].filter(Boolean).join(", ") || "Alle Boards";
+      const ich = dbvNr && !team ? [...paare.values()].find((p) => leute(einheiten.get(p.nr)).some((s: any) => String(s?.DBVNr) === dbvNr))?.id ?? null : null;
+      // Mehrere Gruppen spielen oft dieselben Blätter: dann gehören ihre Ergebnisse zusammen
+      const schluessel = boards.map((b) => `${b.nr} ${b.dealer} ${b.vul} ${b.deal}`).join("|"), da = gruppen.get(schluessel);
+      if (da) {
+        da.namen.push(teile);
+        da.ich ??= ich;
+        paare.forEach((p, id) => da.paare.set(id, p));
+        boards.forEach((b, i) => da.boards[i].tische.push(...b.tische));
+      } else gruppen.set(schluessel, { namen: [teile], ich, paare, boards });
     }
-  }
-  return gruppen;
+  });
+  return [...gruppen.values()].map((g) => ({ name: [...new Set(g.namen)].join(" und "), ich: g.ich, paare: [...g.paare.values()].sort((a, b) => a.name.localeCompare(b.name, "de")), boards: g.boards }));
 }

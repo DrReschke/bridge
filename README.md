@@ -20,7 +20,7 @@ Bridge analysieren, lernen, üben und nachschlagen, dazu der Kinderkurs „Bridg
 
 - **Passwort für die ganze Seite:** `edge-functions/tuer.ts` prüft jede Anfrage, `functions/tuer.mts` nimmt das Passwort an. Es steht nur bei Netlify in der Umgebungsvariable `SEITENPASSWORT`, dazu `SEITENSCHLUESSEL` (zufällig, mindestens 32 Zeichen). Nach einer Änderung neu veröffentlichen, dann müssen sich alle neu anmelden. Die Anmeldung hält 180 Tage.
 - Meldungen, Korrekturen und der Meister-Schlüssel liegen in Netlify Blobs (Region Frankfurt).
-- Turniere: `dbv` und `dbv-anmelden` holen Boards von ergebnisse.bridge-verband.de. Die Zugangsdaten werden nur durchgereicht, die DBV-Sitzung liegt als HttpOnly-Cookie beim Besucher; übernommen werden nur Verteilungen, keine Namen.
+- Turniere: `dbv` und `dbv-anmelden` holen Boards von ergebnisse.bridge-verband.de. Die Zugangsdaten werden nur durchgereicht, die DBV-Sitzung liegt als HttpOnly-Cookie beim Besucher; übernommen werden Verteilungen, Spielpaare und die Ergebnisse der Tische, gespeichert wird davon nichts.
 - Partner-Training: Jeder Raum ist ein Eintrag in Netlify Blobs. Der Server teilt aus, zeigt jedem nur das eigene Blatt und reizt für die Gegner mit demselben Rechner wie die Seite (`bridge/js/bidder.js`). 30 Tage unbenutzte Räume löscht `raum-putzen` täglich.
 - **Logbuch:** Jede Änderung aus dem Bridge-Mate wird mit Zeit, Name und Auftrag gespeichert und nie gelöscht. Der Admin-Bereich (`#admin`) zeigt sie zusammen mit offenen Wünschen und den Umbauten am Programm (`bridge/js/logbuch.js`, bei jedem Umbau ergänzen).
 - `EINRICHTUNGSCODE` (Umgebungsvariable, mindestens 16 Zeichen) erlaubt einmal, das Meister-Passwort festzulegen. Für ein neues Passwort einen neuen Code setzen und neu veröffentlichen.

@@ -319,6 +319,11 @@ figure.viz,.viz.lite{margin:20px 0;padding:20px 18px 16px;border-radius:16px;bac
 .tzeile{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}.tzeile label.f{flex:1 1 200px;min-width:0}.tzeile input{width:100%}
 #tLink{margin-top:20px}#tMsg{margin:12px 0}#tMsg:empty{display:none}#tListe{margin-top:20px}.tkopf{margin:0}
 .tliste{margin-top:10px;max-height:360px;overflow:auto}.tliste button{width:100%;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);text-align:left;cursor:pointer;min-height:48px;padding:10px 4px;font-size:16px;font-weight:600;display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.tkarte{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:6px 24px;align-items:end;background:var(--panel);border-radius:18px;padding:16px 18px;margin-top:14px}
+.tkarte h2{margin:0;font-size:28px;line-height:1.1}.tk1 span{color:var(--muted)}.tkarte p{grid-column:1/-1;margin:6px 0 0}.tkarte select{width:100%}.tkarte .btn{grid-column:3;grid-row:1}
+@media(max-width:900px){.tkarte{grid-template-columns:minmax(0,1fr);gap:12px;padding:14px}.tkarte p{margin:0}.tkarte .btn{grid-column:auto;grid-row:auto}}
+.tquelle{margin:14px 0 0}.tdaten{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0 0 16px}.tdaten dt{color:var(--muted)}.tdaten dd{margin:0}
+table.tturnier{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.35}.tturnier th{text-align:left;font-size:14px;color:var(--muted);font-weight:600;padding:0 12px 8px 8px}.tturnier td{border-top:1px solid var(--line);padding:9px 12px 9px 8px;vertical-align:top}.tturnier th:last-child,.tturnier td:last-child{text-align:right;padding-right:8px;font-variant-numeric:tabular-nums}.tturnier td:nth-child(2){white-space:nowrap}.tturnier tr.ich td{background:var(--accentSoft)}
 .tliste button:hover{color:var(--accent)}.tliste small{font-weight:400;font-size:15px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
 @media(max-width:640px){.way{padding:12px;font-size:16px;gap:10px;min-height:64px}.way small{display:none}}
 .ana{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;align-items:start;margin-top:24px}
