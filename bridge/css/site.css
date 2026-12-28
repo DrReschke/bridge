@@ -310,12 +310,16 @@ figure.viz,.viz.lite{margin:20px 0;padding:20px 18px 16px;border-radius:16px;bac
 .mini .tr{outline:0}
 
 /* Analyse */
-.ways{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.ways{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:14px}
 .way{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px 16px;min-height:78px;cursor:pointer;text-align:left;font-weight:700;font-size:17px;display:flex;align-items:center;gap:13px;color:var(--ink)}
 .way svg{width:27px;height:27px;flex:none;color:var(--accent)}
 .way small{display:block;font-weight:400;font-size:14.5px;color:var(--muted);line-height:1.3}
 .way:hover,.way.on{border-color:var(--accent)}.way.on{background:var(--accentSoft)}
-@media(max-width:900px){.ways{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1000px){.ways{grid-template-columns:repeat(2,minmax(0,1fr))}.ways>:first-child{grid-column:1/-1}}
+.tzeile{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}.tzeile label.f{flex:1 1 200px;min-width:0}.tzeile input{width:100%}
+#tLink{margin-top:20px}#tMsg{margin:12px 0}#tMsg:empty{display:none}#tListe{margin-top:20px}.tkopf{margin:0}
+.tliste{margin-top:10px;max-height:360px;overflow:auto}.tliste button{width:100%;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);text-align:left;cursor:pointer;min-height:48px;padding:10px 4px;font-size:16px;font-weight:600;display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.tliste button:hover{color:var(--accent)}.tliste small{font-weight:400;font-size:15px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
 @media(max-width:640px){.way{padding:12px;font-size:16px;gap:10px;min-height:64px}.way small{display:none}}
 .ana{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;align-items:start;margin-top:24px}
 .atabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin-bottom:18px;position:sticky;top:66px;background:var(--bg);z-index:5}

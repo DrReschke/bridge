@@ -1,4 +1,4 @@
-/* Analyse: Blatt laden (Datei, Bild, von Hand, Zufall), dann Reizung, Spiel und Tipps */
+/* Analyse: Blatt laden (Datei, Turnier, Bild, von Hand, Zufall), dann Reizung, Spiel und Tipps */
 (function (G) {
   'use strict';
   var B = G.B, App = G.App, Bidder = G.Bidder, Play = G.Play, Tech = G.Tech, $ = App.$, esc = App.esc;
@@ -156,6 +156,7 @@
   var ICO = {
     datei: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 14h6M10 17.5h6"/>',
     bild: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="10" r="1.7"/><path d="m4 17 5-4 3.5 2.6L16 11l5 5"/>',
+    turnier: '<path d="M8 4h8v6a4 4 0 0 1-8 0zM8 6H4.500c0 3 1.200 4.500 3.700 5M16 6h3.500c0 3-1.200 4.500-3.700 5M12 14v4M8.500 20h7"/>',
     hand: '<rect x="4" y="5" width="10" height="14" rx="2" transform="rotate(-9 9 12)"/><path d="M15.5 6.2 18 7a2 2 0 0 1 1.3 2.5l-2.6 8.3"/>',
     zufall: '<rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="15" r="1"/><circle cx="15" cy="9" r="1"/><circle cx="9" cy="15" r="1"/>'
   };
@@ -174,8 +175,8 @@
     function mk(bd) { return { bd: bd, res: {} }; }
     function X() { return S.boards[S.cur]; }
 
-    el.innerHTML = '<h1>Analyse</h1><div class="ways"><label class="way" for="aFile" tabindex="0">' + ico('datei') + '<span>Datei<small>PBN oder LIN</small></span></label><label class="way" for="aImg" tabindex="0">' + ico('bild') + '<span>Bild<small>Foto oder Bildschirmfoto</small></span></label><button type="button" class="way" id="aHandBtn">' + ico('hand') + '<span>Von Hand<small>Karten antippen</small></span></button><button type="button" class="way" id="aRand">' + ico('zufall') + '<span>Zufall<small>Neues Blatt austeilen</small></span></button></div>' +
-      '<input type="file" id="aFile" accept=".pbn,.lin,.txt,text/plain" multiple hidden><input type="file" id="aImg" accept="image/*" multiple hidden><p id="aMsg" class="small" aria-live="polite" style="margin:0"></p><div id="aHand"></div><div id="aBoards" class="chips hscroll" style="margin-top:12px"></div><div id="aBody"></div>';
+    el.innerHTML = '<h1>Analyse</h1><div class="ways"><label class="way" for="aFile" tabindex="0">' + ico('datei') + '<span>Datei<small>PBN oder LIN</small></span></label><button type="button" class="way" id="aTurBtn" aria-expanded="false">' + ico('turnier') + '<span>Turnier<small>Club und DBV</small></span></button><label class="way" for="aImg" tabindex="0">' + ico('bild') + '<span>Bild<small>Foto oder Bildschirmfoto</small></span></label><button type="button" class="way" id="aHandBtn">' + ico('hand') + '<span>Von Hand<small>Karten antippen</small></span></button><button type="button" class="way" id="aRand">' + ico('zufall') + '<span>Zufall<small>Neues Blatt austeilen</small></span></button></div>' +
+      '<input type="file" id="aFile" accept=".pbn,.lin,.txt,text/plain" multiple hidden><input type="file" id="aImg" accept="image/*" multiple hidden><p id="aMsg" class="small" aria-live="polite" style="margin:0"></p><div id="aTur"></div><div id="aHand"></div><div id="aBoards" class="chips hscroll" style="margin-top:12px"></div><div id="aBody"></div>';
     function msg(h) { var m = $('#aMsg', el); if (m) m.innerHTML = h; }
     var imgMsg = msg;
     App.$$('label.way', el).forEach(function (l) { l.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); l.click(); } }; });
@@ -221,9 +222,15 @@
       var files = Array.prototype.slice.call(e.target.files || []), texts = [], n = 0;
       files.forEach(function (f, i) { var rd = new FileReader(); rd.onload = function () { texts[i] = { t: String(rd.result), n: f.name }; if (++n === files.length) importAll(texts); }; rd.readAsText(f); }); e.target.value = '';
     };
+    function turnier(auf) {
+      var box = $('#aTur', el), k = $('#aTurBtn', el); k.classList.toggle('on', auf); k.setAttribute('aria-expanded', auf);
+      if (!auf) { box.innerHTML = ''; return; }
+      msg(''); S.hand = null; drawHand(); App.turnier(box, function (pbn, name) { importAll([{ t: pbn, n: name }]); });
+    }
+    $('#aTurBtn', el).onclick = function () { turnier(!$('#aTur', el).firstChild); };
     $('#aRand', el).onclick = function () { msg(''); S.hand = null; nimm(App.newBoard(B.randomDeal())); };
-    $('#aHandBtn', el).onclick = function () { S.hand = S.hand ? null : { h: B.emptyHands(), p: 2 }; drawHand(); };
-    function nimm(bd) { S.boards = [mk(bd)]; S.cur = 0; App.setBoard(bd); if (S.sicht === 'tisch') S.sicht = 'alle'; if (!App.wide()) S.tab = 'blatt'; drawAll(); }
+    $('#aHandBtn', el).onclick = function () { turnier(false); S.hand = S.hand ? null : { h: B.emptyHands(), p: 2 }; drawHand(); };
+    function nimm(bd) { turnier(false); S.boards = [mk(bd)]; S.cur = 0; App.setBoard(bd); if (S.sicht === 'tisch') S.sicht = 'alle'; if (!App.wide()) S.tab = 'blatt'; drawAll(); }
     function importAll(texts) {
       var all = [], bad = 0;
       texts.forEach(function (x) {
@@ -236,8 +243,8 @@
         } catch (e) { bad++; }
       });
       if (!all.length) { msg('<span class="err">Kein vollst\u00e4ndiges Blatt gefunden. N\u00f6tig sind alle vier H\u00e4nde mit je 13 Karten.</span>'); return; }
-      msg('<span class="okc">' + all.length + (all.length === 1 ? ' Blatt' : ' Bl\u00e4tter') + ' geladen.</span>' + (bad ? ' <span class="muted">' + bad + ' unvollst\u00e4ndige \u00fcbersprungen.</span>' : ''));
-      S.hand = null; S.boards = all; S.cur = 0; App.setBoard(all[0].bd); S.sicht = all[0].bd.auction ? 'tisch' : 'alle'; if (!App.wide()) S.tab = 'blatt'; drawAll();
+      msg('<span class="okc">' + all.length + (all.length === 1 ? ' Blatt' : ' Bl\u00e4tter') + ' geladen' + (texts.length === 1 && all[0].bd.source ? ': ' + esc(all[0].bd.source) : '') + '.</span>' + (bad ? ' <span class="muted">' + bad + ' unvollst\u00e4ndige \u00fcbersprungen.</span>' : ''));
+      turnier(false); S.hand = null; S.boards = all; S.cur = 0; App.setBoard(all[0].bd); S.sicht = all[0].bd.auction ? 'tisch' : 'alle'; if (!App.wide()) S.tab = 'blatt'; drawAll();
     }
 
     // ---- Karten von Hand eingeben ----
