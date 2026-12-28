@@ -55,7 +55,7 @@
       if (offen) k = '<button type="button" class="btn sm" data-ok="' + esc(e.m.id) + '">Erledigt</button>';
     } else {
       var x = e.x, z = x.d.art === 'zurueck';
-      h = '<b>' + App.txt(K.titel(x.d)) + '</b>' + (x.zurueck ? '<p class="muted">Gilt nicht mehr, wurde zur\u00fcckgenommen.</p>' : '') + (z ? '' : mehr('Was genau?', App.korrInhalt(x.d) + (x.d.art === 'stil' ? zitat(x.d.css) : '') + (x.auftrag ? '<p class="small">Auftrag an den Bridge-Mate:</p>' + zitat(x.auftrag) : '')));
+      h = '<b>' + App.txt(K.titel(x.d)) + '</b>' + (x.zurueck ? '<p class="muted">' + ((G.Eingebaut || []).indexOf(x.id) >= 0 ? 'Ist jetzt fest eingebaut.' : 'Gilt nicht mehr, wurde zur\u00fcckgenommen.') + '</p>' : '') + (z ? '' : mehr('Was genau?', App.korrInhalt(x.d) + (x.d.art === 'stil' ? zitat(x.d.css) : '') + (x.auftrag ? '<p class="small">Auftrag an den Bridge-Mate:</p>' + zitat(x.auftrag) : '')));
       if (!z && !x.zurueck) k = '<button type="button" class="btn sm" data-z="' + esc(x.id) + '">R\u00fcckg\u00e4ngig machen</button>';
     }
     var t = new Date(e.zeit), uhr = String(e.zeit).length > 10 ? t.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) + ' Uhr' : '';
@@ -86,17 +86,24 @@
     el.classList.add('adminseite');
     if (!K.meister) {
       el.innerHTML = '<h1>Admin</h1><div class="aein" id="aEin"></div><div class="aein" id="aNeu"></div>';
-      App.meisterForm($('#aEin', el), 'Hier siehst du, was an der Seite ge\u00e4ndert wurde, wann und von wem. Das Passwort ist dasselbe wie beim Bridge-Mate.');
+      App.meisterForm($('#aEin', el), 'Hier siehst du, was an der Seite ge\u00e4ndert wurde, wann und von wem. ' + (G.NETZ ? 'Daf\u00fcr brauchst du das Admin-Passwort.' : 'Das Passwort ist dasselbe wie beim Bridge-Mate.'));
       if (!K.geladen) { setTimeout(function () { if (App.route === 'admin' && el.isConnected && !K.meister && !$('#aNeu', el).innerHTML) App.render(); }, 700); return; }
       if (K.stand === 'offen') neuesPasswort($('#aNeu', el));
       else if (K.stand === 'bereit') { $('#aNeu', el).innerHTML = App.fold('mpv', 'Passwort vergessen oder \u00e4ndern', '<div></div>', false); neuesPasswort($('#aNeu .foldb > div', el)); }
       return;
     }
-    el.innerHTML = '<div class="akopf"><div><h1>Logbuch</h1><p class="muted">Angemeldet als <b>' + esc(K.name) + '</b>, bis du die Seite schlie\u00dft.</p></div><div class="row"><button type="button" class="btn pri" id="aM">Etwas \u00e4ndern</button><button type="button" class="btn" id="aX">Abmelden</button></div></div><div id="aL"></div>';
+    el.innerHTML = '<div class="akopf"><div><h1>Logbuch</h1><p class="muted">Angemeldet als <b>' + esc(K.name) + '</b>' + (G.NETZ ? '' : ', bis du die Seite schlie\u00dft') + '.</p></div><div class="row"><button type="button" class="btn pri" id="aM">Etwas \u00e4ndern</button><button type="button" class="btn" id="aX">Abmelden</button></div></div><div id="aL"></div>';
     $('#aM', el).onclick = function () { App.mate.open(); };
     $('#aX', el).onclick = function () { K.abmelden(); };
     logbuch($('#aL', el));
     App.fbContext = function () { return 'Admin-Bereich mit Logbuch'; };
   };
-  K.hoerer.push(function () { if (App.route === 'admin') App.render(); });
+  K.hoerer.push(function () { if (App.route === 'admin') App.render(); fuss(); });
+  // Unten auf jeder Seite: als wer man angemeldet ist, und abmelden
+  function fuss() {
+    if (!G.NETZ || !/^https?:$/.test(location.protocol)) return;
+    var s = $('#rolle'); s.innerHTML = 'Angemeldet als ' + (K.meister ? 'Admin (' + esc(K.name) + ')' : 'Sch\u00fcler') + '. <button type="button" class="linkbtn">Abmelden</button>';
+    $('button', s).onclick = function () { this.disabled = true; K.abmelden(); };
+  }
+  fuss();
 })(window);

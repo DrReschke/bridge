@@ -1,4 +1,4 @@
-// Passwortschutz der ganzen Seite. Läuft im Edge (Deno) und in Funktionen (Node), deshalb nur Web-Bausteine.
+// Passwortschutz der ganzen Seite: Wer das Seitenpasswort eingibt, ist Schüler, mit dem Admin-Passwort Admin (functions/tuer.mts). Läuft im Edge (Deno) und in Funktionen (Node), deshalb nur Web-Bausteine.
 // SEITENPASSWORT und SEITENSCHLUESSEL sind Umgebungsvariablen bei Netlify und stehen nirgends im Code.
 export const COOKIE = "bridge_tuer";
 export const TAGE = 180;
@@ -27,11 +27,11 @@ export async function passt(passwort: string) {
 // Das Passwort steckt im Siegel: Wird es geändert, müssen sich alle neu anmelden.
 export async function ausweis() {
   const bis = String(Date.now() + TAGE * 86_400_000);
-  return `${bis}.${await siegel(`offen|${bis}|${umgebung("SEITENPASSWORT")}`)}`;
+  return `${bis}.${await siegel(`offen2|${bis}|${umgebung("SEITENPASSWORT")}`)}`;
 }
 
 export async function istOffen(req: Request) {
   const wert = new RegExp(`(?:^|;\\s*)${COOKIE}=(\\d{13})\\.([0-9a-f]{64})(?:;|$)`).exec(req.headers.get("cookie") ?? "");
   if (!wert || Number(wert[1]) < Date.now()) return false;
-  return gleich(wert[2], await siegel(`offen|${wert[1]}|${umgebung("SEITENPASSWORT")}`));
+  return gleich(wert[2], await siegel(`offen2|${wert[1]}|${umgebung("SEITENPASSWORT")}`));
 }

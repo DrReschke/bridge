@@ -1,7 +1,10 @@
 /* Logbuch der Umbauten am Programm selbst, neueste zuerst. Bei jeder Auslieferung oben eine Zeile erg\u00e4nzen:
    [Zeit in UTC oder nur Datum, was sich f\u00fcr die Besucher ge\u00e4ndert hat]
    \u00c4nderungen aus dem Bridge-Mate stehen nicht hier, die speichert der Server selbst (korrekturen). */
+// \u00c4nderungen aus dem Bridge-Mate, die inzwischen fest in der Quelle oder im neuen Film stecken (Kennung k\u2026): Sie gelten dann nicht mehr doppelt.
+window.Eingebaut = [];
 window.Umbauten = [
+  ['2026-12-28T19:03:30Z', 'Anmeldung f\u00fcr Sch\u00fcler und Admin: Das Passwort entscheidet; Bridge-Mate und Logbuch nur noch f\u00fcr Admins; Zugang f\u00fcr den Wochenbericht'],
   ['2026-12-28T18:56:12Z', 'Bridge-Mate erkennt, was gerade offen ist (Film mit Stelle, Wissen, Lektion, \u00dcbung), und blendet Berichtigungen direkt im Film ein'],
   ['2026-12-28T18:27:02Z', 'Wissen neu gestaltet: einfache S\u00e4tze, Beispiele zum Durchklicken, Fragen und kleine Rechner; vier Fehler im Wissen berichtigt'],
   ['2026-12-28T18:24:10Z', 'Lernvideos: Schnitt, Impass und Expass'],

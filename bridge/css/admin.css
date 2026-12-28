@@ -22,3 +22,6 @@
 .mwo{align-self:flex-end;font-size:14px;color:var(--muted);padding-right:4px;margin-top:-6px;text-align:right}.lbo a{font-weight:600}
 .vhin:empty{display:none}.vhin{margin:16px 0;padding:14px 18px;background:var(--panel);border-radius:12px}.vhin h2{font:600 18px/1.3 var(--disp);margin:0 0 6px}.vhin ul{list-style:none;margin:0;padding:0}.vhin li{display:flex;gap:14px;align-items:baseline;padding:4px 0}
 .vseite video::cue{font-size:85%}
+/* Schüler sehen weder Bridge-Mate noch Admin-Bereich */
+[data-rolle="schueler"] #mate,[data-rolle="schueler"] #adminLink,[data-rolle="schueler"] #kask{display:none}
+@media(max-width:760px){[data-rolle="schueler"] nav.tabs{grid-template-columns:repeat(5,minmax(0,1fr))}}

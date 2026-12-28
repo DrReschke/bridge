@@ -125,6 +125,7 @@
     K.regeln = []; K.filme = [];
     var css = '', neueTexte = [], weg = {}, std = { bid: {}, sig: {} };
     K.liste.forEach(function (x) { if (x.d.art === 'zurueck') weg[x.d.id] = 1; });
+    (G.Eingebaut || []).forEach(function (id) { weg[id] = 1; }); // steht inzwischen fest im Programm (logbuch.js)
     K.liste.forEach(function (x) {
       x.zurueck = !!weg[x.id]; var d = x.d; if (x.zurueck || d.art === 'zurueck') return;
       if (d.art === 'reizregel') K.regeln.push(d);
@@ -178,9 +179,12 @@
         return K.liste.reduce(function (p, x) {
           return p.then(function () { var daten = JSON.stringify(x.d); return C.sign(SIG, K.meister, zuSchreiben(x.id, daten)).then(function (s) { return db.collection('korrekturen').doc(x.id).set({ daten: daten, sig: b64(s), created: x.created, name: x.name || '', auftrag: x.auftrag || '' }); }); });
         }, Promise.resolve());
-      }).then(function () { K.melde(); });
+      }).then(merken).then(function () { K.melde(); });
   };
-  K.melde = function () { K.hoerer.forEach(function (f) { f(); }); };
+  K.melde = function () { K.rolle(); K.hoerer.forEach(function (f) { f(); }); };
+  // Im Netz gibt es zwei Rollen: Sch\u00fcler, und Admin mit Bridge-Mate und Logbuch
+  K.rolle = function () { if (G.NETZ) document.documentElement.setAttribute('data-rolle', K.meister ? 'admin' : 'schueler'); };
+  function merken() { return App.getDB().then(function (db) { if (db && db.merken) return db.merken(K.meister, K.name); }); }
   // Der Name geh\u00f6rt zur Anmeldung und steht danach bei jeder \u00c4nderung im Logbuch
   K.anmelden = function (pw, name) {
     name = String(name || '').trim(); if (name.length < 2) return Promise.reject(new Error('name'));
@@ -190,9 +194,9 @@
       return db.anmelden ? nachweis(pw, un64(d.salt)).then(function (n) { return db.anmelden(n); }).then(function (g) { return Object.assign({}, d, g); }) : d;
     }).then(function (d) {
       return ausPasswort(pw, un64(d.salt)).then(function (k) { return C.decrypt({ name: 'AES-GCM', iv: un64(d.iv) }, k, un64(d.geheim)); }).then(function (raw) { return C.importKey('pkcs8', raw, ALG, false, ['sign']); }, function () { throw new Error('falsch'); });
-    }).then(function (k) { K.meister = k; K.name = name.slice(0, 60); return K.lade(); }).then(function () { K.melde(); });
+    }).then(function (k) { K.meister = k; K.name = name.slice(0, 60); return merken(); }).then(function () { return K.lade(); }).then(function () { K.melde(); });
   };
-  K.abmelden = function () { K.meister = null; K.name = ''; K.melde(); App.getDB().then(function (db) { if (db && db.abmelden) db.abmelden(); }); };
+  K.abmelden = function () { K.meister = null; K.name = ''; if (!G.NETZ) K.melde(); App.getDB().then(function (db) { if (db && db.abmelden) db.abmelden(); }); };
   // auftrag: was die Person dazu geschrieben hat
   K.speichere = function (d, auftrag) {
     var grund = K.pruefe(d); if (grund) return Promise.reject(new Error(grund));
@@ -204,15 +208,19 @@
     });
   };
   K.lade = function () {
+    var wieder = false;
     return App.getDB().then(function (db) {
       if (!db || !C) { K.stand = 'kein'; return; }
       return db.doc('meister/schluessel').get().then(function (s) {
         if (!s.exists) { K.stand = 'offen'; return; }
-        return C.importKey('jwk', JSON.parse(s.data().pub), ALG, true, ['verify']).then(function (k) { pub = k; K.stand = 'bereit'; return db.collection('korrekturen').get(); }).then(function (q) {
+        return C.importKey('jwk', JSON.parse(s.data().pub), ALG, true, ['verify']).then(function (k) { pub = k; K.stand = 'bereit'; return !K.meister && db.gemerkt ? db.gemerkt() : null; }).then(function (x) {
+          if (!x) return; var probe = enc.encode('probe'); // passt der gemerkte Schl\u00fcssel noch zum aktuellen Passwort?
+          return C.sign(SIG, x.schluessel, probe).then(function (s) { return C.verify(SIG, pub, s, probe); }).catch(function () { return false; }).then(function (ok) { if (ok) { K.meister = x.schluessel; K.name = x.name; wieder = true; } else return db.vergessen(); });
+        }).then(function () { return db.collection('korrekturen').get(); }).then(function (q) {
           return Promise.all(q.docs.map(function (x) { var d = x.data(); return pruefSig(d, x.id).then(function (ok) { if (!ok) return null; try { return { id: x.id, d: JSON.parse(d.daten), created: d.created, name: d.name, auftrag: d.auftrag }; } catch (e) { return null; } }); }));
         }).then(function (l) { return App.loadKB().catch(function () { }).then(function () { K.liste = l.filter(Boolean).sort(function (a, b) { return String(a.created) < String(b.created) ? -1 : 1; }); if (K.liste.length) { anwenden(); return true; } }); });
       });
-    }).catch(function (e) { K.stand = 'kein'; if (G.console) console.warn(e); }).then(function (neu) { K.geladen = true; return neu; });
+    }).catch(function (e) { K.stand = 'kein'; if (G.console) console.warn(e); }).then(function (neu) { K.geladen = true; if (wieder) K.melde(); return neu; });
   };
   // Beschreibung f\u00fcr Menschen (nur Text; wird beim Anzeigen escaped)
   K.titel = function (d) {

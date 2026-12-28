@@ -185,7 +185,7 @@
       imgMsg('<span class="spin"></span> lese das Bild \u2026');
       var useP = G.claude && G.claude.use ? G.claude.use('sample') : Promise.resolve(null);
       Promise.resolve(useP).then(function (sample) {
-        if (!sample) { imgMsg('<span class="err">' + (G.NETZ ? 'Bilder lesen kann hier nur, wer in den Einstellungen als Meister angemeldet ist. Eine Datei oder die Eingabe von Hand geht immer.' : 'Bilder lesen geht nur in der aktualisierten Seite auf claude.ai, nicht in dieser Vorschau.') + '</span>'); return; }
+        if (!sample) { imgMsg('<span class="err">' + (G.NETZ ? 'Bilder lesen kann hier nur, wer als Admin angemeldet ist. Eine Datei oder die Eingabe von Hand geht immer.' : 'Bilder lesen geht nur in der aktualisierten Seite auf claude.ai, nicht in dieser Vorschau.') + '</span>'); return; }
         var texts = [], skipped = 0, failed = 0, i = 0;
         function next() {
           if (!alive) return;

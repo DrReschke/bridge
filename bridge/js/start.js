@@ -20,7 +20,7 @@
     document.documentElement.classList.toggle('kids', name === 'kids');
     var el = $('#view'); el.className = name === 'kids' ? 'kidsview' : 'gut'; el.innerHTML = '';
     try { App.views[name](el, parts.slice(1).map(decodeURIComponent)); }
-    catch (e) { el.innerHTML = '<h1>Hier ging etwas schief</h1><p>Lade die Seite neu. Wenn es wieder passiert, sag es dem Bridge-Mate.</p>'; if (G.console) console.error(e); }
+    catch (e) { el.innerHTML = '<h1>Hier ging etwas schief</h1><p>Lade die Seite neu. Wenn es wieder passiert, sag bitte Bescheid.</p>'; if (G.console) console.error(e); }
     if (!App._noScroll) window.scrollTo(0, 0); App._noScroll = false;
   };
   App.go = function (hash) { if (location.hash === '#' + hash) App.render(); else location.hash = hash; };

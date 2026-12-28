@@ -29,3 +29,7 @@ Bridge analysieren, lernen, üben und nachschlagen, dazu der Kinderkurs „Bridg
 Die Schriften in `bridge/schrift/` stehen unter der SIL Open Font License, die Texte liegen dort bei.
 
 **Filme berichtigen:** Der Bridge-Mate blendet Fehler in Lernvideos sofort als Berichtigung ein (`js/ort.js`) und schreibt den Umbau des Films als offenen Wunsch ins Logbuch. Ist der Film neu gebaut und ausgeliefert, die Berichtigung im Logbuch zurücknehmen und den Wunsch auf „Erledigt“ setzen, sonst steht sie an der alten Sekunde im neuen Film.
+
+**Rollen:** Das Seitenpasswort macht zum Schüler, das Bridge-Mate-Passwort zum Admin (`functions/tuer.mts`). Nur Admins sehen Bridge-Mate und Logbuch. Die Admin-Anmeldung bleibt 30 Tage im Browser (IndexedDB), „Abmelden“ steht unten auf jeder Seite.
+
+**Wochenbericht:** `GET /api/bericht` liefert Meldungen und Änderungen, `POST {"erledigt":[ids],"antwort":"…"}` hakt Meldungen ab. Kopfzeile `Authorization: Bearer <BERICHTSCHLUESSEL>` (Netlify-Variable).
