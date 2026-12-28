@@ -460,7 +460,7 @@ Die Regel gilt, wenn du sonst nichts wei\u00dft. Hat ein Gegner er\u00f6ffnet od
   T['tech-uebergang'] = `## Was ist ein \u00dcbergang?
 Du spielst f\u00fcr zwei Bl\u00e4tter: deine Hand und den Tisch. Ausspielen musst du aus der Hand, die den letzten Stich gewonnen hat. Ein **\u00dcbergang** ist eine Karte, mit der du in die andere Hand hin\u00fcberkommst.
 
-@tisch N:\u2663K* \u2666D \u2666B \u266610 | S:\u26634* \u26663 | Die Karo am Tisch sind Stiche. Du erreichst sie nur \u00fcber den Treff-K\u00f6nig: Er ist dein \u00dcbergang.
+@tisch N:\u2663K* \u2666D \u2666B \u266610 | S:\u26634* \u26663 | du:S | Die Karo am Tisch sind Stiche. Du erreichst sie nur \u00fcber den Treff-K\u00f6nig: Er ist dein \u00dcbergang.
 ---
 ## Entblockieren
 Hat die kurze Hand eine hohe Karte, spielst du sie **zuerst**. Sonst gewinnt sie sp\u00e4ter einen Stich, und du sitzt in der falschen Hand fest.

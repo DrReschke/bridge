@@ -4,6 +4,7 @@
    @karten \u2660A \u2665K | 4 Punkte, 3 Punkte | Unterschrift
    @blatt AKT85.KB93.72.64 | Unterschrift | fl      (f = Figurenpunkte anzeigen, l = L\u00e4ngenkarten markieren)
    @tisch \u2665 | N:A D 4 | S:7 5 2 | W:K* 9 | O:? ? | Unterschrift     (* = hervorheben, ? = verdeckt, ohne Farbe: Karten mit Farbsymbol)
+   @tisch W:\u2660K N:\u26603 O:\u26607 S:\u2660A* | Unterschrift     (ein Stich: Pl\u00e4tze auch ohne Striche; du:S = Tisch und Du statt Nord und S\u00fcd; \u2665\u2013 = keine Karte der Farbe)
    @formel 11 + 5 + 4 = 20 | Figurenpunkte, Pik, Herz, | Unterschrift
    @gebote Partner:1SA Du:2\u2663 Partner:2\u2665 | Unterschrift */
 (function (G) {
@@ -40,6 +41,7 @@
   function tok(t, suit) { // Karte aus Text: optional Farbsymbol, Rang, optional *
     var hi = /\*$/.test(t); t = t.replace(/\*$/, '');
     var s = SU.indexOf(t[0]); if (s >= 0) t = t.slice(1); else s = suit;
+    if (t === '\u2013') return '<span class="pcnone">' + 'kein ' + B.SUIT_NAMES_DE(s) + '</span>';
     return pc(s < 0 ? 0 : s, t, { hi: hi });
   }
   var V = {
@@ -54,15 +56,18 @@
     },
     tisch: function (f) {
       var suit = -1, seats = {}, text = '', combo = false, du = '';
+      // Pl\u00e4tze d\u00fcrfen auch nur durch Leerzeichen getrennt sein: W:\u2660K N:\u26603 O:\u26607 S:\u2660A
+      f = f.reduce(function (a, x) { return a.concat(/^[NSWO]:/.test(x) ? x.split(/\s+(?=[NSWO]:)/) : x); }, []);
       f.forEach(function (x) {
         var m = x.match(/^([NSWO]):\s*(.*)$/);
         if (m) seats[m[1]] = m[2].trim();
         else if (x.length === 1 && SU.indexOf(x) >= 0) { suit = SU.indexOf(x); combo = true; }
-        else if (/^du:[WO]$/.test(x)) du = x.slice(3);
+        else if (/^du:[WOS]$/.test(x)) du = x.slice(3);
         else text = x;
       });
       var names = combo ? { N: 'Tisch', S: 'Du', W: 'West', O: 'Ost' } : { N: 'Nord', S: 'S\u00fcd', W: 'West', O: 'Ost' };
-      if (du) names = { N: 'Tisch', S: 'Alleinspieler', W: du === 'W' ? 'Du' : 'Partner', O: du === 'O' ? 'Du' : 'Partner' };
+      if (du === 'S') names = { N: 'Tisch', S: 'Du', W: 'West', O: 'Ost' };
+      else if (du) names = { N: 'Tisch', S: 'Alleinspieler', W: du === 'W' ? 'Du' : 'Partner', O: du === 'O' ? 'Du' : 'Partner' };
       function seat(k) { if (seats[k] == null) return '<div class="ts seat-' + k.toLowerCase() + '"></div>'; return '<div class="ts seat-' + k.toLowerCase() + '"><small>' + names[k] + '</small><span class="pcrow">' + (seats[k] && seats[k] !== '\u2013' ? seats[k].split(/\s+/).map(function (t) { return tok(t, suit); }).join('') : '<span class="pcnone">\u2013</span>') + '</span></div>'; }
       return '<div class="tgrid">' + seat('N') + seat('W') + seat('O') + seat('S') + '</div>' + cap(text);
     },

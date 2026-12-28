@@ -110,7 +110,7 @@ Hat Partner 1SA er\u00f6ffnet und du springst direkt auf 4SA, fragst du nicht na
   T['farb-abwurf'] = `## Verlierer verschwinden lassen
 Hat der Tisch in einer Farbe mehr hohe Karten, als du Karten hast, wirfst du darauf Verlierer aus einer anderen Farbe ab.
 
-@tisch N:\u2663A* \u2663K* \u2663D* | S:\u26637 \u26634 \u26668 | Auf die Treff-Dame wirfst du die Karo-8 ab. Ein Verlierer weniger.
+@tisch N:\u2663A* \u2663K* \u2663D* | S:\u26637 \u26634 \u26668 | du:S | Auf die Treff-Dame wirfst du die Karo-8 ab. Ein Verlierer weniger.
 ---
 ## Erst Trumpf oder erst abwerfen?
 Stell dir eine Frage: **Kommen die Gegner beim Trumpfziehen an den Stich und k\u00f6nnen ihren Verlierer sofort kassieren?**
@@ -134,7 +134,7 @@ Oft sind die Tr\u00fcmpfe am Tisch diese \u00dcberg\u00e4nge. Dann ziehst du nic
   T['farb-kreuz'] = `## Hin und her stechen
 Haben beide H\u00e4nde eine kurze Farbe, kannst du auf Trumpfziehen verzichten und abwechselnd in beiden H\u00e4nden stechen. Jeder Trumpf macht so einen eigenen Stich. Das hei\u00dft **Cross-Ruff**.
 
-@tisch N:\u2665\u2013 S:\u2666\u2013 | Der Tisch sticht Herz, deine Hand sticht Karo, immer im Wechsel.
+@tisch N:\u2665\u2013 S:\u2666\u2013 | du:S | Der Tisch sticht Herz, deine Hand sticht Karo, immer im Wechsel.
 ---
 ## Zuerst die sicheren Stiche
 Zieh vorher die Asse und K\u00f6nige der anderen Farben ab. Sp\u00e4ter werfen die Gegner diese Farbe ab und stechen dir dein Ass.
@@ -161,7 +161,7 @@ Jetzt hat er nur noch schlechte Karten zur Auswahl. Spielt er die heikle Farbe, 
 
 Spielt ein Gegner diese Farbe, schnappst du in einer Hand und wirfst aus der anderen einen Verlierer ab.
 
-@tisch W:\u26639 N:\u26604* S:\u26667* | Pik ist Trumpf. Der Tisch sticht, und du wirfst die verlorene Karo-7 weg.
+@tisch W:\u26639 N:\u26604* S:\u26667* | du:S | Pik ist Trumpf. Der Tisch sticht, und du wirfst die verlorene Karo-7 weg.
 ---
 ## Im Gegenspiel vermeiden
 Als Gegenspieler schenkst du dem Alleinspieler damit fast immer einen Stich. Merke dir, welche Farben Tisch und Alleinspieler nicht mehr haben, und spiel lieber etwas anderes.
@@ -200,7 +200,7 @@ Schau auf den Tisch, sobald er liegt. Er sagt dir, ob ihr es eilig habt.
 ## Lange Farbe am Tisch: angreifen
 Hat der Tisch eine lange, starke Nebenfarbe, wird der Alleinspieler darauf seine Verlierer abwerfen. Ihr m\u00fcsst eure Stiche **vorher** holen, auch wenn du daf\u00fcr von einem K\u00f6nig wegspielst.
 
-@tisch N:\u2666A \u2666K \u2666D \u2666B \u26667 | Karo am Tisch: Auf diese Farbe verschwinden bald alle Verlierer. Jetzt angreifen.
+@tisch N:\u2666A \u2666K \u2666D \u2666B \u26667 | du:S | Karo am Tisch: Auf diese Farbe verschwinden bald alle Verlierer. Jetzt angreifen.
 ---
 ## Flacher Tisch: abwarten
 Hat der Tisch keine lange Farbe, muss der Alleinspieler alles selbst anfassen. Spiel sicher zur\u00fcck und warte. Jeder Schnitt, den er versucht, kann f\u00fcr euch ausgehen.
