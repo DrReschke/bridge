@@ -27,3 +27,5 @@ Bridge analysieren, lernen, üben und nachschlagen, dazu der Kinderkurs „Bridg
 - Der Bridge-Mate antwortet über Netlifys AI Gateway mit Claude Opus 5.6, nur für den angemeldeten Meister, weil es Netlify-Guthaben kostet. Änderungen des Meisters gelten sofort und lassen sich zurücknehmen.
 
 Die Schriften in `bridge/schrift/` stehen unter der SIL Open Font License, die Texte liegen dort bei.
+
+**Filme berichtigen:** Der Bridge-Mate blendet Fehler in Lernvideos sofort als Berichtigung ein (`js/ort.js`) und schreibt den Umbau des Films als offenen Wunsch ins Logbuch. Ist der Film neu gebaut und ausgeliefert, die Berichtigung im Logbuch zurücknehmen und den Wunsch auf „Erledigt“ setzen, sonst steht sie an der alten Sekunde im neuen Film.

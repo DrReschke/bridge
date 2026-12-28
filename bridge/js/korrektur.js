@@ -8,11 +8,13 @@
    reizregel   {reizung:[...], bedingung:{fMin,fMax,laenge:{S:[min,max]},ausgeglichen}, gebot, erklaerung}
    seitentext  {suche, ersetze}                              Beschriftung irgendwo auf der Seite
    stil        {css, was}                                    Gestaltung (abgesichert, gilt nie im Admin-Bereich)
+   film        {film, von, bis, hinweis}                     Berichtigung, die im Film eingeblendet wird (ort.js)
+   untertitel  {film, suche, ersetze}                        Untertitel eines Films
    zurueck     {id}                                         nimmt eine Korrektur zur\u00fcck */
 (function (G) {
   'use strict';
   var App = G.App, B = G.B, C = G.crypto && G.crypto.subtle;
-  var K = G.Korrektur = { liste: [], regeln: [], geladen: false, meister: null, name: '', stand: 'l\u00e4dt', hoerer: [] };
+  var K = G.Korrektur = { liste: [], regeln: [], filme: [], geladen: false, meister: null, name: '', stand: 'l\u00e4dt', hoerer: [] };
   var orig = { lektion: {}, wissen: {} }, pub = null;
   var ERLAUBT = {
     bid: { rkcb: ['0314', '1430'], weak2: ['feature', 'ogust'], vs1NT: ['natural', 'multilandy'], michaels: [true, false], unusual: [true, false], weakJumpOvercall: [true, false], nt2Invite: ['8-9', '9'] },
@@ -48,6 +50,7 @@
       if (!istText(d.suche, 300) || d.suche.trim().length < 3 || typeof d.ersetze !== 'string' || d.ersetze.length > 600) return 'Text fehlt';
       var da = false; textKnoten(document.body, function (n) { if (trifft(n.nodeValue, d.suche)) da = true; }); return da ? '' : 'Diese Beschriftung steht gerade nicht auf der Seite';
     }
+    if (d.art === 'film' || d.art === 'untertitel') return K.pruefeFilm(d);
     if (d.art === 'stil') return pruefStil(d);
     if (d.art === 'zurueck') return istText(d.id, 80) ? '' : 'Eintrag fehlt';
     return 'Art unbekannt';
@@ -119,12 +122,13 @@
     Object.keys(orig.lektion).forEach(function (id) { Lm[id].th = orig.lektion[id]; });
     Object.keys(orig.wissen).forEach(function (id) { if (App.kbMap[id]) App.kbMap[id].b = orig.wissen[id]; });
     if (App.kb) App.kb.entries = App.kb.entries.filter(function (e) { if (e.neu) delete App.kbMap[e.id]; return !e.neu; });
-    K.regeln = [];
+    K.regeln = []; K.filme = [];
     var css = '', neueTexte = [], weg = {}, std = { bid: {}, sig: {} };
     K.liste.forEach(function (x) { if (x.d.art === 'zurueck') weg[x.d.id] = 1; });
     K.liste.forEach(function (x) {
       x.zurueck = !!weg[x.id]; var d = x.d; if (x.zurueck || d.art === 'zurueck') return;
       if (d.art === 'reizregel') K.regeln.push(d);
+      else if (d.art === 'film' || d.art === 'untertitel') K.filme.push(d);
       else if (d.art === 'stil') css += d.css + '\n';
       else if (d.art === 'seitentext') neueTexte.push(d);
       else if (d.art === 'einstellung') std[d.gruppe][d.schluessel] = d.wert;
@@ -139,6 +143,7 @@
     ['bid', 'sig'].forEach(function (g) { var own = App.store.get(g, {}); var base = g === 'bid' ? G.Bidder.DEFAULTS : G.Play.SIG_DEFAULTS; Object.assign(App.settings[g], base, std[g], App.eigene(g, own)); });
     K.std = std;
     oberflaeche(css, neueTexte);
+    if (App.filmNeu) App.filmNeu();
   }
   K.anwenden = anwenden;
 
@@ -216,6 +221,7 @@
     if (d.art === 'einstellung') return 'Voreinstellung: ' + d.schluessel + ' = ' + d.wert;
     if (d.art === 'reizregel') return 'Reizregel: ' + (d.reizung.length ? d.reizung.map(B.bidText).join(' \u2013 ') + ' \u2013 ' : 'Er\u00f6ffnung ') + B.bidText(d.gebot);
     if (d.art === 'seitentext') return 'Beschriftung ge\u00e4ndert';
+    if (d.art === 'film' || d.art === 'untertitel') { var f = App.ort.film(d.film); return (d.art === 'film' ? 'Berichtigung im Film \u201e' : 'Untertitel ge\u00e4ndert im Film \u201e') + (f ? f.t : d.film) + '\u201c' + (d.art === 'film' ? ', ' + App.ort.zeit(d.von) : ''); }
     if (d.art === 'stil') return 'Gestaltung: ' + d.was;
     if (d.art === 'zurueck') { var z = K.liste.filter(function (x) { return x.id === d.id; })[0]; return 'Zur\u00fcckgenommen: ' + (z ? K.titel(z.d) : d.id); }
     return d.art;

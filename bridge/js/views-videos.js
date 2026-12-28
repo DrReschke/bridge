@@ -20,6 +20,7 @@
     { id: 'endspiel', g: 'spieltechniken', ordner: 'Endspiel', t: 'Das Endspiel', d: 'Wie du dem Gegner einen Stich \u00fcberl\u00e4sst und er dir daf\u00fcr den entscheidenden schenkt.', s: 506, k: [[0, 'Einleitung'], [29.1, 'Drei Geschenke'], [100.1, 'Das Rezept in vier Schritten'], [136.2, 'Das Endspiel am Tisch'], [244.5, 'Nie mehr raten'], [327.4, 'Endspiel in Sans Atout'], [368.5, 'Wann an ein Endspiel denken?'], [393.3, 'Quiz'], [480.5, 'Zusammenfassung']] },
     { id: 'punkte-und-faller', g: 'grundlagen', ordner: 'Punkte-und-Faller', t: 'Punkte und Faller', d: 'Wie Punkte entstehen, was Faller kosten und wann sich ein Opfergebot lohnt.', s: 610, k: [[0, 'Einleitung'], [36.6, 'Wie Punkte entstehen'], [124, 'Gefahr und Faller'], [204, 'Das Opfergebot'], [280.8, 'Die 3-2-1-Regel'], [331, 'Opfern oder passen?'], [433.1, 'Kleine Opfer im Alltag'], [498.8, 'Quiz'], [572.2, 'Merkregeln']] }
   ];
+  App.filme = FILME; // f\u00fcr den Bridge-Mate (ort.js)
   function zeit(s) { s = Math.floor(s); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
   function bild(f) { return '<span class="vbild">' + (G.NETZ ? '<img src="film/' + f.id + '.webp" alt="" width="1280" height="720">' : '') + '<i aria-hidden="true"></i><b>' + Math.round(f.s / 60) + ' Minuten</b></span>'; }
 
@@ -41,8 +42,8 @@
       App.fbContext = function () { return '\u00dcbersicht der Lernvideos: ' + FILME.map(function (x) { return x.t; }).join(', '); };
       return;
     }
-    var key = 'film.' + f.id, start = App.store.get(key, 0), zuletzt = 0;
-    el.innerHTML = '<p class="vzur"><a href="#videos">Alle Lernvideos</a></p><h1>' + esc(f.t) + '</h1><div class="vseite"><div><video id="vF" controls playsinline preload="metadata" poster="film/' + f.id + '.webp"><source src="film/' + f.id + '.mp4" type="video/mp4"><track kind="captions" srclang="de" label="Deutsch" src="film/' + f.id + '.vtt"></video><p class="err" id="vE" role="alert"></p><p class="muted">' + esc(f.d) + '</p></div>' +
+    var key = 'film.' + f.id, start = +args[1] || App.store.get(key, 0), zuletzt = 0;
+    el.innerHTML = '<p class="vzur"><a href="#videos">Alle Lernvideos</a></p><h1>' + esc(f.t) + '</h1><div class="vseite"><div><video id="vF" controls playsinline preload="metadata" poster="film/' + f.id + '.webp"><source src="film/' + f.id + '.mp4" type="video/mp4"><track kind="captions" srclang="de" label="Deutsch" src="film/' + f.id + '.vtt"></video><p class="err" id="vE" role="alert"></p><div class="vhin" id="vH"></div><p class="muted">' + esc(f.d) + '</p></div>' +
       '<nav aria-label="Kapitel"><h2>Kapitel</h2><ol class="vkap">' + f.k.map(function (k, i) { return '<li><button type="button" data-i="' + i + '"><span>' + esc(k[1]) + '</span><time>' + zeit(k[0]) + '</time></button></li>'; }).join('') + '</ol></nav></div>';
     var v = $('#vF', el), kn = App.$$('.vkap button', el);
     function kapitel() { var j = 0; f.k.forEach(function (k, i) { if (v.currentTime >= k[0] - 0.3) j = i; }); return j; }
@@ -52,6 +53,7 @@
     v.addEventListener('ended', function () { App.store.set(key, 0); });
     $('source', v).addEventListener('error', function () { $('#vE', el).textContent = 'Das Video ist hier nicht erreichbar.'; });
     kn.forEach(function (b) { b.onclick = function () { v.currentTime = f.k[+b.getAttribute('data-i')][0]; var p = v.play(); if (p && p.catch) p.catch(function () { }); }; });
+    App.filmKorrektur(v, f, $('#vH', el));
     App.leave = function () { v.pause(); };
     App.fbContext = function () { return 'Lernvideo \u201e' + f.t + '\u201c, Stelle ' + zeit(v.currentTime) + ', Kapitel ' + f.k[kapitel()][1] + '\nInhalt: ' + f.d; };
   };

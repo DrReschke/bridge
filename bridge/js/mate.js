@@ -16,14 +16,18 @@
     '{"art":"reizregel","reizung":["1H","P"],"bedingung":{"fMin":10,"fMax":12,"laenge":{"H":[4,13]},"ausgeglichen":true},"gebot":"3H","erklaerung":"\u2026"} (reizung = alle Gebote davor ohne f\u00fchrende Passe; P, X, XX, 1C bis 7N mit C=Treff D=Karo H=Coeur S=Pik N=SA; nur n\u00f6tige Bedingungen)\n' +
     '{"art":"seitentext","suche":"Beschriftung w\u00f6rtlich, wie sie im Aufbau der Seite steht","ersetze":"neue Beschriftung"} (\u00dcberschriften, Kn\u00f6pfe, Men\u00fc und andere feste Texte; gilt \u00fcberall, wo genau diese Beschriftung steht)\n' +
     '{"art":"stil","was":"kurz, was sich sichtbar \u00e4ndert","css":"\u2026"} (Gr\u00f6\u00dfe, Farbe, Abstand, Anordnung, Ausblenden; Selektoren nur aus dem mitgelieferten Aufbau der Seite, f\u00fcr einen einzelnen Bereich mit [data-bereich="wissen"] davor; Farben als var(--ink), var(--muted), var(--accent), var(--accentSoft), var(--panel), var(--card), var(--line), var(--bg), damit auch die dunkle Ansicht stimmt; kein url(), kein @import; auf dem Handy muss es weiter passen; Bridge-Mate und Admin-Bereich nicht)\n' +
-    'Verlangt die Person ausdr\u00fccklich eine \u00c4nderung, die den Bridge-Regeln widerspricht, dann sag es in einem Satz, \u00e4ndere es aber trotzdem. Vermutet sie nur einen Fehler und die Seite hat recht, dann erkl\u00e4re es und \u00e4ndere nichts. Passt die \u00c4nderung in keine dieser Formen (etwa Rechenlogik, neue Funktionen, Videos), dann sag, dass du es f\u00fcr den n\u00e4chsten Umbau ins Logbuch schreibst, und schreibe stattdessen als letzte Zeile #MELDUNG: und einen Satz, was zu \u00e4ndern ist. Bei reinen Fragen antworte nur. Sprich die Person nicht mit Namen an.\n';
-  var S = { open: false, msgs: App.store.get('mateMsgs', []).slice(-12), busy: false, dict: null, listening: false };
+    'Verlangt die Person ausdr\u00fccklich eine \u00c4nderung, die den Bridge-Regeln widerspricht, dann sag es in einem Satz, \u00e4ndere es aber trotzdem. Vermutet sie nur einen Fehler und die Seite hat recht, dann erkl\u00e4re es und \u00e4ndere nichts. Passt die \u00c4nderung in keine dieser Formen (etwa Rechenlogik oder neue Funktionen), dann sag, dass du es f\u00fcr den n\u00e4chsten Umbau ins Logbuch schreibst, und schreibe stattdessen als letzte Zeile #MELDUNG: und einen Satz, was zu \u00e4ndern ist. Bei reinen Fragen antworte nur. Sprich die Person nicht mit Namen an.\n';
+  var WO = 'Wo der Fehler steckt: Unter \u201eOrt\u201c steht, was die Person gerade offen hat oder ausgew\u00e4hlt hat. Bezieh dich darauf, ohne danach zu fragen. Ist der Ort unbekannt oder passt er offensichtlich nicht zur Nachricht, such die Stelle in den mitgelieferten Daten. Findest du sie nicht eindeutig, frag in einem kurzen Satz nach: in welchem Film und etwa bei welcher Minute, in welchem Wissenseintrag, in welcher Lektion oder \u00dcbung.\n' +
+    'Lernvideos: Du bekommst den gesprochenen Text mit Sekunden und, wenn der Film offen ist, das angehaltene Bild. Bild und Stimme eines Films lassen sich nicht sofort \u00e4ndern, daf\u00fcr wird der Film neu gebaut. Ist im Film etwas falsch, blende sofort eine Berichtigung ein: {"art":"film","film":"Film-Kennung","von":Sekunde,"bis":Sekunde,"hinweis":"was richtig ist, h\u00f6chstens 200 Zeichen"} (ab der falschen Stelle, 6 bis 30 Sekunden lang) und schreibe danach als letzte Zeile #MELDUNG: Film-Kennung, Sekunde, was dort falsch ist und wie es richtig in Bild und Ton hei\u00dfen muss. Ist nur der Untertitel falsch geschrieben: {"art":"untertitel","film":"Film-Kennung","suche":"w\u00f6rtlich aus einer Zeile des gesprochenen Textes","ersetze":"\u2026"}. W\u00fcnsche zu Tempo, Pausen, Beispielen oder Gestaltung eines Films nur als #MELDUNG, ohne Berichtigung.\n' +
+    'Steckt derselbe Fehler auch in einem mitgelieferten Wissenseintrag oder einer Lektion, \u00e4ndere ihn dort gleich mit.\n' +
+    '\u00dcbungen: Aufgaben werden berechnet. Liegt es an der Reizung, \u00e4ndere es mit reizregel oder einstellung, bei festen Texten mit seitentext, sonst #MELDUNG mit dem Blatt und dem, was richtig w\u00e4re.\n';
+  var S = { ort: 'hier', open: false, msgs: App.store.get('mateMsgs', []).slice(-12), busy: false, dict: null, listening: false };
   
   var root = document.createElement('div'); root.id = 'mate';
   root.innerHTML = '<button id="mateBtn" type="button" aria-label="Bridge-Mate \u00f6ffnen"><span class="mface" aria-hidden="true"><i class="s0">\u2660</i><i class="s1">\u2665</i><i class="s2">\u2666</i><i class="s3">\u2663</i></span><span class="mlabel"><span>Bridge-</span>Mate</span></button>' +
     '<section id="matePanel" hidden role="dialog" aria-label="Bridge-Mate"><header><b>Bridge-Mate</b><span class="badge" id="mateM" hidden></span><button type="button" class="rbtn" id="mateClose" aria-label="Schlie\u00dfen">\u00d7</button></header>' +
     '<div id="mateLog" aria-live="polite"></div><div id="mateHint" class="small"></div>' +
-    '<form id="mateForm"><textarea id="mateIn" rows="1" aria-label="Deine Nachricht" placeholder="Frage, Fehler oder Wunsch"></textarea><button type="button" id="mateMic" hidden aria-label="Spracheingabe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button><button type="submit" class="btn pri" id="mateSend">Senden</button></form>' +
+    '<div id="mateOrt" hidden><label for="mateWo">Es geht um</label><select id="mateWo"></select></div><form id="mateForm"><textarea id="mateIn" rows="1" aria-label="Deine Nachricht" placeholder="Frage, Fehler oder Wunsch"></textarea><button type="button" id="mateMic" hidden aria-label="Spracheingabe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button><button type="submit" class="btn pri" id="mateSend">Senden</button></form>' +
     '<footer><button type="button" class="linkbtn" id="mateAll">Logbuch</button><button type="button" class="linkbtn" id="mateClear">Leeren</button></footer></section>';
   document.body.appendChild(root);
   var panel = $('#matePanel'), log = $('#mateLog'), input = $('#mateIn'), hint = $('#mateHint'), mic = $('#mateMic');
@@ -52,25 +56,31 @@
   function rich(t) { // Text sicher anzeigen, Verweise auf Eintr\u00e4ge und Lektionen anklickbar
     return App.txt(t).replace(/\[(wissen|lektion):([A-Za-z\u00c4\u00d6\u00dc\u00e4\u00f6\u00fc0-9-]+)\]/g, function (m, a, id) { var o = a === 'wissen' ? App.kbMap[id] : G.Learn.map[id]; return o ? '<a href="#' + (a === 'wissen' ? 'wissen/' : 'lernen/') + id + '">' + App.txt(o.t) + '</a>' : ''; });
   }
+  // Worum es geht: was gerade offen ist, oder selbst gew\u00e4hlt
+  var wo = $('#mateWo');
+  function zeigeOrt() { if (!S.open || gesperrt()) return; if (!wo.options.length) wo.innerHTML = App.ort.auswahl(); var t = App.ort.hier().name; if (wo.options[0].textContent !== t) wo.options[0].textContent = t; if (wo.value !== S.ort) wo.value = S.ort; }
+  wo.onchange = function () { S.ort = wo.value; if (App.wide()) input.focus(); };
+  window.addEventListener('hashchange', function () { S.ort = 'hier'; setTimeout(zeigeOrt, 60); }); setInterval(zeigeOrt, 700);
   // Vor dem Gespr\u00e4ch fragt er nach Name und Passwort
   function gesperrt() { return !K.meister; }
   function tuer() { log.innerHTML = '<div class="mtuer"></div>'; App.meisterForm(log.firstChild, 'Hier meldest du Fehler und W\u00fcnsche. Der Bridge-Mate baut sie gleich um und beantwortet Fragen.'); }
   function draw() {
     var zu = gesperrt(); $('#mateM').hidden = !K.meister; if (zu && $('.mtuer form', log)) return; // nicht l\u00f6schen, was schon getippt ist
-    log.innerHTML = ''; $('#mateForm').hidden = zu; $('#mateClear').hidden = zu; if (zu) { tuer(); return; }
+    log.innerHTML = ''; $('#mateForm').hidden = zu; $('#mateClear').hidden = zu; $('#mateOrt').hidden = zu; zeigeOrt(); if (zu) { tuer(); return; }
     if (!S.msgs.length) {
       log.innerHTML = '<div class="mmsg bot">Frag mich etwas \u00fcber Bridge oder \u00fcber das, was du gerade siehst. Stimmt etwas nicht? Dann sag es mir, ich baue es um.</div><div class="mask">' + ['Erkl\u00e4r mir, was ich hier sehe', 'Wie funktioniert ein Schnitt?', 'Hier stimmt etwas nicht'].map(function (t) { return '<button type="button">' + t + '</button>'; }).join('') + '</div>';
       App.$$('.mask button', log).forEach(function (b, i) { b.onclick = function () { if (i === 2) { input.value = 'Hier stimmt etwas nicht: '; input.focus(); } else { input.value = b.textContent; send(); } }; });
     }
     S.msgs.forEach(function (m) {
       var d = document.createElement('div'); d.className = 'mmsg ' + (m.role === 'user' ? 'me' : 'bot'); if (m.role === 'user') d.textContent = m.text; else d.innerHTML = rich(m.text); log.appendChild(d);
+      if (m.ort) { var w = document.createElement('div'); w.className = 'mwo'; w.textContent = m.ort; log.appendChild(w); }
       if (m.saved) { var s = document.createElement('div'); s.className = 'msaved'; s.textContent = m.saved; log.appendChild(s); }
       (m.getan || []).forEach(function (x) { log.appendChild(getan(x)); });
     });
     log.scrollTop = log.scrollHeight;
   }
-  function persist() { App.store.set('mateMsgs', S.msgs.slice(-12).map(function (m) { return { role: m.role, text: m.text, saved: m.saved || (m.getan && m.getan.some(function (x) { return !x.weg; }) ? '\u2713 Ge\u00e4ndert, gilt ab jetzt f\u00fcr alle' : undefined) }; })); }
-  function toggle(open) { S.open = open; panel.hidden = !open; $('#mateBtn').classList.toggle('open', open); if (open) { App.loadKB().then(draw, draw); draw(); if (App.wide() && !gesperrt()) input.focus(); } else { if (S.listening && S.dict) { try { S.dict.stop(); } catch (e) { } } $('#mateBtn').focus(); } }
+  function persist() { App.store.set('mateMsgs', S.msgs.slice(-12).map(function (m) { return { role: m.role, text: m.text, ort: m.ort, saved: m.saved || (m.getan && m.getan.some(function (x) { return !x.weg; }) ? '\u2713 Ge\u00e4ndert, gilt ab jetzt f\u00fcr alle' : undefined) }; })); }
+  function toggle(open) { S.open = open; panel.hidden = !open; $('#mateBtn').classList.toggle('open', open); if (open) { App.ort.halt(); S.ort = 'hier'; App.loadKB().then(draw, draw); draw(); if (App.wide() && !gesperrt()) input.focus(); } else { if (S.listening && S.dict) { try { S.dict.stop(); } catch (e) { } } $('#mateBtn').focus(); } }
   $('#mateBtn').onclick = function () { toggle(true); }; $('#mateClose').onclick = function () { toggle(false); };
   $('#mateAll').onclick = function () { toggle(false); App.go('admin'); };
   $('#mateClear').onclick = function () { if (S.busy) return; S.msgs = []; persist(); draw(); };
@@ -82,34 +92,34 @@
 
   // ---------- Fragen und Melden ----------
   function context() { var c = ''; try { c = App.fbContext ? App.fbContext() : ''; } catch (e) { } return { page: PAGES[App.route] || 'Start', text: String(c || '').slice(0, 6000), umriss: K.umriss() }; }
-  function melden(text, was, reply, ctx) {
-    var doc = { created: new Date().toISOString(), seite: ctx.page, hash: location.hash || '', kategorie: 'Bridge-Mate', text: text.slice(0, 5000), was: String(was || '').slice(0, 1000), name: K.name, status: 'offen', antwort: '', mate: String(reply || '').slice(0, 3000), kontext: ctx.text.slice(0, 3000), version: App.VERSION };
+  function melden(text, was, reply, ctx) { // ort und link: wo der Fehler steckt
+    var doc = { created: new Date().toISOString(), seite: ctx.page, hash: location.hash || '', ort: ctx.ort.name, link: ctx.ort.link || '', kategorie: 'Bridge-Mate', text: text.slice(0, 5000), was: String(was || '').slice(0, 1000), name: K.name, status: 'offen', antwort: '', mate: String(reply || '').slice(0, 3000), kontext: ctx.text.slice(0, 3000), version: App.VERSION };
     return App.getDB().then(function (db) { if (!db) throw new Error('db'); return db.collection('feedback').add(doc); });
   }
   // Antwort zerlegen: sichtbarer Text, Meldung, Korrektur
   function teile(t) {
     var i = t.search(/\n?\s*#(MELDUNG|KORREKTUR)/), o = { text: (i >= 0 ? t.slice(0, i) : t).trim() };
     var m = /#MELDUNG:?\s*([^\n]*)/.exec(t); if (m) o.meldung = m[1].trim() || 'Meldung';
-    var k = t.indexOf('#KORREKTUR'); if (k >= 0) { var a = t.slice(k).search(/[{[]/) + k, b = Math.max(t.lastIndexOf('}'), t.lastIndexOf(']')); try { o.fix = [].concat(JSON.parse(t.slice(a, b + 1))).slice(0, 5); if (!o.fix.length) delete o.fix; } catch (e) { o.fixFehler = true; } }
+    var k = t.indexOf('#KORREKTUR'); if (k >= 0) { var n = t.indexOf('#MELDUNG', k); if (n > 0) t = t.slice(0, n); var a = t.slice(k).search(/[{[]/) + k, b = Math.max(t.lastIndexOf('}'), t.lastIndexOf(']')); try { o.fix = [].concat(JSON.parse(t.slice(a, b + 1))).slice(0, 5); if (!o.fix.length) delete o.fix; } catch (e) { o.fixFehler = true; } }
     return o;
   }
   App._mateTeile = teile;
   function send() {
     var text = input.value.trim(); if (!text || S.busy) return;
     if (S.listening && S.dict) { try { S.dict.stop(); } catch (e) { } }
-    var ctx = context(), bot = { role: 'assistant', text: '\u2026' }; S.msgs.push({ role: 'user', text: text }, bot); input.value = ''; hoehe(); hint.textContent = ''; S.busy = true; $('#mateSend').disabled = true; draw();
+    var ctx = context(), ort = ctx.ort = App.ort.wahl(S.ort, text), bot = { role: 'assistant', text: '\u2026' }, bild = App.ort.bild(ort); if (S.ort !== 'hier' || ort.art === 'suche' || ort.art === 'film' && App.route !== 'videos') ctx.text = ''; S.msgs.push({ role: 'user', text: text, ort: ort.name }, bot); input.value = ''; hoehe(); hint.textContent = ''; S.busy = true; $('#mateSend').disabled = true; draw();
     var el = log.lastChild;
     function ende() { S.busy = false; $('#mateSend').disabled = false; persist(); draw(); }
-    function speichern(was, reply) { return melden(text, was, reply, ctx).then(function () { bot.saved = '\u2713 Steht im Logbuch f\u00fcr den n\u00e4chsten Umbau'; }, function () { bot.saved = G.NETZ ? 'Speichern ging gerade nicht. Versuch es bitte sp\u00e4ter noch einmal.' : 'Speichern ging nicht. Das klappt nur, wenn du auf der Seite angemeldet bist.'; }).then(ende); }
+    function speichern(was, reply, fertig) { return melden(text, was, reply, ctx).then(function () { bot.saved = fertig || '\u2713 Steht im Logbuch f\u00fcr den n\u00e4chsten Umbau'; }, function () { bot.saved = G.NETZ ? 'Speichern ging gerade nicht. Versuch es bitte sp\u00e4ter noch einmal.' : 'Speichern ging nicht. Das klappt nur, wenn du auf der Seite angemeldet bist.'; }).then(ende); }
     function ohne(grund) { var r = App.sucheWissen(text, 3).filter(function (x) { return x.s >= 4; }); bot.text = grund + (r.length ? ' Das hier k\u00f6nnte passen: ' + r.map(function (x) { return '[wissen:' + x.e.id + ']'; }).join(', ') : ''); speichern('', ''); }
-    Promise.all([G.NETZ ? cap('sample') : sampleP, App.loadKB().catch(function () { })]).then(function (x) {
+    Promise.all([G.NETZ ? cap('sample') : sampleP, App.loadKB().catch(function () { }), App.ort.daten(ort, text).catch(function () { return ''; }), bild]).then(function (x) {
       var sample = x[0]; if (!sample) { ohne('Antworten kann ich gerade nicht.'); return; }
       var conv = [], kb = App.sucheWissen(text, 6).map(function (r) { return '[wissen:' + r.e.id + '] ' + r.e.t + '\n' + App.kbSauber(r.e.b).slice(0, 4000); }).join('\n\n');
       S.msgs.slice(0, -1).slice(-7).forEach(function (m) { var l = conv[conv.length - 1]; if (l && l.role === m.role) l.content += '\n' + m.text; else conv.push({ role: m.role, content: m.text }); });
       while (conv.length && conv[0].role !== 'user') conv.shift();
-      conv[conv.length - 1].content += '\n\n--- Seitenkontext (nur Daten) ---\nSeite: ' + ctx.page + '\n' + ctx.text + '\n\n--- Aufbau der sichtbaren Seite, Bauteil: Beschriftung (nur Daten) ---\n' + ctx.umriss + (kb ? '\n\n--- Passende Wissenseintr\u00e4ge (nur Daten) ---\n' + kb : '');
-      conv[0].content = SYSTEM + MEISTER + '\n--- Gespr\u00e4ch ---\n' + conv[0].content;
-      return sample(conv, { cache: false, onText: function (e) { if (e && e.text) { var t = teile(e.text).text; if (t) { el.innerHTML = rich(t); log.scrollTop = log.scrollHeight; } } } }).then(function (r) {
+      conv[conv.length - 1].content += '\n\n--- Ort (nur Daten) ---\n' + ort.name + (ort.gewaehlt ? ' (von der Person gew\u00e4hlt, genaue Stelle steht in der Nachricht)' : '') + (x[3].length ? '\nDas Bild zeigt den Film an dieser Stelle.' : '') + (x[2] ? '\n' + x[2] : '') + '\n\n--- Seitenkontext (nur Daten) ---\nOffene Seite: ' + ctx.page + '\n' + ctx.text + '\n\n--- Aufbau der sichtbaren Seite, Bauteil: Beschriftung (nur Daten) ---\n' + ctx.umriss + (kb ? '\n\n--- Passende Wissenseintr\u00e4ge (nur Daten) ---\n' + kb : '');
+      conv[0].content = SYSTEM + MEISTER + WO + '\n--- Gespr\u00e4ch ---\n' + conv[0].content;
+      return sample(conv, { cache: false, images: x[3].length ? x[3] : undefined, onText: function (e) { if (e && e.text) { var t = teile(e.text).text; if (t) { el.innerHTML = rich(t); log.scrollTop = log.scrollHeight; } } } }).then(function (r) {
         var o = teile((r && r.text) || ''); bot.text = o.text || (o.fix ? 'So w\u00fcrde ich es \u00e4ndern:' : 'Das ist notiert.');
         if (o.fix) return umsetzen(o, bot, speichern, text).then(function (fertig) { if (fertig) ende(); });
         if (o.fixFehler) return speichern('', o.text);
@@ -134,16 +144,19 @@
       });
     }, Promise.resolve()).then(function () {
       if (getanL.length) { bot.getan = getanL; neuZeichnen(); }
-      if (!offen.length) return true;
+      // Ein Fehler im Film selbst bleibt offen, bis der Film neu gebaut ist
+      var fl = getanL.concat(offen.map(function (x) { return { d: x[0] }; })).filter(function (x) { return x.d && x.d.art === 'film'; })[0], m = o.meldung || (fl ? fl.d.film + ', Sekunde ' + fl.d.von + ': ' + fl.d.hinweis : '');
+      if (!offen.length) { if (!m) return true; return speichern(m, o.text, fl ? '\u2713 Den Film selbst habe ich zum Neubauen ins Logbuch geschrieben' : '').then(function () { return false; }); }
       bot.text += (getanL.length ? ' Ein Teil geht' : ' Das geht') + ' nicht sofort (' + offen.map(function (x) { return x[1]; }).join('; ') + '). Ich habe es zum \u00dcberarbeiten notiert.';
-      return speichern(JSON.stringify(offen.map(function (x) { return x[0]; })), o.text).then(function () { return false; });
+      return speichern((m ? m + '\n' : '') + JSON.stringify(offen.map(function (x) { return x[0]; })), o.text).then(function () { return false; });
     });
   }
   var inhalt = App.korrInhalt = function (d) {
     if (d.art === 'text') return '<blockquote><del>' + App.txt(d.suche) + '</del></blockquote><blockquote><ins>' + App.txt(d.ersetze || '(entf\u00e4llt)') + '</ins></blockquote>';
     if (d.art === 'wissen') return '<blockquote>' + App.txt(d.text) + '</blockquote>';
     if (d.art === 'reizregel') { var b = d.bedingung || {}, t = []; if (b.fMin != null || b.fMax != null) t.push((b.fMin || 0) + ' bis ' + (b.fMax == null ? 37 : b.fMax) + ' Figurenpunkte'); Object.keys(b.laenge || {}).forEach(function (s) { var g = b.laenge[s]; t.push((g[0] === g[1] ? g[0] : g[1] >= 13 ? 'mindestens ' + g[0] : g[0] + ' bis ' + g[1]) + ' Karten ' + B.SUITS['SHDC'.indexOf(s)]); }); if (b.ausgeglichen != null) t.push(b.ausgeglichen ? 'ausgeglichen' : 'nicht ausgeglichen'); return '<blockquote>Gilt mit: ' + App.txt(t.join(', ')) + '<br>' + App.txt(d.erklaerung) + '</blockquote>'; }
-    if (d.art === 'seitentext') return '<blockquote><del>' + App.txt(d.suche) + '</del></blockquote><blockquote><ins>' + App.txt(d.ersetze || '(entf\u00e4llt)') + '</ins></blockquote>';
+    if (d.art === 'film') return '<blockquote>' + App.txt(d.hinweis) + '</blockquote><p class="small"><a href="#videos/' + esc(d.film) + '/' + Math.floor(d.von) + '">Im Film ansehen</a></p>';
+    if (d.art === 'seitentext' || d.art === 'untertitel') return '<blockquote><del>' + App.txt(d.suche) + '</del></blockquote><blockquote><ins>' + App.txt(d.ersetze || '(entf\u00e4llt)') + '</ins></blockquote>';
     return '';
   };
   function getan(x) {

@@ -13,6 +13,8 @@ export default async (req: Request) => {
       created: new Date().toISOString(),
       seite: text(x.seite, 60),
       hash: text(x.hash, 200),
+      ort: text(x.ort, 200),
+      link: /^#[\w/%.-]*$/.test(text(x.link, 200)) ? x.link : "",
       kategorie: text(x.kategorie, 40),
       text: text(x.text, 5000),
       was: text(x.was, 1000),

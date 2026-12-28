@@ -51,7 +51,7 @@
     else if (e.art === 'haken') h = '<b>Wunsch erledigt</b><p>' + App.txt(e.m.d.text) + '</p>';
     else if (e.art === 'wunsch') {
       var d = e.m.d, offen = d.status !== 'erledigt';
-      h = '<b>' + (offen ? 'Offen f\u00fcr den n\u00e4chsten Umbau' : 'Wunsch') + '</b><p>' + App.txt(d.text) + '</p>' + (d.antwort ? '<p>' + App.txt(d.antwort) + '</p>' : '') + mehr('Einzelheiten', '<p class="small">Seite: ' + esc(d.seite || 'Start') + '</p>' + (d.was ? zitat(d.was) : '') + (d.mate ? '<p class="small">Bridge-Mate:</p>' + zitat(d.mate) : ''));
+      h = '<b>' + (offen ? 'Offen f\u00fcr den n\u00e4chsten Umbau' : 'Wunsch') + '</b><p>' + App.txt(d.text) + '</p>' + (d.ort ? '<p class="lbo">Wo: ' + (/^#/.test(d.link || '') ? '<a href="' + esc(d.link) + '">' + App.txt(d.ort) + '</a>' : App.txt(d.ort)) + '</p>' : '') + (d.antwort ? '<p>' + App.txt(d.antwort) + '</p>' : '') + mehr('Einzelheiten', '<p class="small">Aufgeschrieben auf: ' + esc(d.seite || 'Start') + '</p>' + (d.was ? zitat(d.was) : '') + (d.mate ? '<p class="small">Bridge-Mate:</p>' + zitat(d.mate) : ''));
       if (offen) k = '<button type="button" class="btn sm" data-ok="' + esc(e.m.id) + '">Erledigt</button>';
     } else {
       var x = e.x, z = x.d.art === 'zurueck';

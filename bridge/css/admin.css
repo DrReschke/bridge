@@ -16,3 +16,9 @@
 .lbd del{color:var(--bad)}.lbd ins{color:var(--ok);text-decoration:none;font-weight:600}
 @media(max-width:1000px){.adminlink span{display:none}.adminlink{width:44px;padding:0;justify-content:center}}
 @media(max-width:760px){.lbz{grid-template-columns:minmax(0,1fr)}.lbw{display:flex;justify-content:space-between;gap:12px}.lbf{display:flex;flex-wrap:wrap}}
+/* Ort im Bridge-Mate und Berichtigungen im Film (js/ort.js) */
+#mateOrt{display:flex;align-items:center;gap:10px;padding:10px 14px 0;border-top:1px solid var(--line);font-size:15px}#mateOrt[hidden]{display:none}#mateOrt+#mateForm{border-top:0}
+#mateOrt label{flex:none;color:var(--muted)}#mateOrt select{flex:1 1 0;min-width:0;width:auto;min-height:40px;padding:4px 30px 4px 10px;font-size:15px;font-weight:600;text-overflow:ellipsis}
+.mwo{align-self:flex-end;font-size:14px;color:var(--muted);padding-right:4px;margin-top:-6px;text-align:right}.lbo a{font-weight:600}
+.vhin:empty{display:none}.vhin{margin:16px 0;padding:14px 18px;background:var(--panel);border-radius:12px}.vhin h2{font:600 18px/1.3 var(--disp);margin:0 0 6px}.vhin ul{list-style:none;margin:0;padding:0}.vhin li{display:flex;gap:14px;align-items:baseline;padding:4px 0}
+.vseite video::cue{font-size:85%}
