@@ -26,13 +26,13 @@
     '05-gegenspiel': ['Zusammen den Kontrakt schlagen', '\u266010'], '06-ausspiel-markierung': ['Die erste Karte und geheime Zeichen', '\u26659'], '07-turnierregeln': ['Was am Tisch erlaubt ist', '\u26668'], '08-glossar': ['Alle Fachw\u00f6rter kurz erkl\u00e4rt', '\u26637']
   };
   var EINSTIEG = [['GR-SPIEL-01', 'Wer spielt mit wem?'], ['GR-SPIEL-04', 'Wie geht ein Stich?'], ['GR-BEW-01', 'Wie gut ist mein Blatt?'], ['GR-SPIEL-03', 'Wie reizt man?'], ['RZ-ER-01', 'Wann er\u00f6ffne ich?'], ['AS-FARB-01', 'Was ist ein Schnitt?']];
-  var SPIELEREI = ['GR-ABR-01', 'GR-BEW-01', 'RZ-ER-02', 'GR-WAHR-01', 'GS-ZAEHL-01', 'AM-AUS-05'];
+  var SPIELEREI = ['GR-ABR-01', 'GR-BEW-01', 'RZ-ER-02', 'GR-WAHR-01', 'GS-ZAEHL-01', 'AM-AUS-05', 'GR-TURN-03'];
   function satz(e) { if (G.WissenKurz[e.id]) return G.WissenKurz[e.id]; var x = Z.fuer(e); return x ? x.k : ''; }
   function karte(c) { return B.pc('\u2660\u2665\u2666\u2663'.indexOf(c[0]), { A: 12, K: 11, D: 10, B: 9 }[c[1]] || parseInt(c.slice(1), 10) - 2); }
   function zeile(e) {
     var x = Z.fuer(e), k = satz(e);
     return '<a class="wk" href="#wissen/' + esc(e.id) + '"><b>' + App.txt(e.t) + '</b>' + (k ? '<span>' + App.txt(k) + '</span>' : '') +
-      (x && (x.f || x.lab || x.mini) || offen(e) ? '<small>' + (x && x.f ? '<i>Stiche ansehen</i>' : '') + (x && (x.lab || x.mini) ? '<i>Ausprobieren</i>' : '') + (offen(e) ? '<i class="o">Club offen</i>' : '') + '</small>' : '') + '</a>';
+      (x && (x.f || x.lab || x.mini) || offen(e) || G.WissenFilm[e.id] ? '<small>' + (x && x.f ? '<i>Stiche ansehen</i>' : '') + (x && (x.lab || x.mini) ? '<i>Ausprobieren</i>' : '') + (G.WissenFilm[e.id] ? '<i>Film</i>' : '') + (offen(e) ? '<i class="o">Club offen</i>' : '') + '</small>' : '') + '</a>';
   }
   // Beispiel, \u00dcbung und Frage in vorhandene K\u00e4sten f\u00fcllen
   function fuelle(el, x) {
@@ -119,6 +119,8 @@
         if (z === e) z = null; if (z && !ls.length) ls = (G.Learn.order || []).filter(function (l) { return (App.lektionZu[z.id] || []).indexOf(l.id) >= 0; });
         var auch = (e.siehe || []).concat(z ? z.siehe || [] : []).filter(function (i, n, a) { var k = App.kbMap[i]; return k && k !== e && k !== z && wurzel(k) !== e && wurzel(k) !== (z || e) && a.indexOf(i) === n; }).map(function (i) { return App.kbMap[i]; });
         var ueben = x && x.l ? '<a class="btn" href="#' + x.l + '">Mehr davon \u00fcben</a>' : '';
+        var filme = (G.WissenFilm[e.id] || z && G.WissenFilm[z.id] || []).map(function (id) { return (App.filme || []).filter(function (f) { return f.id === id; })[0]; }).filter(Boolean);
+        ueben = filme.map(function (f) { return '<a class="btn" href="#videos/' + f.id + '">\u25b6 Film: ' + esc(f.t) + '</a>'; }).join(' ') + ueben;
         el.innerHTML = '<div class="kb-detail"><p class="crumb"><a href="#wissen">Wissen</a> / <a href="#wissen/' + e.bereich + '">' + (NAME[e.bereich] || '') + '</a></p><h1>' + App.txt(e.t).replace(/([^\s<])\/(?=[^\s>])/g, '$1/<wbr>') + '</h1>' +
           (x ? '<p class="wkurz">' + App.txt(satz(e)) + '</p>' : '') + (offen(e) ? '<p><span class="badge open">Der Club hat hier noch nicht entschieden</span></p>' : '') + (club ? '<p class="muted">' + club + '</p>' : '') + bl.zeig +
           (x ? '<h2 class="wh">Genau erkl\u00e4rt</h2>' : '') + '<div class="md">' + App.md(z ? eig : sauber(e.b)) + (z ? App.md(sauber(z.b)) : '') + '</div>' + bl.tun +

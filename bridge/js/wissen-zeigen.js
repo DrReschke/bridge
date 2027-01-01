@@ -147,6 +147,15 @@
         return '<b class="wzahl">' + Math.abs(p) + '</b><p><b>Punkte f\u00fcr ' + (p > 0 ? 'euch' : 'die Gegner') + '</b></p><p>' + App.txt(S.l + B.STRAIN[S.s] + (S.x ? ' ' + S.x : '')) + ' verspricht ' + (S.l + 6) + ' Stiche. ' + (d > 0 ? 'Du machst ' + anz(d, '\u00dcberstich', '\u00dcberstiche') + '.' : d ? 'Du f\u00e4llst ' + (d === -1 ? 'einmal' : -d + '-mal') + '.' : 'Genau erf\u00fcllt.') + '</p>' + (d >= 0 ? '<p class="muted">' + st + ' Stichpunkte: ' + (S.l === 7 ? 'ein Gro\u00dfschlemm.' : S.l === 6 ? 'ein Kleinschlemm.' : st >= 100 ? 'ein Vollspiel.' : 'ein Teilkontrakt.') + '</p>' : '');
       });
     }],
+    prozent: ['Rechne deine Prozente aus', function (root) {
+      rechner(root, { b: 4, g: 1, h: 2 }, function (S) {
+        return regler('b', 'Tische mit schlechterem Ergebnis als du', 0, 12, S.b) + regler('g', 'Tische mit gleichem Ergebnis', 0, 12, S.g) + regler('h', 'Tische mit besserem Ergebnis', 0, 12, S.h);
+      }, function (S) {
+        var n = S.b + S.g + S.h, mp = 2 * S.b + S.g, top = 2 * n, p = n ? Math.round(mp / top * 100) : 50;
+        if (!n) return '<p>Ohne andere Tische gibt es nichts zu vergleichen.</p>';
+        return '<b class="wzahl">' + p + ' %</b><p><b>' + mp + ' von ' + top + ' Matchpunkten</b></p><p>2 Punkte f\u00fcr jeden Tisch, den du schl\u00e4gst, 1 f\u00fcr jeden mit gleichem Ergebnis.</p><p class="muted">' + (p === 100 ? 'Ein Top.' : p === 0 ? 'Eine Null. Abhaken, das n\u00e4chste Board z\u00e4hlt genauso viel.' : p >= 60 ? 'Ein gutes Board.' : p >= 40 ? 'Etwa Durchschnitt.' : 'Unter dem Durchschnitt.') + '</p>';
+      });
+    }],
     imp: ['Unterschied in IMP umrechnen', function (root) {
       root.innerHTML = '<div class="wrech"><div><label class="wreg"><span>Unterschied zwischen beiden Tischen<output>450</output></span><input type="range" min="0" max="2000" step="10" value="450"></label></div><div class="werg" aria-live="polite"></div></div>';
       var x = root.querySelector('input'); function m() { var v = +x.value, n = 0; IMP.forEach(function (g, i) { if (v >= g) n = i; }); root.querySelector('output').textContent = v; root.querySelector('.werg').innerHTML = '<b class="wzahl">' + n + ' IMP</b><p>' + (n < 24 ? 'Ab ' + IMP[n + 1] + ' Punkten Unterschied sind es ' + (n + 1) + '.' : '') + '</p>'; } x.oninput = m; m();
