@@ -56,7 +56,7 @@
     el.innerHTML = '<div class="kb-detail">' + KRUME + '<h1>Dein erster Clubabend</h1><p class="lead">So l\u00e4uft er ab, und was am Tisch erlaubt ist.</p>' +
       '<section class="wbox"><h2>Darf ich das?</h2><p class="small muted" id="caN"></p><div id="caF"></div></section>' +
       '<h2 class="wh">So l\u00e4uft der Abend</h2>' + ABLAUF.map(function (a, i) { return App.fold('ca-' + i, a[0], '<p>' + App.txt(a[1]) + '</p>', i === 0); }).join('') +
-      '<p class="row" style="margin-top:24px"><a class="btn" href="#wissen/spickzettel">Spickzettel drucken</a><a class="btn" href="#wissen/07-turnierregeln">Turnierregeln</a></p></div>';
+      '<p class="row" style="margin-top:24px"><a class="btn" href="#videos/clubabend-1">\u25b6 Film ansehen</a><a class="btn" href="#wissen/spickzettel">Spickzettel drucken</a><a class="btn" href="#wissen/07-turnierregeln">Turnierregeln</a></p></div>';
     var i = 0, box = App.$('#caF', el);
     (function stelle() {
       App.$('#caN', el).textContent = 'Fall ' + (i + 1) + ' von ' + FAELLE.length;

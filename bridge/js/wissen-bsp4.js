@@ -81,5 +81,18 @@
   film('schnitt-3', 'AS-FARB-05');
   film('endspiel-1', 'AS-FORT-01 GL-ENDSPIEL');
   film('endspiel-3', 'AS-FARB-12');
+  film('karten-zaehlen-1', 'GR-MERK-01 AS-FS-01');
+  film('karten-zaehlen-2', 'AS-FORT-08 GS-ZAEHL-03');
+  film('karten-zaehlen-3', 'AS-FARB-12 AS-FARB-07');
+  film('spielplan-1', 'AS-PLAN-01 AS-PLAN-02 AS-PLAN-06 AS-SA-02');
+  film('spielplan-2', 'AS-SA-03 GL-HOLDUP');
+  film('spielplan-3', 'AS-PLAN-03 AS-FS-02 AS-FS-03');
+  film('ausspiel-1', 'AM-WAHL-01 AM-WAHL-02 AM-WAHL-03');
+  film('ausspiel-2', 'AM-AUS-01 AM-AUS-02 AM-AUS-04 AM-AUS-05 KV-35 GL-SEQUENZ');
+  film('gegenreizung-1', 'RZ-GEG-01 RZ-GEG-02 RZ-GEG-04');
+  film('gegenreizung-2', 'RZ-GEG-05 RZ-GEG-06 KV-INFOX GL-INFOX');
+  film('gegenreizung-3', 'RZ-WB-01 KV-NEGX GL-NEGX');
+  film('clubabend-1', 'TR-BOX-01 TR-STOP-01 TR-ALERT-01 GR-SPIEL-02');
+  film('clubabend-2', 'GR-TURN-05 TR-AUS-01 TR-STRAF-01');
   film('markierungen', 'AM-MARK-01 AM-MARK-02 AM-MARK-03 AM-MARK-04 KV-LAVINTHAL GS-ZAEHL-01 GL-LAVINTHAL GL-ELFERREGEL');
 })(window);
