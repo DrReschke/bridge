@@ -4,6 +4,7 @@
 // \u00c4nderungen aus dem Bridge-Mate, die inzwischen fest in der Quelle oder im neuen Film stecken (Kennung k\u2026): Sie gelten dann nicht mehr doppelt.
 window.Eingebaut = [];
 window.Umbauten = [
+  ['2027-01-01T20:03:46Z', 'Lernvideos: neue Reihe \u201eDer Spielplan des Alleinspielers\u201c in drei Teilen (Gewinner z\u00e4hlen, Ass zur\u00fcckhalten, Verlierer z\u00e4hlen) unter Spieltechniken'],
   ['2027-01-01T19:59:55Z', 'Neue Lernvideos: \u201eDas Ausspiel\u201c in zwei Teilen (Welche Farbe? Welche Karte?)'],
   ['2027-01-01T19:57:03Z', 'Lernvideos: Wenn der Gegner mitreizt in drei Teilen (Farbeinmischung, Informationskontra, Negativkontra)'],
   ['2027-01-01T19:49:34Z', 'Neue Lernvideos: \u201eDein erster Clubabend\u201c in zwei Teilen (Board, Bietbox, Stopp und Alert; Ausspiel, Stiche ablegen, Turnierleiter)'],
