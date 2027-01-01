@@ -28,6 +28,7 @@
     var p = (location.hash || '').slice(1).split('/'), id = decodeURIComponent(p[1] || ''), v = offenerFilm(), h1 = $('#view h1'), o = { art: App.route, id: '', name: SEITEN[App.route] || 'Startseite', link: location.hash || '#start' };
     if (App.route === 'videos' && film(id)) { o = { art: 'film', id: id, stelle: v ? Math.floor(v.currentTime) : 0 }; benenne(o); }
     else if (App.route === 'wissen' && App.kbMap && App.kbMap[id]) { o.id = id; o.name = 'Wissen \u201e' + App.kbMap[id].t + '\u201c'; }
+    else if (App.route === 'wissen' && App.wissenSeiten[id] && h1) o.name = 'Wissen \u201e' + glatt(h1.textContent) + '\u201c';
     else if (App.route === 'lernen' && G.Learn.map[id]) { o.id = id; o.name = 'Lektion \u201e' + G.Learn.map[id].t + '\u201c'; }
     else if (App.route === 'ueben' && id && h1) o.name = '\u00dcbung \u201e' + glatt(h1.textContent) + '\u201c';
     else if (App.route === 'kids') { var n = /^lektion-(\d+)$/.exec(id); if (n) o.name += ', Lektion ' + n[1]; if (v && v.currentTime > 0) { o.stelle = Math.floor(v.currentTime); o.name += ', Video bei ' + zeit(o.stelle); } }

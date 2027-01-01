@@ -4,6 +4,7 @@
 // \u00c4nderungen aus dem Bridge-Mate, die inzwischen fest in der Quelle oder im neuen Film stecken (Kennung k\u2026): Sie gelten dann nicht mehr doppelt.
 window.Eingebaut = [];
 window.Umbauten = [
+  ['2027-01-01T15:40:44Z', 'Neu: Merken und Mitz\u00e4hlen (\u00dcben), Spickzettel zum Drucken und \u201eDein erster Clubabend\u201c (Wissen); Revoke-Regel berichtigt'],
   ['2026-12-28T20:26:39Z', 'Lernvideos: alle sechs neuen Filme noch ruhiger, mit Fragen und Antworten, jetzt in Teilen von h\u00f6chstens zehn Minuten'],
   ['2026-12-28T19:58:44Z', 'Analyse, Turnier: Namen an Nord, Ost, S\u00fcd und West, das eigene Paar gr\u00fcn, die Gegner rot'],
   ['2026-12-28T19:35:04Z', 'Analyse, Turnier: Board und Turnier stehen immer dabei, Spielpaar w\u00e4hlbar, Knopf \u201eWie im Turnier\u201c, Ergebnisse aller Tische'],

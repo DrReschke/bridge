@@ -531,3 +531,28 @@ nav.tabs em{font-style:normal}
 @media(max-width:760px){.wtop,.wzwei,.wrech{grid-template-columns:minmax(0,1fr)}.wbox{padding:18px 16px}.wkurz{font-size:19px}.wzwei{margin-top:28px}}
 @media(max-width:480px){.wber{gap:8px}.wber a{flex-direction:column;align-items:flex-start;padding:14px;gap:10px}.wtun{grid-template-columns:minmax(0,1fr)}.wfilm{padding:12px 10px 14px}.wfilm .mini{grid-template-columns:minmax(0,1fr) 114px minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.wfilm .neu{animation:none}}
+
+/* Merken und Mitzählen */
+.zblatt{margin:18px 0;min-height:96px}
+.zuhr{height:6px;border-radius:99px;background:var(--panel);overflow:hidden;margin:16px 0 0;max-width:440px}.zuhr i{display:block;height:100%;background:var(--accent);transform-origin:0 50%;animation:zuhr linear forwards}
+@keyframes zuhr{to{transform:scaleX(0)}}
+.ztisch .fanrow{justify-content:center}.ztisch .cards{width:100%;max-width:440px}.ztisch .cards>*{min-width:0;max-width:100%}
+.znotiz{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;margin:14px 0 0}.znotiz span:first-child{color:var(--muted)}.znotiz b{font-size:18px}
+#zF{margin-top:16px;min-height:150px}
+
+/* Spickzettel: am Bildschirm wie auf dem Papier, gedruckt genau eine Seite A4 */
+.spick{border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--card)}
+.spt{font:600 26px/1.15 var(--title);margin:0 0 14px}.spt span{font:400 15px var(--disp);color:var(--muted);margin-left:8px}
+.sps{columns:2;column-gap:28px}.spb{break-inside:avoid;margin:0 0 16px}
+.spb h2{font:700 16px/1.25 var(--disp);color:var(--accent);margin:0 0 4px;padding-bottom:3px;border-bottom:1.5px solid var(--accent)}
+.spb dl{display:grid;grid-template-columns:96px minmax(0,1fr);gap:3px 10px;margin:0;font-size:15px;line-height:1.35}.spb dt{font-weight:700}.spb dd{margin:0}
+.spf{font-size:13.5px;color:var(--muted);margin:4px 0 0}
+@media(max-width:760px){.sps{columns:1}.spick{padding:16px}.spt span{display:block;margin:4px 0 0}}
+@media print{
+ @page{size:A4 portrait;margin:11mm}
+ header.top,footer.site,.nodruck,#modalRoot,#mate,.toast{display:none!important}
+ html,body,#view{background:#fff!important;color:#15171c!important;margin:0!important;padding:0!important;max-width:none!important}
+ .spick{border:0;padding:0;background:#fff;color:#15171c;--red:#cf1238;--dia:#cf1238;--blk:#15171c;--clb:#15171c;--muted:#5b606c;--accent:#1f3aa8;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .sps{columns:2;column-gap:8mm}.spb{margin-bottom:3.6mm}.spt{font-size:20pt;margin-bottom:4mm}.spt span{display:inline;font-size:10pt}
+ .spb h2{font-size:12pt}.spb dl{font-size:10.6pt;grid-template-columns:24mm minmax(0,1fr);gap:.7mm 2mm}.spf{font-size:8.5pt}
+}

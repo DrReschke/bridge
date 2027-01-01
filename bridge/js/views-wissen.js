@@ -61,7 +61,7 @@
     App.loadKB().then(function (kb) {
       if (!live) return;
       var a = args[0], e = a && App.kbMap[a];
-      if (e) entry(e); else if (a === 'quellen') quellen(); else if (NAME[a]) area(a); else home();
+      if (e) entry(e); else if (App.wissenSeiten[a]) App.wissenSeiten[a](el); else if (a === 'quellen') quellen(); else if (NAME[a]) area(a); else home();
 
       function home() {
         var st = App.wissenState || (App.wissenState = { q: '' });
@@ -79,7 +79,7 @@
       function uebersicht(out) {
         function da(id) { return App.kbMap[id]; }
         out.innerHTML = '<div class="wber">' + AREAS.map(function (x) { return '<a href="#wissen/' + x[0] + '">' + karte(KURZ[x[0]][1]) + '<span><b>' + x[1] + '</b><small>' + KURZ[x[0]][0] + '</small></span></a>'; }).join('') + '</div>' +
-          '<div class="wzwei"><section class="wbox"><h2>Frage f\u00fcr zwischendurch</h2><div id="wtag"></div></section><section><h2>Neu beim Bridge?</h2><ol class="wweg">' + EINSTIEG.filter(function (x) { return da(x[0]); }).map(function (x) { return '<li><a href="#wissen/' + x[0] + '">' + x[1] + '</a></li>'; }).join('') + '</ol></section></div>' +
+          '<div class="wzwei"><section class="wbox"><h2>Frage f\u00fcr zwischendurch</h2><div id="wtag"></div></section><section><h2>Neu beim Bridge?</h2><ol class="wweg">' + EINSTIEG.filter(function (x) { return da(x[0]); }).map(function (x) { return '<li><a href="#wissen/' + x[0] + '">' + x[1] + '</a></li>'; }).join('') + '<li><a href="#wissen/clubabend">Mein erster Clubabend</a></li></ol><p><a class="btn" href="#wissen/spickzettel">Spickzettel zum Drucken</a></p></section></div>' +
           '<h2 class="sech">Zum Ausprobieren</h2><div class="wtun">' + SPIELEREI.filter(da).map(function (id) { return '<a href="#wissen/' + id + '"><b>' + Z.labTitel(G.WissenBsp[id].lab) + '</b><small>' + App.txt(da(id).t) + '</small></a>'; }).join('') + '</div>' +
           '<p class="muted" style="margin-top:30px">Grundlage ist Forum D 2015. Wo der Club etwas anders spielt, steht die Club-Regel. <a href="#wissen/quellen">Quellen</a></p>';
         // Nur einfache Themen; jeden Tag beginnt es mit einer anderen Frage
