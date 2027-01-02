@@ -37,7 +37,7 @@
   W('RZ-SYS-01', 'Online mit Fremden gilt meist Standard American. Ein paar Gebote bedeuten dort etwas anderes als bei uns.', {
     v: '@gebote Club:2\u2666_stark Online:2\u2666_schwach | Dasselbe Gebot, zwei Bedeutungen. Vorher fragen!',
     q: ['Dein fremder Partner er\u00f6ffnet online nach Standard American 2\u2666. Was hat er?', 'Eine schwache Hand mit sechs Karos', ['Eine Hand, die bis zur Partie reicht'], 'Bei uns im Club ist 2\u2666 die st\u00e4rkste Er\u00f6ffnung, in Standard American eine schwache.'] });
-  W('RZ-WT-03', 'Partner er\u00f6ffnet schwach auf der Zweierstufe: Z\u00e4hl deine Punkte und deine Tr\u00fcmpfe zusammen. Ab 17 reicht es f\u00fcr das Vollspiel.', {
+  W('RZ-WT-03', 'Partner er\u00f6ffnet schwach auf der Zweierstufe: Z\u00e4hl deine Punkte und deine Tr\u00fcmpfe zusammen. Ab 17 lohnt sich der Blick aufs Vollspiel.', {
     v: '@formel 14 + 3 = 17 | Punkte, Tr\u00fcmpfe, Vollspiel',
     q: ['Partner er\u00f6ffnet 2\u2660. Du hast 13 Figurenpunkte und zwei Piks. Was sagt die Regel der 17?', 'Passe', ['4\u2660'], '13 und 2 sind 15. Das reicht nicht.', { h: 'K4.AD83.KB72.D95' }] });
   W('KV-BLACKWOOD', 'Die einfache Assfrage: 4SA fragt nur, wie viele Asse der Partner hat.', {
@@ -58,6 +58,17 @@
   W('TR-VERS-01', 'Hast du nur danebengegriffen, darfst du das Gebot berichtigen, solange dein Partner noch nicht gereizt hat.', {
     v: '@gebote gewollt:1\u2660 gelegt:1SA | Ein Fehlgriff. Ruf den Turnierleiter, dann darfst du tauschen.',
     q: ['Du legst 2\u2665 und merkst dann, dass du die Er\u00f6ffnung des Gegners \u00fcbersehen hast. Darfst du das Gebot zur\u00fccknehmen?', 'Nein', ['Ja'], 'Das war kein Fehlgriff. In dem Moment wolltest du 2\u2665 reizen.'] });
+  W('RZ-WB-09', 'Dein Partner kontriert zur Information. Du passt nur, wenn du in der Farbe der Gegner lang und stark bist. Die Neunerregel rechnet es dir aus.', {
+    v: '@formel 6 + 2 + 1 = 9 | Karten, Figuren, Stufe, Passe',
+    q: ['(1\u2665) \u2013 Kontra \u2013 (Passe). Du hast \u2665 8 6 4 2 und kaum Punkte. Was tust du?', 'Reizen', ['Passen'], '4 Karten, keine Figur, Stufe 1: Das sind nur 5. Schw\u00e4che allein ist kein Grund zu passen.'] });
+  W('RZ-GEG-11', 'Der Gegner er\u00f6ffnet 1 Sans Atout. Z\u00e4hl die Karten deiner zwei l\u00e4ngsten Farben und zieh deine Verlierer ab. Ab 2 darfst du reizen.', {
+    v: '@formel 10 \u2212 7 = 3 | zwei l\u00e4ngste Farben, Verlierer, reizen',
+    q: ['Der Gegner er\u00f6ffnet 1SA. Du hast f\u00fcnf Piks, eine Dreierfarbe, 12 Punkte und 7 Verlierer. Was sagt die Achterregel?', 'Passe', ['Reizen'], '5 + 3 = 8 Karten, minus 7 Verlierer ist nur 1. Das reicht nicht, trotz 12 Punkten.', { h: 'KD873.A52.K64.93' }] });
+  W('GR-BEW-09', 'Schnellstiche sind die Stiche, die du in den ersten zwei Runden einer Farbe machst. Sie zeigen, wie stark du im Gegenspiel bist.', {
+    v: '@formel 2 + 1 + 1 = 4 | Ass und K\u00f6nig, Ass, K\u00f6nig und Dame, Schnellstiche',
+    q: ['Wie viele Schnellstiche hat \u2660 A K D B 7 5 3?', 'Zwei', ['Sieben', 'Vier'], 'Nur Ass und K\u00f6nig stechen sicher in den ersten zwei Runden. Sieben Stiche sind es nur, wenn Pik Trumpf ist.'] });
+  W('AS-FS-10', 'Hast du vier Tr\u00fcmpfe in der Hand und vier am Tisch, \u00fcberlegst du zuerst, welche Hand schnappt und welche die Tr\u00fcmpfe zieht.', {
+    q: ['4\u2665 mit vier Tr\u00fcmpfen auf jeder Seite. In der Hand hast du \u2663 A K 8 6 5 2, am Tisch \u2663 7 3. Wo schnappst du?', 'Am Tisch', ['In der Hand'], 'Die Hand mit der langen Treff-Farbe ist dein Hauptblatt. Der Tisch schnappt einen Treff, dann laufen die \u00fcbrigen.'] });
 
   // Welcher Film erkl\u00e4rt welchen Eintrag? Kennungen aus js/views-videos.js
   var F = G.WissenFilm = {};
