@@ -4,6 +4,7 @@
 // \u00c4nderungen aus dem Bridge-Mate, die inzwischen fest in der Quelle oder im neuen Film stecken (Kennung k\u2026): Sie gelten dann nicht mehr doppelt.
 window.Eingebaut = [];
 window.Umbauten = [
+  ['2027-01-02T17:51:26Z', 'Lernvideos: \u201eMarkierungen\u201c \u00fcberarbeitet und jetzt in drei Teilen: hoch oder tief, L\u00e4nge und Lavinthal, Elferregel mit den f\u00fcnf h\u00e4ufigsten Fehlern und einem Quiz; langsamer erkl\u00e4rt, mit Fragen zum Mitdenken und neuen Beispielbl\u00e4ttern'],
   ['2027-01-02T17:25:49Z', 'Lernvideos: \u201eDer Schnitt\u201c, Teil 3 \u00fcberarbeitet: vier Fragen vor \u201eAcht immer, neun nie\u201c und ein neues Blatt mit dem gef\u00e4hrlichen Gegner; das Blatt \u201eBeides in einem Spiel\u201c ist daf\u00fcr entfallen'],
   ['2027-01-02T17:17:32Z', 'Lernvideos: \u201eDer Spielplan\u201c, Teil 2 \u00fcberarbeitet: Ducken, warum die Siebenerregel nur ein Daumenwert ist, wann man sofort nimmt, und ein neues Blatt mit zwei Stoppern'],
   ['2027-01-02T16:46:00Z', 'Wissen \u00fcberarbeitet: dritte Hand, Markierungen und Abw\u00fcrfe, Holdup, \u201eAcht immer, neun nie\u201c, Verliererz\u00e4hlung und Regel der 17 mit mehr Beispielen; neu: Neunerregel, Achterregel gegen 1 SA, Schnellstiche und 4-4-Fit'],

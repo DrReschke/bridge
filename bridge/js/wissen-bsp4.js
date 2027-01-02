@@ -105,5 +105,7 @@
   film('gegenreizung-3', 'RZ-WB-01 KV-NEGX GL-NEGX');
   film('clubabend-1', 'TR-BOX-01 TR-STOP-01 TR-ALERT-01 GR-SPIEL-02');
   film('clubabend-2', 'GR-TURN-05 TR-AUS-01 TR-STRAF-01');
-  film('markierungen', 'AM-MARK-01 AM-MARK-02 AM-MARK-03 AM-MARK-04 KV-LAVINTHAL GS-ZAEHL-01 GL-LAVINTHAL GL-ELFERREGEL');
+  film('markierungen-1', 'AM-MARK-01 AM-MARK-02');
+  film('markierungen-2', 'AM-MARK-03 AM-MARK-04 KV-LAVINTHAL GL-LAVINTHAL');
+  film('markierungen-3', 'AM-MARK-01 GS-ZAEHL-01 GL-ELFERREGEL');
 })(window);
